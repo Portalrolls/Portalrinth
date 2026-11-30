@@ -2930,6 +2930,33 @@
 	"portalrinth.settings.themes.saved": {
 		"message": "Тема сохранена"
 	},
+	"portalrinth.settings.themes.export": {
+		"message": "Экспорт"
+	},
+	"portalrinth.settings.themes.export-choose": {
+		"message": "Выберите тему, которую выгрузить"
+	},
+	"portalrinth.settings.themes.export-header": {
+		"message": "Экспорт темы"
+	},
+	"portalrinth.settings.themes.export-tip": {
+		"message": "Экспорт"
+	},
+	"portalrinth.settings.themes.exported": {
+		"message": "Тема выгружена"
+	},
+	"portalrinth.settings.themes.import": {
+		"message": "Загрузить"
+	},
+	"portalrinth.settings.themes.import-full": {
+		"message": "Тем уже {max} — сначала удалите одну"
+	},
+	"portalrinth.settings.themes.import-tip": {
+		"message": "Загрузить тему из файла"
+	},
+	"portalrinth.settings.themes.imported": {
+		"message": "Тема загружена"
+	},
 	"app.appearance-settings.accent.gradient-shimmer.title": {
 		"message": "Переливающийся градиент"
 	},

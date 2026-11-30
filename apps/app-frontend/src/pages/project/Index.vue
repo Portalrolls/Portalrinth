@@ -897,6 +897,31 @@ async function fetchProjectData() {
 		}
 	}
 
+	// Last resort before an empty versions table: the whole-ids request can
+	// come back short or empty for projects with many versions (a long
+	// `ids` list may be dropped along the way), and then "Change version"
+	// reads as "No data available" although every version is right there.
+	// The ids are re-asked in small batches, which always fits.
+	if (
+		(!Array.isArray(versions.value) || !versions.value.length) &&
+		Array.isArray(project.versions) &&
+		project.versions.length
+	) {
+		const chunked = []
+		for (let i = 0; i < project.versions.length; i += 50) {
+			const part = await get_version_many(
+				project.versions.slice(i, i + 50),
+				'must_revalidate',
+			).catch(() => [])
+			if (Array.isArray(part)) chunked.push(...part)
+		}
+		if (String(route.params.id ?? '') !== requestedId) {
+			return
+		}
+		if (chunked.length) {
+			versions.value = chunked
+		}
+	}
 	versions.value = versions.value.sort((a, b) => dayjs(b.date_published) - dayjs(a.date_published))
 
 	const installedFile = instanceProjects.value

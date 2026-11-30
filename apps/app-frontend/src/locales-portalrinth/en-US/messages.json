@@ -1355,6 +1355,33 @@
 	"portalrinth.settings.background.dim.title": {
 		"message": "Darken the picture"
 	},
+	"portalrinth.settings.themes.export": {
+		"message": "Export"
+	},
+	"portalrinth.settings.themes.export-choose": {
+		"message": "Choose the theme to export"
+	},
+	"portalrinth.settings.themes.export-header": {
+		"message": "Export theme"
+	},
+	"portalrinth.settings.themes.export-tip": {
+		"message": "Export"
+	},
+	"portalrinth.settings.themes.exported": {
+		"message": "Theme exported"
+	},
+	"portalrinth.settings.themes.import": {
+		"message": "Import"
+	},
+	"portalrinth.settings.themes.import-full": {
+		"message": "There are already {max} themes — delete one first"
+	},
+	"portalrinth.settings.themes.import-tip": {
+		"message": "Load a theme from a file"
+	},
+	"portalrinth.settings.themes.imported": {
+		"message": "Theme loaded"
+	},
 	"portalrinth.settings.background.dim.description": {
 		"message": "For a bright or busy picture, so what is over it stays easy to read."
 	},
