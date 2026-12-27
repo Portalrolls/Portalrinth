@@ -5,7 +5,7 @@ name: Portalrinth — Windows build
 # The release workflows already build Windows, but they do it as a side effect
 # of a tagged release: they need the updater signing key, they create a release
 # (draft or not), and they run for all three platforms. None of that is wanted
-# when the question is simply "what does the current `PortalrinthS` look like
+# when the question is simply "what does the current `Portalrinth` build look like
 # on Windows", which is what this is for. This branch builds `main` plus Self-Hosted and LAN.
 #
 # Because nothing is signed, the installer cannot update itself and is not
