@@ -187,7 +187,7 @@ fn main() {
             .plugin(
                 "github-admin",
                 InlinedPlugin::new()
-                    .commands(&["begin_login", "poll_login"])
+                    .commands(&["begin_login", "poll_login", "admin_status", "logout"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),
