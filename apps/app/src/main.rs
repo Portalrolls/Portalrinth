@@ -612,6 +612,7 @@ fn main() {
     builder = builder
         .plugin(api::auth::init())
         .plugin(api::ely_auth::init())
+        .plugin(api::github_admin::init())
         .plugin(api::mr_auth::init())
         .plugin(api::onboarding_checklist::init())
         .plugin(api::import::init())
