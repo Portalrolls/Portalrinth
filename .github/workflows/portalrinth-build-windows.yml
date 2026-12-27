@@ -1,12 +1,12 @@
 name: Portalrinth — Windows build
 
-# Builds one Windows x64 installer and leaves it in the run's artifacts.
+# Builds one standard (non-admin) Windows x64 installer and leaves it in the run's artifacts.
 #
 # The release workflows already build Windows, but they do it as a side effect
 # of a tagged release: they need the updater signing key, they create a release
 # (draft or not), and they run for all three platforms. None of that is wanted
 # when the question is simply "what does the current `Portalrinth` build look like
-# on Windows", which is what this is for. This branch builds `main` plus Self-Hosted and LAN.
+# on Windows", which is what this is for. This branch builds the standard non-admin `main` build, retaining Modrinth Hosting.
 #
 # Because nothing is signed, the installer cannot update itself and is not
 # published anywhere — it is a build to try, not a release. Use
@@ -186,7 +186,7 @@ jobs:
 
       - name: Build the app frontend
         env:
-          VITE_PORTALRINTH_ADMIN_BUILD: 'true'
+          VITE_PORTALRINTH_ADMIN_BUILD: 'false'
         # The same build `beforeBuildCommand` in tauri.conf.json runs. Done as
         # its own step so a failure here is distinguishable from a failure in
         # the Tauri build.
@@ -215,7 +215,7 @@ jobs:
 
       - name: Bundle the installer
         env:
-          VITE_PORTALRINTH_ADMIN_BUILD: 'true'
+          VITE_PORTALRINTH_ADMIN_BUILD: 'false'
         # `--bundles nsis` is the one target that exists on Windows; the config
         # lists the macOS and Linux ones too, which Tauri skips on its own but
         # not before it has looked for their toolchains.
