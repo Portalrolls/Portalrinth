@@ -99,10 +99,10 @@ export interface AiProvider {
 }
 
 /**
- * The catalogue: free models only, and providers that answer from Russia
- * without a VPN. GLM (Z.AI) leads - it is the default brain. Paid and
- * trial-credit services are deliberately absent: the assistant must never
- * surprise the player with a bill. A saved choice of a provider that left
+ * The catalogue combines keyless/free options with opt-in API providers. Paid
+ * tiers are never enabled by the launcher itself: each provider requires the
+ * player's own key, and the settings explain when billing may apply. GLM
+ * (Z.AI) remains the default brain. A saved choice of a provider that left
  * the catalogue is migrated in readSettings(), and chosenModel() only ever
  * returns ids from this list - a stale or paid model id never reaches the
  * wire.
@@ -137,6 +137,22 @@ export const AI_PROVIDERS: AiProvider[] = [
 		fromRussia: true,
 		visionModel: 'glm-4.6v-flash',
 		deepModel: 'glm-4.7-flash',
+	},
+	{
+		id: 'gemini',
+		label: 'Google Gemini API',
+		baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+		needsKey: true,
+		keyUrl: 'https://aistudio.google.com/apikey',
+		models: [
+			{ id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (быстрая, универсальная)' },
+			{ id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (экономная)' },
+			{ id: 'gemini-3.1-pro', label: 'Gemini 3.1 Pro (сложные задачи)' },
+		],
+		note: 'Официальный API Google с OpenAI-совместимым интерфейсом. Есть бесплатный уровень с лимитами; платный уровень включается отдельно через Cloud Billing. Не активируй оплату, если не хочешь расходов.',
+		visionModel: 'gemini-3.8-flash',
+		visionModels: ['gemini-3.8-flash', 'gemini-3.1-pro'],
+		deepModel: 'gemini-3.1-pro',
 	},
 	{
 		id: 'genapi',
