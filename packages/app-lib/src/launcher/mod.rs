@@ -1143,21 +1143,34 @@ pub(crate) async fn launch_minecraft(
         .await
         .context("downloading log config")?;
 
-    let java_version = get_java_version_from_launch_context(
+    let java_major = required_java_major(&version_info, &applied_patches);
+    let java_version = match get_java_version_from_launch_context(
         context,
-        required_java_major(&version_info, &applied_patches),
+        java_major,
         &state.pool,
     )
     .await?
-    .ok_or(ErrorKind::LauncherError(
-        "missing correct java installation".to_string(),
-    ))?;
-
-    // Test jre version
-    let java_version =
-        crate::api::jre::check_jre(java_version.path.clone().into())
-            .await
-            .context(format!("checking Java at {}", java_version.path))?;
+    {
+        Some(java_version) => java_version,
+        None => {
+            // A stale custom or globally selected Java path must not make an
+            // otherwise valid instance impossible to launch. Install the
+            // required runtime and replace the invalid registration.
+            warn!(
+                instance_id = %instance.id,
+                java_major,
+                "No usable Java runtime is configured; installing a fresh runtime"
+            );
+            let java_path = crate::api::jre::auto_install_java(java_major)
+                .await
+                .context(format!("installing Java {java_major}"))?;
+            let java_version = crate::api::jre::check_jre(java_path)
+                .await
+                .context(format!("validating newly installed Java {java_major}"))?;
+            java_version.upsert(&state.pool).await?;
+            java_version
+        }
+    };
 
     let client_path = state
         .directories
