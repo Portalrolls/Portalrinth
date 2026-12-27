@@ -304,6 +304,34 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn retries_resume_with_last_modified_when_etag_is_missing() {
+        let modified = "Wed, 21 Oct 2015 07:28:00 GMT";
+        let (result, requests) = download(
+            vec![
+                response(
+                    "200 OK",
+                    &format!("Last-Modified: {modified}\\r\\n"),
+                    b"abcd",
+                    12,
+                ),
+                response(
+                    "206 Partial Content",
+                    &format!(
+                        "Last-Modified: {modified}\\r\\nContent-Range: bytes 4-11/12\\r\\n"
+                    ),
+                    b"efghijkl",
+                    8,
+                ),
+            ],
+            b"abcdefghijkl",
+        )
+        .await;
+        assert_eq!(result.unwrap(), b"abcdefghijkl");
+        assert!(requests[1].contains("range: bytes=4-\\r\\n"));
+        assert!(requests[1].contains(&format!("if-range: {modified}\\r\\n").to_lowercase()));
+    }
+
+    #[tokio::test]
     async fn chunked_partial_responses_are_supported() {
         let (result, requests) = download(vec![
             response("200 OK", "ETag: \"v1\"\r\n", b"abcd", 12),
