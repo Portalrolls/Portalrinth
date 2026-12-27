@@ -1,0 +1,159 @@
+use crate::api::Result;
+use serde::{Deserialize, Serialize};
+use tauri::plugin::TauriPlugin;
+use tauri::Runtime;
+
+const GITHUB_CLIENT_ID: &str = "0v23liT8gYtYnpozaNGy";
+const PORTALRINTH_OWNER_ID: u64 = 218108002;
+const DEVICE_CODE_URL: &str = "https://github.com/login/device/code";
+const ACCESS_TOKEN_URL: &str = "https://github.com/login/oauth/access_token";
+const CURRENT_USER_URL: &str = "https://api.github.com/user";
+const DEVICE_GRANT_TYPE: &str =
+    "urn:ietf:params:oauth:grant-type:device_code";
+
+pub fn init<R: Runtime>() -> TauriPlugin<R> {
+    tauri::plugin::Builder::<R>::new("github-admin")
+        .invoke_handler(tauri::generate_handler![
+            begin_login,
+            poll_login,
+        ])
+        .build()
+}
+
+#[derive(Debug, Deserialize)]
+struct DeviceCodeResponse {
+    device_code: String,
+    user_code: String,
+    verification_uri: String,
+    expires_in: u64,
+    interval: u64,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DeviceAuthorization {
+    device_code: String,
+    user_code: String,
+    verification_uri: String,
+    expires_in: u64,
+    interval: u64,
+}
+
+#[derive(Debug, Deserialize)]
+struct AccessTokenResponse {
+    access_token: Option<String>,
+    error: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct GithubUser {
+    id: u64,
+    login: String,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(tag = "status", rename_all = "snake_case")]
+enum LoginPollResult {
+    Pending,
+    SlowDown { interval: u64 },
+    Authorized { login: String },
+    Expired,
+    Denied,
+    NotAllowed,
+}
+
+fn client() -> Result<reqwest::Client> {
+    Ok(reqwest::Client::builder()
+        .user_agent("Portalrinth")
+        .timeout(std::time::Duration::from_secs(15))
+        .build()?)
+}
+
+/// Starts GitHub's OAuth Device Flow. The device code is short-lived and is
+/// used only to poll this authorization attempt; no access token is exposed
+/// to the frontend or written to disk.
+#[tauri::command]
+async fn begin_login() -> Result<DeviceAuthorization> {
+    let response = client()?
+        .post(DEVICE_CODE_URL)
+        .header(reqwest::header::ACCEPT, "application/json")
+        .form(&[
+            ("client_id", GITHUB_CLIENT_ID),
+            ("scope", "read:user"),
+        ])
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<DeviceCodeResponse>()
+        .await?;
+
+    if response.verification_uri != "https://github.com/login/device" {
+        anyhow::bail!("GitHub returned an unexpected device verification URL");
+    }
+
+    Ok(DeviceAuthorization {
+        device_code: response.device_code,
+        user_code: response.user_code,
+        verification_uri: response.verification_uri,
+        expires_in: response.expires_in,
+        interval: response.interval.max(5),
+    })
+}
+
+/// Checks one Device Flow poll. Only the numeric GitHub account ID belonging
+/// to the Portalrinth repository owner is accepted for admin access.
+#[tauri::command]
+async fn poll_login(device_code: String) -> Result<LoginPollResult> {
+    if device_code.is_empty() || device_code.len() > 512 {
+        anyhow::bail!("Invalid GitHub device authorization code");
+    }
+
+    let response = client()?
+        .post(ACCESS_TOKEN_URL)
+        .header(reqwest::header::ACCEPT, "application/json")
+        .form(&[
+            ("client_id", GITHUB_CLIENT_ID),
+            ("device_code", device_code.as_str()),
+            ("grant_type", DEVICE_GRANT_TYPE),
+        ])
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<AccessTokenResponse>()
+        .await?;
+
+    let Some(access_token) = response.access_token else {
+        return Ok(match response.error.as_deref() {
+            Some("authorization_pending") => LoginPollResult::Pending,
+            Some("slow_down") => LoginPollResult::SlowDown { interval: 5 },
+            Some("expired_token") => LoginPollResult::Expired,
+            Some("access_denied") => LoginPollResult::Denied,
+            Some(error) => anyhow::bail!("GitHub Device Flow failed: {error}"),
+            None => anyhow::bail!("GitHub returned an empty access token response"),
+        });
+    };
+
+    let user = client()?
+        .get(CURRENT_USER_URL)
+        .bearer_auth(&access_token)
+        .header("X-GitHub-Api-Version", "2022-11-28")
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<GithubUser>()
+        .await?;
+
+    // Drop the short-lived token immediately after identity verification.
+    drop(access_token);
+
+    if user.id != PORTALRINTH_OWNER_ID {
+        tracing::warn!(
+            github_user_id = user.id,
+            github_login = %user.login,
+            "Rejected GitHub admin authorization for a non-owner account"
+        );
+        return Ok(LoginPollResult::NotAllowed);
+    }
+
+    Ok(LoginPollResult::Authorized { login: user.login })
+}
