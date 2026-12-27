@@ -184,15 +184,7 @@ fn main() {
                         DefaultPermissionRule::AllowAllCommands,
                     ),
             )
-            .plugin(
-                "github-admin",
-                InlinedPlugin::new()
-                    .commands(&["begin_login", "poll_login", "admin_status", "logout"])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
+.plugin(
                 "onboarding-checklist",
                 InlinedPlugin::new()
                     .commands(&["get_onboarding_checklist"])
