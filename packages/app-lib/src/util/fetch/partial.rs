@@ -310,14 +310,14 @@ mod tests {
             vec![
                 response(
                     "200 OK",
-                    &format!("Last-Modified: {modified}\\r\\n"),
+                    &format!("Last-Modified: {modified}\r\n"),
                     b"abcd",
                     12,
                 ),
                 response(
                     "206 Partial Content",
                     &format!(
-                        "Last-Modified: {modified}\\r\\nContent-Range: bytes 4-11/12\\r\\n"
+                        "Last-Modified: {modified}\r\nContent-Range: bytes 4-11/12\r\n"
                     ),
                     b"efghijkl",
                     8,
@@ -327,8 +327,8 @@ mod tests {
         )
         .await;
         assert_eq!(result.unwrap(), b"abcdefghijkl");
-        assert!(requests[1].contains("range: bytes=4-\\r\\n"));
-        assert!(requests[1].contains(&format!("if-range: {modified}\\r\\n").to_lowercase()));
+        assert!(requests[1].contains("range: bytes=4-\r\n"));
+        assert!(requests[1].contains(&format!("if-range: {modified}\r\n").to_lowercase()));
     }
 
     #[tokio::test]
