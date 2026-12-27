@@ -1,7 +1,9 @@
 use super::{DownloadedFile, DownloadedFilePath, FetchProgressFn};
 use crate::util::content_hash::{ContentHasher, temporary_file};
 use futures::StreamExt;
-use reqwest::header::{ACCEPT_ENCODING, CONTENT_RANGE, ETAG, IF_RANGE, RANGE};
+use reqwest::header::{
+    ACCEPT_ENCODING, CONTENT_RANGE, ETAG, IF_RANGE, LAST_MODIFIED, IF_RANGE, RANGE,
+};
 use reqwest::{RequestBuilder, Response, StatusCode};
 use std::path::Path;
 use std::sync::Arc;
@@ -14,7 +16,7 @@ pub(super) struct PartialDownload {
     hasher: ContentHasher,
     size: u64,
     total: Option<u64>,
-    etag: Option<reqwest::header::HeaderValue>,
+    validator: Option<reqwest::header::HeaderValue>,
 }
 
 impl PartialDownload {
@@ -26,18 +28,18 @@ impl PartialDownload {
             hasher: ContentHasher::default(),
             size: 0,
             total: None,
-            etag: None,
+            validator: None,
         })
     }
 
     pub(super) fn headers(&self, request: RequestBuilder) -> RequestBuilder {
         let request = request.header(ACCEPT_ENCODING, "identity");
         if self.size > 0
-            && let Some(etag) = &self.etag
+            && let Some(validator) = &self.validator
         {
             request
                 .header(RANGE, format!("bytes={}-", self.size))
-                .header(IF_RANGE, etag)
+                .header(IF_RANGE, validator)
         } else {
             request
         }
@@ -53,7 +55,7 @@ impl PartialDownload {
         self.hasher = ContentHasher::default();
         self.size = 0;
         self.total = None;
-        self.etag = None;
+        self.validator = None;
         Ok(())
     }
 
@@ -62,11 +64,7 @@ impl PartialDownload {
         response: Response,
         mut progress: Option<&mut FetchProgressFn<'_>>,
     ) -> crate::Result<()> {
-        let etag = response.headers().get(ETAG).cloned().filter(|value| {
-            value.to_str().is_ok_and(|value| {
-                value.starts_with('"') && value.ends_with('"')
-            })
-        });
+        let validator = resume_validator(response.headers());
         let response_end;
         if response.status() == StatusCode::PARTIAL_CONTENT {
             let range = response
@@ -75,8 +73,8 @@ impl PartialDownload {
                 .and_then(|value| value.to_str().ok())
                 .and_then(content_range);
             let valid = self.size > 0
-                && self.etag.is_some()
-                && etag == self.etag
+                && self.validator.is_some()
+                && validator == self.validator
                 && range.is_some_and(|(start, end, total)| {
                     start == self.size
                         && Some(total) == self.total
@@ -95,7 +93,7 @@ impl PartialDownload {
         } else {
             self.reset().await?;
             self.total = response.content_length();
-            self.etag = etag.filter(|_| self.total.is_some());
+            self.validator = validator.filter(|_| self.total.is_some());
             response_end = self.total;
         }
         let mut stream = response.bytes_stream();
@@ -149,6 +147,33 @@ impl PartialDownload {
             path: DownloadedFilePath::Temporary(Arc::new(self.path), hashes),
         })
     }
+}
+
+
+/// Prefer a strong ETag, but accept a valid Last-Modified date as an HTTP
+/// If-Range validator when the CDN does not provide an ETag.
+fn resume_validator(
+    headers: &reqwest::header::HeaderMap,
+) -> Option<reqwest::header::HeaderValue> {
+    headers
+        .get(ETAG)
+        .filter(|value| {
+            value.to_str().is_ok_and(|value| {
+                value.starts_with('"') && value.ends_with('"')
+            })
+        })
+        .cloned()
+        .or_else(|| {
+            headers
+                .get(LAST_MODIFIED)
+                .filter(|value| {
+                    value
+                        .to_str()
+                        .ok()
+                        .is_some_and(|value| httpdate::parse_http_date(value).is_ok())
+                })
+                .cloned()
+        })
 }
 
 fn content_range(value: &str) -> Option<(u64, u64, u64)> {
