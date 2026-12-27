@@ -15,6 +15,7 @@ import { toError } from '@/helpers/errors'
 import {
 	install_job_cancel,
 	install_job_dismiss,
+	install_job_get,
 	install_job_list,
 	install_job_pause,
 	install_job_resume,
@@ -499,28 +500,46 @@ export function useDownloadManager() {
 		}
 		if (!jobs.value.get(id)?.can_cancel) return
 		await runAction(id, async () => {
-			const canceled = await install_job_cancel(id)
-			if (canceled.status !== 'canceled') {
-				applyJobUpdate(canceled)
+			const requested = await install_job_cancel(id)
+			if (!requested.canceling && requested.status !== 'canceled') {
+				applyJobUpdate(requested)
 				return
 			}
 
-			// Cancellation is a removal, not a completed download to keep in
-			// history. Hide it from every surface immediately and suppress any
-			// late progress events or polling snapshots for this job.
+			// The backend acknowledges cancellation before its worker finishes
+			// rollback. Hide the task immediately, then wait for the terminal
+			// state before removing its persisted history row.
 			dismissedJobs.add(id)
 			jobs.value.delete(id)
 			transfer.remove(id)
 			overallProgress.remove(id)
 
 			try {
-				await install_job_dismiss(id)
+				let terminal = requested
+				const deadline = Date.now() + 120_000
+				while (
+					(terminal.status === 'queued' || terminal.status === 'running') &&
+					Date.now() < deadline
+				) {
+					await new Promise((resolve) => setTimeout(resolve, 500))
+					terminal = await install_job_get(id)
+				}
+
+				if (terminal.status === 'canceled') {
+					await install_job_dismiss(id)
+				} else {
+					// The install may have finished successfully while the cancel
+					// request was in flight, or rollback may have failed. Preserve
+					// that final result instead of silently discarding it.
+					dismissedJobs.delete(id)
+					applyJobUpdate(terminal)
+				}
 			} catch (error) {
-				// Restore the canceled row if the backend could not persist its
-				// dismissal, so it remains recoverable rather than disappearing
-				// only until the next launcher restart.
+				// If persistence or polling fails, restore a visible row so the
+				// user can still inspect or dismiss it.
 				dismissedJobs.delete(id)
-				applyJobUpdate(canceled)
+				const latest = await install_job_get(id).catch(() => null)
+				if (latest) applyJobUpdate(latest)
 				throw error
 			}
 		})
