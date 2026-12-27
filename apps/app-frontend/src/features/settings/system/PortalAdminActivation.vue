@@ -17,7 +17,6 @@ const device = ref<Awaited<ReturnType<typeof beginGithubAdminLogin>> | null>(nul
 const busy = ref(false)
 const polling = ref(false)
 const error = ref('')
-const status = ref('')
 let cancelled = false
 
 const messages = defineMessages({
@@ -79,7 +78,6 @@ async function activate(): Promise<void> {
 	cancelled = false
 	busy.value = true
 	error.value = ''
-	status.value = ''
 	device.value = null
 
 	try {
@@ -98,7 +96,6 @@ async function activate(): Promise<void> {
 			const result = await pollGithubAdminLogin(authorization.deviceCode)
 			switch (result.status) {
 				case 'pending':
-					status.value = 'waiting'
 					break
 				case 'slow_down':
 					interval += result.interval * 1000
@@ -107,7 +104,6 @@ async function activate(): Promise<void> {
 				case 'authorized':
 					completeGithubAdminLogin(result.login)
 					device.value = null
-					status.value = ''
 					return
 				case 'not_allowed':
 					error.value = 'not-allowed'
