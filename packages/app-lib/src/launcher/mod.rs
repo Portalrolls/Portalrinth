@@ -176,9 +176,25 @@ pub async fn get_java_version_from_launch_context(
         }
     }
 
-    let java_version = JavaVersion::get(java_major, pool).await?;
+    let Some(java_version) = JavaVersion::get(java_major, pool).await? else {
+        return Ok(None);
+    };
 
-    Ok(java_version)
+    match crate::api::jre::check_jre(
+        std::path::PathBuf::from(&java_version.path),
+    )
+    .await
+    {
+        Ok(checked) => Ok(Some(checked)),
+        Err(error) => {
+            tracing::warn!(
+                java_major,
+                java_path = %java_version.path,
+                "The registered Java runtime is no longer usable: {error}"
+            );
+            Ok(None)
+        }
+    }
 }
 
 pub async fn get_loader_version_from_profile(
