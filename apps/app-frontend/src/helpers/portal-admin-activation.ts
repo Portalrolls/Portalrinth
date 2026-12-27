@@ -1,5 +1,4 @@
-import { useStorage } from '@vueuse/core'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 
 export type GithubDeviceAuthorization = {
@@ -18,8 +17,10 @@ export type GithubLoginPollResult =
 	| { status: 'denied' }
 	| { status: 'not_allowed' }
 
-const activated = useStorage<boolean>('portalrinth-github-admin-authorized', false)
-const githubLogin = useStorage<string | null>('portalrinth-github-admin-login', null)
+// Authorization is deliberately held by the Rust process, never by a
+// frontend-editable LocalStorage flag. It is reset when the launcher exits.
+const activated = ref(false)
+const githubLogin = ref<string | null>(null)
 
 export const adminSectionsEnabled = computed(
 	() => __PORTALRINTH_ADMIN_BUILD__ || activated.value,
@@ -33,15 +34,24 @@ export async function beginGithubAdminLogin(): Promise<GithubDeviceAuthorization
 export async function pollGithubAdminLogin(
 	deviceCode: string,
 ): Promise<GithubLoginPollResult> {
-	return invoke('plugin:github-admin|poll_login', { deviceCode })
+	const result = await invoke<GithubLoginPollResult>('plugin:github-admin|poll_login', {
+		deviceCode,
+	})
+	if (result.status === 'authorized') {
+		activated.value = true
+		githubLogin.value = result.login
+	}
+	return result
 }
 
 export function completeGithubAdminLogin(login: string): void {
-	githubLogin.value = login
+	// The backend has already verified the numeric GitHub account ID.
 	activated.value = true
+	githubLogin.value = login
 }
 
-export function logoutGithubAdmin(): void {
+export async function logoutGithubAdmin(): Promise<void> {
+	await invoke('plugin:github-admin|logout')
 	activated.value = false
 	githubLogin.value = null
 }
