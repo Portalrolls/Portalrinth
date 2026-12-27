@@ -44,6 +44,7 @@ fn main() {
                         "get_default_user",
                         "set_default_user",
                         "get_users",
+                        "is_portalrinth_admin",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
