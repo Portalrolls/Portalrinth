@@ -1,7 +1,6 @@
-#![cfg_attr(
-    all(not(debug_assertions), target_os = "windows"),
-    windows_subsystem = "windows"
-)]
+// The launcher is a GUI application. Do not let Windows attach or create a
+// console window for either release or development builds.
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 #![recursion_limit = "256"]
 
 use anyhow::Context;
