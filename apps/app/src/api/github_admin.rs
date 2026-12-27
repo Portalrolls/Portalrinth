@@ -13,10 +13,7 @@ const DEVICE_GRANT_TYPE: &str =
 
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::<R>::new("github-admin")
-        .invoke_handler(tauri::generate_handler![
-            begin_login,
-            poll_login,
-        ])
+        .invoke_handler(tauri::generate_handler![begin_login, poll_login])
         .build()
 }
 
@@ -76,7 +73,10 @@ fn client() -> Result<tauri_plugin_http::reqwest::Client> {
 async fn begin_login() -> Result<DeviceAuthorization> {
     let response = client()?
         .post(DEVICE_CODE_URL)
-        .header(tauri_plugin_http::reqwest::header::ACCEPT, "application/json")
+        .header(
+            tauri_plugin_http::reqwest::header::ACCEPT,
+            "application/json",
+        )
         .form(&[
             ("client_id", GITHUB_CLIENT_ID),
             ("scope", "read:user"),
@@ -88,7 +88,10 @@ async fn begin_login() -> Result<DeviceAuthorization> {
         .await?;
 
     if response.verification_uri != "https://github.com/login/device" {
-        return Err(anyhow::anyhow!("GitHub returned an unexpected device verification URL").into());
+        return Err(anyhow::anyhow!(
+            "GitHub returned an unexpected device verification URL"
+        )
+        .into());
     }
 
     Ok(DeviceAuthorization {
@@ -110,7 +113,10 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
 
     let response = client()?
         .post(ACCESS_TOKEN_URL)
-        .header(tauri_plugin_http::reqwest::header::ACCEPT, "application/json")
+        .header(
+            tauri_plugin_http::reqwest::header::ACCEPT,
+            "application/json",
+        )
         .form(&[
             ("client_id", GITHUB_CLIENT_ID),
             ("device_code", device_code.as_str()),
@@ -123,14 +129,21 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
         .await?;
 
     let Some(access_token) = response.access_token else {
-        return Ok(match response.error.as_deref() {
-            Some("authorization_pending") => LoginPollResult::Pending,
-            Some("slow_down") => LoginPollResult::SlowDown { interval: 5 },
-            Some("expired_token") => LoginPollResult::Expired,
-            Some("access_denied") => LoginPollResult::Denied,
-            Some(error) => {\n                return Err(anyhow::anyhow!("GitHub Device Flow failed: {error}").into());\n            }
-            None => {\n                return Err(anyhow::anyhow!("GitHub returned an empty access token response").into());\n            }
-        });
+        return match response.error.as_deref() {
+            Some("authorization_pending") => Ok(LoginPollResult::Pending),
+            Some("slow_down") => {
+                Ok(LoginPollResult::SlowDown { interval: 5 })
+            }
+            Some("expired_token") => Ok(LoginPollResult::Expired),
+            Some("access_denied") => Ok(LoginPollResult::Denied),
+            Some(error) => Err(
+                anyhow::anyhow!("GitHub Device Flow failed: {error}").into(),
+            ),
+            None => Err(anyhow::anyhow!(
+                "GitHub returned an empty access token response"
+            )
+            .into()),
+        };
     };
 
     let user = client()?
