@@ -62,8 +62,8 @@ enum LoginPollResult {
     NotAllowed,
 }
 
-fn client() -> Result<reqwest::Client> {
-    Ok(reqwest::Client::builder()
+fn client() -> Result<tauri_plugin_http::reqwest::Client> {
+    Ok(tauri_plugin_http::reqwest::Client::builder()
         .user_agent("Portalrinth")
         .timeout(std::time::Duration::from_secs(15))
         .build()?)
@@ -76,7 +76,7 @@ fn client() -> Result<reqwest::Client> {
 async fn begin_login() -> Result<DeviceAuthorization> {
     let response = client()?
         .post(DEVICE_CODE_URL)
-        .header(reqwest::header::ACCEPT, "application/json")
+        .header(tauri_plugin_http::reqwest::header::ACCEPT, "application/json")
         .form(&[
             ("client_id", GITHUB_CLIENT_ID),
             ("scope", "read:user"),
@@ -88,7 +88,7 @@ async fn begin_login() -> Result<DeviceAuthorization> {
         .await?;
 
     if response.verification_uri != "https://github.com/login/device" {
-        anyhow::bail!("GitHub returned an unexpected device verification URL");
+        return Err(anyhow::anyhow!("GitHub returned an unexpected device verification URL").into());
     }
 
     Ok(DeviceAuthorization {
@@ -105,12 +105,12 @@ async fn begin_login() -> Result<DeviceAuthorization> {
 #[tauri::command]
 async fn poll_login(device_code: String) -> Result<LoginPollResult> {
     if device_code.is_empty() || device_code.len() > 512 {
-        anyhow::bail!("Invalid GitHub device authorization code");
+        return Err(anyhow::anyhow!("Invalid GitHub device authorization code").into());
     }
 
     let response = client()?
         .post(ACCESS_TOKEN_URL)
-        .header(reqwest::header::ACCEPT, "application/json")
+        .header(tauri_plugin_http::reqwest::header::ACCEPT, "application/json")
         .form(&[
             ("client_id", GITHUB_CLIENT_ID),
             ("device_code", device_code.as_str()),
@@ -128,8 +128,8 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
             Some("slow_down") => LoginPollResult::SlowDown { interval: 5 },
             Some("expired_token") => LoginPollResult::Expired,
             Some("access_denied") => LoginPollResult::Denied,
-            Some(error) => return Err(anyhow::anyhow!("GitHub Device Flow failed: {error}").into()),
-            None => return Err(anyhow::anyhow!("GitHub returned an empty access token response").into()),
+            Some(error) => {\n                return Err(anyhow::anyhow!("GitHub Device Flow failed: {error}").into());\n            }
+            None => {\n                return Err(anyhow::anyhow!("GitHub returned an empty access token response").into());\n            }
         });
     };
 
