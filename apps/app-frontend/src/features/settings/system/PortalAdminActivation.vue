@@ -99,7 +99,6 @@ async function activate(): Promise<void> {
 					break
 				case 'slow_down':
 					interval += result.interval * 1000
-					status.value = 'waiting'
 					break
 				case 'authorized':
 					completeGithubAdminLogin(result.login)
@@ -152,7 +151,6 @@ function errorMessage() {
 function logout(): void {
 	cancelled = true
 	device.value = null
-	status.value = ''
 	error.value = ''
 	logoutGithubAdmin()
 }
