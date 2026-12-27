@@ -66,6 +66,13 @@ fn client() -> Result<tauri_plugin_http::reqwest::Client> {
         .build()?)
 }
 
+async fn parse_json<T: serde::de::DeserializeOwned>(
+    response: tauri_plugin_http::reqwest::Response,
+) -> Result<T> {
+    let body = response.bytes().await?;
+    Ok(serde_json::from_slice(&body)?)
+}
+
 /// Starts GitHub's OAuth Device Flow. The device code is short-lived and is
 /// used only to poll this authorization attempt; no access token is exposed
 /// to the frontend or written to disk.
@@ -83,9 +90,9 @@ async fn begin_login() -> Result<DeviceAuthorization> {
         ])
         .send()
         .await?
-        .error_for_status()?
-        .json::<DeviceCodeResponse>()
-        .await?;
+        .error_for_status()?;
+
+    let response = parse_json::<DeviceCodeResponse>(response).await?;
 
     if response.verification_uri != "https://github.com/login/device" {
         return Err(anyhow::anyhow!(
@@ -124,9 +131,9 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
         ])
         .send()
         .await?
-        .error_for_status()?
-        .json::<AccessTokenResponse>()
-        .await?;
+        .error_for_status()?;
+
+    let response = parse_json::<AccessTokenResponse>(response).await?;
 
     let Some(access_token) = response.access_token else {
         return match response.error.as_deref() {
@@ -146,15 +153,15 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
         };
     };
 
-    let user = client()?
+    let user_response = client()?
         .get(CURRENT_USER_URL)
         .bearer_auth(&access_token)
         .header("X-GitHub-Api-Version", "2022-11-28")
         .send()
         .await?
-        .error_for_status()?
-        .json::<GithubUser>()
-        .await?;
+        .error_for_status()?;
+
+    let user = parse_json::<GithubUser>(user_response).await?;
 
     // Drop the short-lived token immediately after identity verification.
     drop(access_token);
