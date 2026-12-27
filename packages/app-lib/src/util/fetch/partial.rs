@@ -2,7 +2,7 @@ use super::{DownloadedFile, DownloadedFilePath, FetchProgressFn};
 use crate::util::content_hash::{ContentHasher, temporary_file};
 use futures::StreamExt;
 use reqwest::header::{
-    ACCEPT_ENCODING, CONTENT_RANGE, ETAG, IF_RANGE, LAST_MODIFIED, IF_RANGE, RANGE,
+    ACCEPT_ENCODING, CONTENT_RANGE, ETAG, IF_RANGE, LAST_MODIFIED, RANGE,
 };
 use reqwest::{RequestBuilder, Response, StatusCode};
 use std::path::Path;
