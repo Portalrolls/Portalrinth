@@ -233,6 +233,64 @@ jobs:
           prerelease: true
           args: ${{ matrix.args }}
 
+      - name: Verify Windows app uses the GUI subsystem
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "target/release/theseus_gui.exe",
+            "target/release/Portalrinth.exe"
+          )
+          $exe = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $exe) {
+            throw "Could not find the compiled Portalrinth executable in target/release."
+          }
+
+          $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $exe))
+          $peOffset = [BitConverter]::ToInt32($bytes, 0x3c)
+          $subsystem = [BitConverter]::ToUInt16($bytes, $peOffset + 24 + 68)
+          if ($subsystem -ne 2) {
+            throw "Portalrinth.exe is not a Windows GUI application (PE subsystem: $subsystem). A console window could appear."
+          }
+          Write-Host "Verified: $exe uses the Windows GUI subsystem; no console window will be created."
+
+      - name: Verify platform installers
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          require_bundle() {
+            local pattern="$1"
+            if ! compgen -G "$pattern" >/dev/null; then
+              echo "::error::Expected release artifact not found: $pattern"
+              exit 1
+            fi
+            echo "Found: $pattern"
+          }
+
+          case "$RUNNER_OS" in
+            Windows)
+              require_bundle 'target/release/bundle/nsis/*.exe'
+              ;;
+            macOS)
+              require_bundle 'target/release/bundle/dmg/*.dmg'
+              app_bundle=$(find target/release/bundle/macos -maxdepth 1 -type d -name '*.app' -print -quit)
+              if [ -z "$app_bundle" ]; then
+                echo "::error::The macOS .app bundle was not produced."
+                exit 1
+              fi
+              echo "Found: $app_bundle"
+              ;;
+            Linux)
+              require_bundle 'target/release/bundle/appimage/*.AppImage'
+              require_bundle 'target/release/bundle/deb/*.deb'
+              ;;
+            *)
+              echo "::error::Unsupported release runner: $RUNNER_OS"
+              exit 1
+              ;;
+          esac
+
   # Same presentation pass as the stable workflow — release notes from the
   # changelog and no updater plumbing left on the release page — except that
   # `latest.json` is discarded rather than committed to the `updater` branch.
