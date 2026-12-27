@@ -745,6 +745,24 @@ function togglePlus() {
 	plusOpen.value = !plusOpen.value
 }
 
+async function openAiStudio(url: string) {
+	plusOpen.value = false
+	try {
+		const { openUrl } = await import('@tauri-apps/plugin-opener')
+		await openUrl(url)
+	} catch (error) {
+		errorText.value = `Не удалось открыть AI Studio: ${String(error)}`
+	}
+}
+
+function openSkinStudio() {
+	void openAiStudio('https://genmc.app/skin')
+}
+
+function openBuildStudio() {
+	void openAiStudio('https://genmc.app/')
+}
+
 // ---- Modes: web search and deep thinking ---------------------------------
 
 function toggleWebSearch() {
@@ -2409,6 +2427,8 @@ defineExpose({ send })
 							:focus-options="FOCUS_OPTIONS"
 							@attach="plusAttach"
 							@slash="openSlashFromMenu"
+							@skin-studio="openSkinStudio"
+							@build-studio="openBuildStudio"
 							@close="plusOpen = false"
 						/>
 					</Transition>
