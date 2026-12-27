@@ -498,7 +498,32 @@ export function useDownloadManager() {
 			return
 		}
 		if (!jobs.value.get(id)?.can_cancel) return
-		await runJobAction(id, () => install_job_cancel(id))
+		await runAction(id, async () => {
+			const canceled = await install_job_cancel(id)
+			if (canceled.status !== 'canceled') {
+				applyJobUpdate(canceled)
+				return
+			}
+
+			// Cancellation is a removal, not a completed download to keep in
+			// history. Hide it from every surface immediately and suppress any
+			// late progress events or polling snapshots for this job.
+			dismissedJobs.add(id)
+			jobs.value.delete(id)
+			transfer.remove(id)
+			overallProgress.remove(id)
+
+			try {
+				await install_job_dismiss(id)
+			} catch (error) {
+				// Restore the canceled row if the backend could not persist its
+				// dismissal, so it remains recoverable rather than disappearing
+				// only until the next launcher restart.
+				dismissedJobs.delete(id)
+				applyJobUpdate(canceled)
+				throw error
+			}
+		})
 	}
 
 	async function togglePause(id: string) {
