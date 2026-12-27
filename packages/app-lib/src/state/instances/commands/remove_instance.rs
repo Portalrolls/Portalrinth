@@ -8,13 +8,21 @@ pub(crate) async fn remove_instance(
     instance_id: &str,
     state: &State,
 ) -> crate::Result<()> {
-    let instance = instance_rows::get_instance_by_id(instance_id, &state.pool)
-        .await?
-        .ok_or(crate::ErrorKind::InputError("unknown instance".to_string()))?;
+    // Serialize deletion before looking up the row. Two remove requests can
+    // arrive close together (for example, a repeated UI action); looking up
+    // before acquiring these locks lets both requests observe the row, then
+    // the second one fails with "unknown instance" after the first deletes it.
     let _synced_options_lock = state.synced_options.lock().await;
     let _content_lock = state.instance_locks.lock_content(instance_id).await;
     let _store_lock = state.content_store.files_lock.lock().await;
     let _store_lease = state.content_store.lease().await;
+    let Some(instance) =
+        instance_rows::get_instance_by_id(instance_id, &state.pool).await?
+    else {
+        // Deletion is idempotent: the instance may already have been removed
+        // by another request while this one was waiting for the locks.
+        return Ok(());
+    };
     if crate::state::instance_has_running_process(instance_id, state).await? {
         bail!(ErrorKind::InputError(
             "stop this instance before removing it".to_string(),
