@@ -25,6 +25,15 @@
 			{{ formatMessage(commonMessages.deleteLabel) }}
 		</Button>
 		<Button
+			v-if="showCopy && hasLogs"
+			type="quiet"
+			size="lg"
+			@click="emit('copy')"
+		>
+			<CopyIcon aria-hidden="true" />
+			{{ formatMessage(messages.copy) }}
+		</Button>
+		<Button
 			v-if="showOpenFile"
 			type="quiet"
 			class="!text-sm !font-medium"
@@ -57,6 +66,7 @@
 <script setup lang="ts">
 import {
 	ContractIcon,
+	CopyIcon,
 	ExpandIcon,
 	FolderOpenIcon,
 	ShareIcon,
@@ -79,6 +89,10 @@ const messages = defineMessages({
 		id: 'console.actions.share',
 		defaultMessage: 'Share',
 	},
+	copy: {
+		id: 'console.actions.copy',
+		defaultMessage: 'Copy',
+	},
 	collapse: {
 		id: 'console.actions.collapse',
 		defaultMessage: 'Collapse',
@@ -93,6 +107,7 @@ defineProps<{
 	showClear?: boolean
 	hasLogs?: boolean
 	showOpenFile?: boolean
+	showCopy?: boolean
 	openFileLabel?: string
 	hideShare?: boolean
 	shareDisabled?: boolean
@@ -109,6 +124,7 @@ defineProps<{
 const emit = defineEmits<{
 	clear: []
 	'open-file': []
+	copy: []
 	share: []
 	'toggle-fullscreen': []
 	delete: []
