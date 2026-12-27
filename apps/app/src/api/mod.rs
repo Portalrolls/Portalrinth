@@ -52,6 +52,7 @@ pub fn signin_webview<R: Runtime>(
 
 pub mod auth;
 pub mod ely_auth;
+pub mod github_admin;
 pub mod import;
 pub mod install;
 pub mod instance;
