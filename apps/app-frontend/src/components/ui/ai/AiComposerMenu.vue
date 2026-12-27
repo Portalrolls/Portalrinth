@@ -6,6 +6,7 @@ import {
 	GlobeIcon,
 	HammerIcon,
 	MessagesSquareIcon,
+	PaletteIcon,
 	TerminalSquareIcon,
 } from '@modrinth/assets'
 import { Toggle, useVIntl } from '@modrinth/ui'
@@ -17,7 +18,13 @@ defineProps<{
 	focusOptions: { id: AiFocus; icon: Component; label: string }[]
 }>()
 
-const emit = defineEmits<{ attach: []; slash: []; close: [] }>()
+const emit = defineEmits<{
+	attach: []
+	slash: []
+	close: []
+	'skin-studio': []
+	'build-studio': []
+}>()
 
 const { formatMessage } = useVIntl()
 const messages = {
@@ -36,6 +43,10 @@ const messages = {
 	attachHint: { id: 'app.ai.composer.attach-hint', defaultMessage: 'Картинка, лог, конфиг' },
 	commands: { id: 'app.ai.composer.commands', defaultMessage: 'Команды' },
 	commandsHint: { id: 'app.ai.composer.commands-hint', defaultMessage: 'Задачи и навыки' },
+	skinStudio: { id: 'app.ai.composer.skin-studio', defaultMessage: 'Создать скин' },
+	skinStudioHint: { id: 'app.ai.composer.skin-studio-hint', defaultMessage: 'AI-редактор 64×64 и 3D-примерка' },
+	buildStudio: { id: 'app.ai.composer.build-studio', defaultMessage: 'Построить структуру' },
+	buildStudioHint: { id: 'app.ai.composer.build-studio-hint', defaultMessage: 'Генерация постройки и экспорт схемы' },
 	tools: { id: 'app.ai.composer.tools', defaultMessage: 'Возможности' },
 	web: { id: 'app.ai.composer.web', defaultMessage: 'Веб-поиск' },
 	webHint: { id: 'app.ai.composer.web-hint', defaultMessage: 'Свежие данные из интернета' },
@@ -121,6 +132,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 						<kbd class="ai-composer-kbd">/</kbd>
 					</span>
 					<span class="ai-composer-action-hint">{{ formatMessage(messages.commandsHint) }}</span>
+				</span>
+			</button>
+		</div>
+
+		<div class="ai-composer-actions">
+			<button type="button" class="ai-composer-action" @click="emit('skin-studio')">
+				<span class="ai-composer-action-icon"><PaletteIcon class="size-4" /></span>
+				<span class="min-w-0">
+					<span class="ai-composer-action-title">{{ formatMessage(messages.skinStudio) }}</span>
+					<span class="ai-composer-action-hint">{{ formatMessage(messages.skinStudioHint) }}</span>
+				</span>
+			</button>
+			<button type="button" class="ai-composer-action" @click="emit('build-studio')">
+				<span class="ai-composer-action-icon"><HammerIcon class="size-4" /></span>
+				<span class="min-w-0">
+					<span class="ai-composer-action-title">{{ formatMessage(messages.buildStudio) }}</span>
+					<span class="ai-composer-action-hint">{{ formatMessage(messages.buildStudioHint) }}</span>
 				</span>
 			</button>
 		</div>
