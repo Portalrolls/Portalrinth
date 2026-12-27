@@ -1172,7 +1172,7 @@ pub(crate) async fn launch_minecraft(
             // A stale custom or globally selected Java path must not make an
             // otherwise valid instance impossible to launch. Install the
             // required runtime and replace the invalid registration.
-            warn!(
+            tracing::warn!(
                 instance_id = %instance.id,
                 java_major,
                 "No usable Java runtime is configured; installing a fresh runtime"
