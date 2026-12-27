@@ -128,8 +128,8 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
             Some("slow_down") => LoginPollResult::SlowDown { interval: 5 },
             Some("expired_token") => LoginPollResult::Expired,
             Some("access_denied") => LoginPollResult::Denied,
-            Some(error) => anyhow::bail!("GitHub Device Flow failed: {error}"),
-            None => anyhow::bail!("GitHub returned an empty access token response"),
+            Some(error) => return Err(anyhow::anyhow!("GitHub Device Flow failed: {error}").into()),
+            None => return Err(anyhow::anyhow!("GitHub returned an empty access token response").into()),
         });
     };
 
