@@ -2,19 +2,32 @@ use crate::api::Result;
 use serde::{Deserialize, Serialize};
 use tauri::plugin::TauriPlugin;
 use tauri::Runtime;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 const GITHUB_CLIENT_ID: &str = "0v23liT8gYtYnpozaNGy";
 const PORTALRINTH_OWNER_ID: u64 = 218108002;
 const DEVICE_CODE_URL: &str = "https://github.com/login/device/code";
 const ACCESS_TOKEN_URL: &str = "https://github.com/login/oauth/access_token";
 const CURRENT_USER_URL: &str = "https://api.github.com/user";
+static ADMIN_AUTHORIZED: AtomicBool = AtomicBool::new(false);
+
 const DEVICE_GRANT_TYPE: &str =
     "urn:ietf:params:oauth:grant-type:device_code";
 
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::<R>::new("github-admin")
-        .invoke_handler(tauri::generate_handler![begin_login, poll_login])
+        .invoke_handler(tauri::generate_handler![begin_login, poll_login, admin_status, logout])
         .build()
+}
+
+#[tauri::command]
+fn admin_status() -> bool {
+    ADMIN_AUTHORIZED.load(Ordering::Acquire)
+}
+
+#[tauri::command]
+fn logout() {
+    ADMIN_AUTHORIZED.store(false, Ordering::Release);
 }
 
 #[derive(Debug, Deserialize)]
@@ -175,5 +188,6 @@ async fn poll_login(device_code: String) -> Result<LoginPollResult> {
         return Ok(LoginPollResult::NotAllowed);
     }
 
+    ADMIN_AUTHORIZED.store(true, Ordering::Release);
     Ok(LoginPollResult::Authorized { login: user.login })
 }
