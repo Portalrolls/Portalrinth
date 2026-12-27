@@ -62,7 +62,6 @@ import CurseforgeSettings from '@/features/settings/system/CurseforgeSettings.vu
 import HotkeysSettings from '@/features/settings/system/hotkeys-settings.vue'
 // Каталог и управление плагинами — как в Noctrinth: их рантайм, их вкладка.
 import PluginsSettings from '@/features/settings/system/PluginsSettings.vue'
-import PortalAdminActivation from '@/features/settings/system/PortalAdminActivation.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
 import { appSettingsKeys, appSettingsQueryOptions, set } from '@/helpers/settings.ts'
@@ -162,21 +161,7 @@ const tabs = [
 		content: LanguageSettings,
 		badge: commonMessages.beta,
 	},
-	...(!__PORTALRINTH_ADMIN_BUILD__
-		? [
-				{
-					name: defineMessage({
-						id: 'portalrinth.admin.activation',
-						defaultMessage: 'Portalrinth admin access',
-					}),
-					category: tabCategories.system,
-					icon: CodeIcon,
-					content: PortalAdminActivation,
-					developerOnly: true,
-				},
-			]
-		: []),
-	{
+{
 		name: commonSettingsMessages.featureFlags,
 		category: tabCategories.display,
 		icon: ToggleRightIcon,
