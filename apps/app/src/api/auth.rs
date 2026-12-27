@@ -18,6 +18,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             get_default_user,
             set_default_user,
             get_users,
+            is_portalrinth_admin,
         ])
         .build()
 }
@@ -132,4 +133,24 @@ pub async fn set_default_user(user: uuid::Uuid) -> Result<()> {
 #[tauri::command]
 pub async fn get_users() -> Result<Vec<Credentials>> {
     Ok(minecraft_auth::users().await?)
+}
+
+/// Checks whether a saved Microsoft Java account belongs to the Portalrinth owner.
+/// Ely.by and offline identities cannot pass: they have no Microsoft refresh token,
+/// and the profile name is read from the authenticated Minecraft Services token.
+#[tauri::command]
+pub async fn is_portalrinth_admin() -> Result<bool> {
+    for credentials in minecraft_auth::users().await? {
+        if credentials.refresh_token.is_empty() {
+            continue;
+        }
+
+        if let Some(profile) = credentials.online_profile().await
+            && profile.name.eq_ignore_ascii_case("Portalrolls")
+        {
+            return Ok(true);
+        }
+    }
+
+    Ok(false)
 }
