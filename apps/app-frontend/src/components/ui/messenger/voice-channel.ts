@@ -10,7 +10,7 @@ import {
 } from '@/helpers/messenger-call'
 import { type LooseRecord, serviceRequest } from '@/helpers/uprojects-service'
 
-import { openMic, playSound, routeOutput } from './devices'
+import { openMic, playSound, routeOutput, withRtcRouteMode } from './devices'
 
 type VoiceMember = { userId: string; muted: boolean; deafened: boolean }
 
@@ -169,7 +169,7 @@ async function createPeer(uid: string, offerer: boolean): Promise<RTCPeerConnect
 	const existing = peers.get(uid)
 	if (existing) return existing
 	if (!mic || uid === me || !voice.channelId) return null
-	const pc = new RTCPeerConnection(ice)
+	const pc = new RTCPeerConnection(withRtcRouteMode(ice))
 	peers.set(uid, pc)
 	mic.getTracks().forEach((track) => pc.addTrack(track, mic!))
 	pc.onicecandidate = (event) => {
