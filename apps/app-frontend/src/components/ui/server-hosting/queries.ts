@@ -1,4 +1,5 @@
 import { queryOptions } from '@tanstack/vue-query'
+import { computed } from 'vue'
 
 import { hosting_get, hosting_list } from '@/helpers/hosting'
 
@@ -17,8 +18,11 @@ export function hostedServersQueryOptions() {
 
 export function hostedServerQueryOptions(id: () => string) {
 	return queryOptions({
-		queryKey: [...hostedServersKey, 'one', id] as const,
+		// Keep the actual server ID in the key. A getter function here is not
+		// unwrapped by Vue Query and makes every server share the same cache key.
+		queryKey: computed(() => [...hostedServersKey, 'one', id()] as const),
 		queryFn: () => hosting_get(id()),
+		enabled: computed(() => Boolean(id())),
 		refetchInterval: REFETCH_INTERVAL,
 		refetchOnWindowFocus: false,
 	})
