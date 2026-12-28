@@ -675,7 +675,12 @@ fn main() {
     // who is alive before anything can exit on us.
     #[cfg(windows)]
     {
+        use std::os::windows::process::CommandExt;
+
         match std::process::Command::new("tasklist")
+            // tasklist is only used for diagnostics; never create a visible
+            // console window while the GUI launcher is starting.
+            .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
             .args(["/FI", "IMAGENAME eq Portalrinth.exe", "/FO", "CSV", "/NH"])
             .output()
         {
