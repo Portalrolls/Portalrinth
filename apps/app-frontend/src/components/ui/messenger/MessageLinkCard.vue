@@ -75,9 +75,9 @@ const query = useQuery(computed(() => ({
 			offset: 0,
 			limit: 20,
 		})
-		const hit =
-			result.hits.find((item) => item.slug?.toLowerCase() === target.slug.toLowerCase()) ??
-			result.hits[0]
+		const hit = result.hits.find(
+			(item) => item.slug?.toLowerCase() === target.slug.toLowerCase(),
+		)
 		if (!hit) throw new Error('CurseForge project not found')
 		return { title: hit.name, icon: hit.icon_url || '', route: `/curseforge/${hit.project_id}` }
 	},
