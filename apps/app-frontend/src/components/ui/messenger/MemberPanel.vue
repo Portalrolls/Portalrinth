@@ -550,4 +550,55 @@ function statusText(id: string): string {
 .msgr-members__full:hover {
 	background: var(--color-brand);
 }
+
+.msgr-members {
+	width: clamp(14rem, 19vw, 17rem);
+	flex: 0 0 clamp(14rem, 19vw, 17rem);
+	margin: 0;
+	border: 0;
+	border-left: 1px solid var(--msgr-edge);
+	border-radius: 0;
+	background: color-mix(in srgb, var(--msgr-side-bg) 96%, var(--msgr-panel));
+	box-shadow: none;
+}
+.msgr-members__scroll {
+	padding: 0.75rem 0.65rem 1rem;
+	scrollbar-gutter: stable;
+}
+.msgr-members__item {
+	min-height: 2.65rem;
+	padding: 0.36rem 0.45rem;
+	border-radius: 9px;
+}
+.msgr-members__item:hover {
+	border-color: var(--msgr-edge-soft);
+	background: var(--msgr-hover);
+}
+.msgr-members__peer {
+	margin: 0.7rem;
+	border-color: var(--msgr-edge);
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--msgr-panel) 78%, transparent);
+}
+.msgr-members__peer-body {
+	padding: 0.75rem 0.85rem 0.9rem;
+}
+@media (max-width: 1180px) {
+	.msgr-members {
+		width: 13rem;
+		flex-basis: 13rem;
+	}
+}
+@media (max-width: 920px) {
+	.msgr-members {
+		width: 11.5rem;
+		flex-basis: 11.5rem;
+	}
+}
+@media (max-width: 760px) {
+	.msgr-members {
+		display: none;
+	}
+}
+
 </style>
