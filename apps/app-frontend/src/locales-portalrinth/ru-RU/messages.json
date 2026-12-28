@@ -8321,5 +8321,24 @@
 	},
 	"skin.preview.scroll-to-zoom": {
 		"message": "Колёсико — масштаб"
+	},
+
+	"portalrinth.local-server.title": {
+		"message": "Бесплатный сервер на этом ПК"
+	},
+	"portalrinth.local-server.wip": {
+		"message": "Функция пока дорабатывается. Некоторые возможности ещё недоступны."
+	},
+	"portalrinth.local-server.description": {
+		"message": "Запусти собственный сервер Minecraft Java на своём компьютере — без подписки на хостинг."
+	},
+	"portalrinth.local-server.create": {
+		"message": "Создать сервер"
+	},
+	"portalrinth.local-server.free": {
+		"message": "БЕСПЛАТНО"
+	},
+	"portalrinth.local-server.wip-badge": {
+		"message": "В РАЗРАБОТКЕ"
 	}
 }
