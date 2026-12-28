@@ -157,8 +157,8 @@ const messages = {
 	},
 	plusAttach: { id: 'app.ai.plus.attach', defaultMessage: 'Прикрепить файл' },
 	effort: { id: 'app.ai.effort', defaultMessage: 'Раздумье' },
-	modeAsk: { id: 'app.ai.mode.ask', defaultMessage: 'Ask' },
-	modeBuild: { id: 'app.ai.mode.build', defaultMessage: 'Build' },
+	modeAsk: { id: 'app.ai.mode.ask', defaultMessage: 'Спросить' },
+	modeBuild: { id: 'app.ai.mode.build', defaultMessage: 'Выполнить' },
 	modeAskHint: {
 		id: 'app.ai.mode.ask-hint',
 		defaultMessage: 'Только отвечает и ищет, ничего не меняет в лаунчере',
