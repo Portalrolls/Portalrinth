@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 
 import { parseRich } from './rich-text'
 import { myId, state } from './store'
+import MessageLinkCard from './MessageLinkCard.vue'
 
 const props = defineProps<{ text: string }>()
 const emit = defineEmits<{ mention: [name: string, el: HTMLElement] }>()
@@ -45,6 +46,7 @@ function reveal(index: number): void {
 			>
 				{{ node.text }}
 			</button>
+			<MessageLinkCard v-else-if="node.type === 'linkCard'" :href="node.href" />
 			<a
 				v-else-if="node.type === 'link'"
 				class="msgr-rich__link"
@@ -93,7 +95,7 @@ function reveal(index: number): void {
 }
 
 .msgr-rich__link {
-	color: #7cc4ff;
+	color: var(--color-brand);
 	text-decoration: none;
 	cursor: pointer;
 }
