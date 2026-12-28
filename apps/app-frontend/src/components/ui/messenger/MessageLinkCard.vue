@@ -12,7 +12,7 @@ const router = useRouter()
 const parsed = computed(() => {
 	try {
 		const url = new URL(props.href)
-		const host = url.hostname.toLowerCase().replace(/^www\\./, '')
+		const host = url.hostname.toLowerCase().replace(/^www\./, '')
 		const parts = url.pathname.split('/').filter(Boolean)
 		if (host === 'modrinth.com' || host === 'modrinth.org') {
 			const kind = parts[0]
