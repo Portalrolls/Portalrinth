@@ -3,11 +3,12 @@ export type RichNode =
 	| { type: 'bold' | 'italic' | 'strike' | 'code' | 'spoiler'; text: string }
 	| { type: 'pre'; text: string }
 	| { type: 'link'; text: string; href: string }
+	| { type: 'linkCard'; text: string; href: string }
 	| { type: 'mention'; text: string; name: string }
 	| { type: 'br' }
 
 const INLINE =
-	/(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(__[^_\n]+__)|(~~[^~\n]+~~)|(\|\|[^|\n]+\|\|)|(\*[^*\n]+\*)|(_[^_\n]+_)|(https?:\/\/[^\s<>"']+)|(@[A-Za-z0-9_]{2,32})/g
+	/(::\*https?:\/\/[^\s<>"']+)|(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(__[^_\n]+__)|(~~[^~\n]+~~)|(\|\|[^|\n]+\|\|)|(\*[^*\n]+\*)|(_[^_\n]+_)|(https?:\/\/[^\s<>"']+)|(@[A-Za-z0-9_]{2,32})/g
 
 function trimLink(raw: string): { href: string; tail: string } {
 	let href = raw
@@ -41,16 +42,20 @@ function parseInline(nodes: RichNode[], source: string): void {
 		const [token] = match
 		pushText(nodes, source.slice(last, match.index))
 		last = match.index + token.length
-		if (match[1]) nodes.push({ type: 'code', text: token.slice(1, -1) })
-		else if (match[2] || match[3]) nodes.push({ type: 'bold', text: token.slice(2, -2) })
-		else if (match[4]) nodes.push({ type: 'strike', text: token.slice(2, -2) })
-		else if (match[5]) nodes.push({ type: 'spoiler', text: token.slice(2, -2) })
-		else if (match[6] || match[7]) nodes.push({ type: 'italic', text: token.slice(1, -1) })
-		else if (match[8]) {
+		if (match[1]) {
+			const { href, tail } = trimLink(token.slice(3))
+			nodes.push({ type: 'linkCard', text: href, href })
+			pushText(nodes, tail)
+		} else if (match[2]) nodes.push({ type: 'code', text: token.slice(1, -1) })
+		else if (match[3] || match[4]) nodes.push({ type: 'bold', text: token.slice(2, -2) })
+		else if (match[5]) nodes.push({ type: 'strike', text: token.slice(2, -2) })
+		else if (match[6]) nodes.push({ type: 'spoiler', text: token.slice(2, -2) })
+		else if (match[7] || match[8]) nodes.push({ type: 'italic', text: token.slice(1, -1) })
+		else if (match[9]) {
 			const { href, tail } = trimLink(token)
 			nodes.push({ type: 'link', text: href, href })
 			pushText(nodes, tail)
-		} else if (match[9]) {
+		} else if (match[10]) {
 			const before = match.index > 0 ? source[match.index - 1] : ' '
 			if (/[\w.]/.test(before)) pushText(nodes, token)
 			else nodes.push({ type: 'mention', text: token, name: token.slice(1) })
