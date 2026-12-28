@@ -187,6 +187,12 @@ export default new createRouter({
 			},
 		},
 		{
+			path: '/project/ftb/:id/:tab?',
+			name: 'FtbProject',
+			component: () => import('@/features/ftb/pages/ftb-project-page.vue'),
+			props: (route) => ({ id: route.params.id, tab: route.params.tab }),
+		},
+		{
 			path: '/project/:id',
 			name: 'Project',
 			component: () => import('@/pages/project/Index.vue'),
