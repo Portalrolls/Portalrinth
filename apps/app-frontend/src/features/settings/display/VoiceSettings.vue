@@ -8,7 +8,7 @@
 		</div>
 
 		<p
-			v-if="devices.denied"
+			v-if="adminSectionsEnabled && devices.denied"
 			class="m-0 flex items-center gap-2 rounded-2xl bg-surface-2 p-3 text-sm font-semibold text-orange"
 		>
 			<MicIcon class="size-4 shrink-0" />
@@ -16,7 +16,7 @@
 		</p>
 
 		<div class="grid gap-4 md:grid-cols-2">
-			<div class="flex min-w-0 flex-col gap-2">
+			<div v-if="adminSectionsEnabled" class="flex min-w-0 flex-col gap-2">
 				<span id="voice-input-label" class="flex items-center gap-2 font-semibold text-contrast">
 					<MicIcon class="size-4 text-secondary" />
 					{{ formatMessage(messages.input) }}
@@ -49,7 +49,7 @@
 		</div>
 
 		<div class="grid gap-4 md:grid-cols-2">
-			<div class="flex flex-col gap-2.5">
+			<div v-if="adminSectionsEnabled" class="flex flex-col gap-2.5">
 				<h3 class="m-0 text-base font-semibold text-contrast">
 					{{ formatMessage(messages.inputGain) }}
 				</h3>
@@ -77,7 +77,7 @@
 			</div>
 		</div>
 
-		<div class="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4">
+		<div v-if="adminSectionsEnabled" class="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4">
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<div class="min-w-0">
 					<span class="font-semibold text-contrast">{{ formatMessage(messages.testTitle) }}</span>
