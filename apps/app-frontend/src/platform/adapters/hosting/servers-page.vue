@@ -3,7 +3,6 @@ import type { Labrinth } from '@modrinth/api-client'
 import { RightArrowIcon, ServerStackIcon } from '@modrinth/assets'
 import {
 	Button,
-	commonMessages,
 	defineMessages,
 	injectModrinthClient,
 	ServersManagePageIndex,
@@ -95,14 +94,14 @@ async function createAndOpenLocalServer(close?: () => boolean | undefined) {
 	>
 		<template #local-server="{ close }">
 			<div
-				class="card-surface shadow-none bg-surface-2 mt-4 flex flex-wrap items-center justify-between gap-4 border-2 border-transparent p-5"
+				class="card-surface relative mt-4 flex flex-wrap items-center justify-between gap-4 overflow-hidden border border-surface-5 bg-surface-2 p-5 shadow-none"
 			>
+				<div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand to-emerald-500" aria-hidden="true" />
 				<div class="flex min-w-0 flex-[1_1_20rem] flex-col gap-1">
 					<div class="flex flex-wrap items-center gap-2 text-2xl font-semibold text-contrast">
 						{{ formatMessage(messages.localTitle) }}
-						<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400">FREE</span
-						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange">WIP</span
-						>
+						<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400">FREE</span>
+						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange">WIP</span>
 					</div>
 					<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.localDescription) }}</p>
 					<p class="m-0 text-sm text-orange">{{ formatMessage(messages.localWarning) }}</p>
@@ -121,6 +120,7 @@ async function createAndOpenLocalServer(close?: () => boolean | undefined) {
 				@click="createAndOpenLocalServer()"
 			>
 				{{ formatMessage(messages.localTitle) }}
+				<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400">FREE</span>
 				<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange">WIP</span>
 			</Button>
 			<p class="m-0 mt-2 text-sm text-orange">{{ formatMessage(messages.localWarning) }}</p>
