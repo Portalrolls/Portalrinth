@@ -1040,7 +1040,7 @@ pub struct ProjectVersion {
 /// CurseForge's relation type as Modrinth names it; tools are not listed.
 fn dependency_type(relation_type: i64) -> Option<&'static str> {
     match relation_type {
-        1 | 6 => Some("embedded"),
+        RELATION_EMBEDDED_LIBRARY | RELATION_INCLUDE => Some("embedded"),
         2 => Some("optional"),
         RELATION_REQUIRED => Some("required"),
         RELATION_INCOMPATIBLE => Some("incompatible"),
