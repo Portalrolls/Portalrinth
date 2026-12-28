@@ -27,7 +27,7 @@ export const CURSEFORGE_PROJECT_TYPES = [
 
 export type BrowseSource = 'modrinth' | 'curseforge'
 /** Where Discover lists from: one of the two, or both at once. */
-export type BrowseMode = BrowseSource | 'both'
+export type BrowseMode = BrowseSource | 'both' | 'ftb'
 
 /** Whether CurseForge is offered: there is a key and it is not turned off. */
 export function curseforgeEnabled(): boolean {
