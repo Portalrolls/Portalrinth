@@ -28,6 +28,8 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             hosting_restart,
             hosting_republish,
             hosting_command,
+            hosting_disable_mods,
+            hosting_restore_mods,
             hosting_log,
             hosting_versions,
             hosting_install_core,
