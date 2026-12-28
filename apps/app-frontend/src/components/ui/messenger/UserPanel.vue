@@ -351,4 +351,36 @@ html.portalrinth-backdrop-active .msgr-user {
 .msgr-user__check {
 	margin-left: auto;
 }
+
+.msgr-user {
+	min-height: 3.8rem;
+	gap: 0.3rem;
+	padding: 0.55rem 0.6rem;
+	border-top: 1px solid var(--msgr-edge);
+	background-color: color-mix(in srgb, var(--msgr-inset) 74%, transparent);
+}
+.msgr-user__who {
+	min-height: 2.55rem;
+	gap: 0.6rem;
+	border-radius: 9px;
+}
+.msgr-user__who:hover,
+.msgr-user__who.is-open {
+	background: var(--msgr-hover);
+}
+.msgr-user__text b {
+	font-size: 0.82rem;
+	font-weight: 650;
+}
+.msgr-user__btn {
+	width: 2.15rem;
+	height: 2.15rem;
+	border: 1px solid transparent;
+	border-radius: 8px;
+}
+.msgr-user__btn:hover {
+	border-color: var(--msgr-edge);
+	background: var(--msgr-hover);
+}
+
 </style>
