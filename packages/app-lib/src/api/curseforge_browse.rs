@@ -41,7 +41,8 @@ const MAX_PAGE_SIZE: u32 = 50;
 const MAX_DEPENDENCY_DEPTH: usize = 8;
 
 /// CurseForge's class ids, by the project type Modrinth calls them.
-const CLASSES: [(&str, i64); 5] = [
+const CLASSES: [(&str, i64); 6] = [
+    ("plugin", 5),
     ("mod", 6),
     ("modpack", 4471),
     ("resourcepack", 12),

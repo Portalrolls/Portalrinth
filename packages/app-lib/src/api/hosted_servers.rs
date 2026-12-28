@@ -405,6 +405,53 @@ async fn remove_core(dir: &Path) {
     }
 }
 
+/// Move the old launchers aside only after the replacement has downloaded and
+/// passed its size check. A failed network request must never destroy a server
+/// that was already able to start.
+async fn backup_core(dir: &Path) -> crate::Result<Vec<(PathBuf, PathBuf)>> {
+    let mut backups = Vec::new();
+    for name in [
+        "server.jar",
+        "fabric-server-launch.jar",
+        "quilt-server-launch.jar",
+    ] {
+        let original = dir.join(name);
+        if !tokio::fs::try_exists(&original).await.unwrap_or(false) {
+            continue;
+        }
+        let backup = dir.join(format!(".portalrinth-backup-{name}"));
+        let _ = tokio::fs::remove_file(&backup).await;
+        if let Err(error) = tokio::fs::rename(&original, &backup).await {
+            for (saved_original, saved_backup) in backups.iter().rev() {
+                let _ = tokio::fs::rename(saved_backup, saved_original).await;
+            }
+            return Err(error.into());
+        }
+        backups.push((original, backup));
+    }
+    Ok(backups)
+}
+
+/// Restore the previous launchers if the new core or its installer fails.
+async fn restore_core(
+    dir: &Path,
+    backups: &[(PathBuf, PathBuf)],
+) -> crate::Result<()> {
+    remove_core(dir).await;
+    for (original, backup) in backups {
+        if tokio::fs::try_exists(backup).await.unwrap_or(false) {
+            tokio::fs::rename(backup, original).await?;
+        }
+    }
+    Ok(())
+}
+
+async fn discard_core_backups(backups: &[(PathBuf, PathBuf)]) {
+    for (_, backup) in backups {
+        let _ = tokio::fs::remove_file(backup).await;
+    }
+}
+
 async fn view_of(server: HostedServer) -> crate::Result<HostedServerView> {
     let dir = server_dir(&server.id).await?;
     let core_ready = core_ready(&dir, &server.software).await;
@@ -789,7 +836,6 @@ pub async fn versions(software: &str) -> crate::Result<Vec<String>> {
         }
     };
     versions.retain(|version| !version.is_empty());
-    versions.truncate(60);
     Ok(versions)
 }
 
@@ -931,7 +977,6 @@ async fn download_core(server: &HostedServer) -> crate::Result<()> {
             server.software, server.game_version
         ),
     );
-    remove_core(&dir).await;
     let url = jar_url(server).await?;
     let mut response = crate::util::fetch::REQWEST_CLIENT
         .get(&url)
@@ -976,12 +1021,27 @@ async fn download_core(server: &HostedServer) -> crate::Result<()> {
         let _ = tokio::fs::remove_file(&part).await;
         return Err(input_error("the server software did not download whole"));
     }
-    tokio::fs::rename(&part, dir.join(target)).await?;
+
+    // Keep the previous core until the replacement is complete. This also
+    // makes re-installing or changing software recoverable on Windows, where
+    // renaming over an existing jar is not permitted.
+    let backups = backup_core(&dir).await?;
+    if let Err(error) = tokio::fs::rename(&part, dir.join(target)).await {
+        let _ = tokio::fs::remove_file(&part).await;
+        restore_core(&dir, &backups).await?;
+        return Err(error.into());
+    }
+
     if server.software == "quilt" {
         let result = install_quilt(server, &dir).await;
         let _ = tokio::fs::remove_file(dir.join("quilt-installer.jar")).await;
-        result?;
+        if let Err(error) = result {
+            restore_core(&dir, &backups).await?;
+            return Err(error);
+        }
     }
+
+    discard_core_backups(&backups).await;
     Ok(())
 }
 
