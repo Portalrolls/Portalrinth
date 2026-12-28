@@ -470,4 +470,54 @@ async function copyId(text: string): Promise<void> {
 	font-size: 0.95rem;
 	line-height: 1;
 }
+
+.msgr-side__server-head {
+	margin: 0;
+	padding-inline: 0.9rem;
+	border: 0;
+	border-bottom: 1px solid var(--msgr-edge);
+	border-radius: 0;
+	background: color-mix(in srgb, var(--msgr-panel) 92%, transparent);
+	box-shadow: none;
+}
+.msgr-side__server-head:hover,
+.msgr-side__server-head.is-open {
+	border-color: var(--msgr-edge);
+	background: color-mix(in srgb, var(--color-contrast, #fff) 4%, var(--msgr-panel));
+}
+.msgr-side__category-head > button:first-child {
+	color: var(--msgr-muted);
+	font-size: 0.68rem;
+	font-weight: 750;
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+}
+.msgr-side__channel {
+	min-height: 2.2rem;
+	gap: 0.55rem;
+	padding: 0.36rem 0.55rem;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-size: 0.86rem;
+}
+.msgr-side__channel:hover {
+	border-color: var(--msgr-edge-soft);
+	background: var(--msgr-hover);
+}
+.msgr-side__channel.is-active,
+.msgr-side__channel.is-voice-on {
+	border-color: color-mix(in srgb, var(--color-brand, #8b6cff) 18%, transparent);
+	background: var(--msgr-selected);
+}
+.msgr-side__voice-list {
+	margin-left: 0.85rem;
+	padding-left: 0.45rem;
+	border-left: 1px solid var(--msgr-edge);
+}
+.msgr-side__voice-member {
+	min-height: 1.85rem;
+	margin: 1px 0;
+	padding: 0.2rem 0.4rem;
+}
+
 </style>
