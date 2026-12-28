@@ -790,11 +790,11 @@ const projectType = ref<ProjectType>(route.params.projectType as ProjectType)
 // 'both' lists Modrinth and CurseForge together, without repeats: a project
 // on both is one card with a toggle for where to install it from.
 function initialBrowseSource(): BrowseMode {
-	if (!curseforgeSettings.enabled) return 'modrinth'
 	const src = route.query.src
+	if (src === 'ftb' && route.params.projectType === 'modpack') return 'ftb'
+	if (!curseforgeSettings.enabled) return 'modrinth'
 	if (src === 'all') return 'both'
 	if (src === 'cf') return 'curseforge'
-	if (src === 'ftb' && route.params.projectType === 'modpack') return 'ftb'
 	if (src === 'mr') return 'modrinth'
 	return curseforgeSettings.defaultSource
 }
