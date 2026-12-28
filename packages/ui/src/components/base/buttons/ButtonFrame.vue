@@ -128,7 +128,7 @@ const classes = computed(() => [
 	interactionClass.value,
 	sizeClasses[props.size],
 	props.iconOnly ? iconOnlySizeClasses[props.size] : '',
-	props.circular ? '!rounded-full' : '',
+	props.circular ? '!rounded-full overflow-hidden' : '',
 	props.animateWidth ? 'overflow-hidden [justify-content:safe_center]' : '',
 ])
 const style = computed((): CSSProperties | undefined => {
