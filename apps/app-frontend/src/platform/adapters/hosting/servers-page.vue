@@ -21,14 +21,18 @@ import { useRootBreadcrumb } from '@/shared/breadcrumbs'
 
 const messages = defineMessages({
 	breadcrumb: { id: 'app.hosting.title', defaultMessage: 'Hosting' },
-	localTitle: { id: 'noctrinth.local-server.title', defaultMessage: 'Host on this PC' },
+	localTitle: { id: 'portalrinth.local-server.title', defaultMessage: 'Free server on this PC' },
 	localWarning: {
-		id: 'noctrinth.local-server.wip',
-		defaultMessage: 'Self-hosting is still in development. Some features are unavailable.',
+		id: 'portalrinth.local-server.wip',
+		defaultMessage: 'This feature is still being improved. Some options are not available yet.',
 	},
 	localDescription: {
-		id: 'noctrinth.local-server.description',
-		defaultMessage: 'Run a Minecraft Java server on your computer without a hosting subscription.',
+		id: 'portalrinth.local-server.description',
+		defaultMessage: 'Run your own Minecraft Java server on this computer — no hosting subscription required.',
+	},
+	createLocal: {
+		id: 'portalrinth.local-server.create',
+		defaultMessage: 'Create server',
 	},
 })
 
@@ -96,15 +100,15 @@ async function createAndOpenLocalServer(close?: () => boolean | undefined) {
 				<div class="flex min-w-0 flex-[1_1_20rem] flex-col gap-1">
 					<div class="flex flex-wrap items-center gap-2 text-2xl font-semibold text-contrast">
 						{{ formatMessage(messages.localTitle) }}
-						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange"
-							>WIP</span
+						<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400">FREE</span
+						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange">WIP</span
 						>
 					</div>
 					<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.localDescription) }}</p>
 					<p class="m-0 text-sm text-orange">{{ formatMessage(messages.localWarning) }}</p>
 				</div>
 				<Button class="shrink-0" :loading="creatingLocal" @click="createAndOpenLocalServer(close)">
-					{{ formatMessage(commonMessages.continueButton) }}
+					{{ formatMessage(messages.createLocal) }}
 					<RightArrowIcon class="size-4" aria-hidden="true" />
 				</Button>
 			</div>
