@@ -112,7 +112,7 @@
 				:options="loaderOptions"
 				:placeholder="formatMessage(messages.loaderLabel)"
 				:show-icon-in-selected="true"
-				:force-direction="'down'"
+				:animate-dropdown="false"
 				class="max-w-72"
 			>
 				<template #option="{ item, isSelected }">
@@ -377,6 +377,7 @@ const loaderOptions = computed(() =>
 		value: loader,
 		label: formatLoaderLabel(loader),
 		icon: getLoaderIcon(loader),
+		class: '!transition-none hover:!brightness-100 focus:!brightness-100 hover:!scale-100',
 	})),
 )
 
