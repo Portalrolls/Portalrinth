@@ -2425,3 +2425,58 @@ html.portalrinth-backdrop-active .msgr-rail {
 		transition: none !important;
 	}
 }
+
+
+/* Keep the message composer in one stable horizontal row. */
+.msgr-composer__box {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.45rem 0.55rem;
+}
+
+.msgr-composer__box > textarea {
+	order: 1;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 1.45rem;
+	max-height: 13.75rem;
+	margin: 0;
+	padding: 0.45rem 0.35rem;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--color-contrast, #fff);
+	resize: none;
+	box-shadow: none;
+}
+
+.msgr-composer__box > textarea:focus {
+	outline: 0;
+	box-shadow: none;
+}
+
+.msgr-composer__plus { order: 0; flex: 0 0 auto; }
+.msgr-composer__box > button:nth-of-type(3) { order: 2; }
+.msgr-composer__box > button:nth-of-type(4) { order: 3; }
+.msgr-composer__voice { order: 4; flex: 0 0 auto; }
+.msgr-composer__send { order: 5; flex: 0 0 auto; }
+
+.msgr-composer__recording {
+	order: 1;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.msgr-composer__icon,
+.msgr-composer__send {
+	flex: 0 0 2.15rem;
+	padding: 0;
+}
+
+@media (max-width: 560px) {
+	.msgr-composer__box { gap: 0.15rem; padding-inline: 0.35rem; }
+	.msgr-composer__icon,
+	.msgr-composer__send { flex-basis: 1.9rem; width: 1.9rem; height: 1.9rem; }
+	.msgr-composer__box > textarea { padding-inline: 0.2rem; }
+}
