@@ -1267,6 +1267,14 @@ pub async fn get_dependency_layer(
                     .max_by(|a, b| a.file_date.cmp(&b.file_date))
                     .cloned()
             });
+        // CurseForge's batch /mods response does not consistently include
+        // latestFiles for every project. Without this fallback, a project
+        // silently appears as a leaf in the dependency graph even though its
+        // file endpoint lists dependencies.
+        let file = match file {
+            Some(file) => Some(file),
+            None => pick_file(list_files(project.id, None, None, &state).await?),
+        };
         // The batch endpoints are useful for resolving many projects at
         // once, but their file records are not authoritative for dependency
         // data. Read the selected file from its own endpoint for every node:
@@ -1789,7 +1797,7 @@ async fn install_project_inner(
         }
 
         for dependency in &file.dependencies {
-            if dependency.relation_type == RELATION_REQUIRED {
+            if is_installable_dependency_relation(dependency.relation_type) {
                 queue.push((dependency.mod_id, None, depth + 1));
             }
         }
@@ -1822,8 +1830,20 @@ async fn install_project_inner(
 }
 
 /// CurseForge's relation types, as a file lists its dependencies.
+const RELATION_EMBEDDED_LIBRARY: i64 = 1;
 const RELATION_REQUIRED: i64 = 3;
 const RELATION_INCOMPATIBLE: i64 = 5;
+const RELATION_INCLUDE: i64 = 6;
+
+/// CurseForge's required and embedded/include relations must be present for
+/// the selected file to work. Optional, tool and incompatible relations are
+/// deliberately not installed as dependencies.
+fn is_installable_dependency_relation(relation_type: i64) -> bool {
+    matches!(
+        relation_type,
+        RELATION_EMBEDDED_LIBRARY | RELATION_REQUIRED | RELATION_INCLUDE
+    )
+}
 
 /// Refuse a file that says it cannot run beside something already in the
 /// instance, naming what is in the way.
@@ -2286,6 +2306,16 @@ mod tests {
     fn plugin_search_uses_the_curseforge_plugin_class() {
         let url = search_url(&query("plugin")).unwrap();
         assert!(url.contains("classId=5"));
+    }
+
+    #[test]
+    fn required_and_embedded_relations_are_installed_but_optional_are_not() {
+        assert!(is_installable_dependency_relation(RELATION_EMBEDDED_LIBRARY));
+        assert!(is_installable_dependency_relation(RELATION_REQUIRED));
+        assert!(is_installable_dependency_relation(RELATION_INCLUDE));
+        assert!(!is_installable_dependency_relation(2)); // optional
+        assert!(!is_installable_dependency_relation(4)); // tool
+        assert!(!is_installable_dependency_relation(RELATION_INCOMPATIBLE));
     }
 
     #[test]
