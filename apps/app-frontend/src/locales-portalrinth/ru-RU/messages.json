@@ -306,13 +306,13 @@
 		"message": "Где искать"
 	},
 	"app.ai.composer.mode.ask": {
-		"message": "Ask"
+		"message": "Спросить"
 	},
 	"app.ai.composer.mode.ask-hint": {
 		"message": "Только отвечает и ищет, ничего не меняет в лаунчере"
 	},
 	"app.ai.composer.mode.build": {
-		"message": "Build"
+		"message": "Выполнить"
 	},
 	"app.ai.composer.mode.build-hint": {
 		"message": "Отвечает на вопросы и сам выполняет задачи в лаунчере"
@@ -414,13 +414,13 @@
 		"message": "Да"
 	},
 	"app.ai.mode.ask": {
-		"message": "Ask"
+		"message": "Спросить"
 	},
 	"app.ai.mode.ask-hint": {
 		"message": "Только отвечает и ищет, ничего не меняет в лаунчере"
 	},
 	"app.ai.mode.build": {
-		"message": "Build"
+		"message": "Выполнить"
 	},
 	"app.ai.mode.build-hint": {
 		"message": "Ask + автоматизация: отвечает на вопросы и сам делает задачи"
