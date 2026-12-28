@@ -28,6 +28,7 @@ const options = computed(() => [
 		icons: ['modrinth', 'curseforge'] as const,
 	},
 	{ value: 'curseforge' as const, label: 'CurseForge', icons: ['curseforge'] as const },
+	{ value: 'ftb' as const, label: 'Feed The Beast', icons: ['ftb'] as const },
 ])
 
 const current = computed(
@@ -61,7 +62,8 @@ function pick(value: BrowseMode, close: () => void) {
 						v-if="current.value === 'modrinth'"
 						class="browse-source-icon browse-source-icon--modrinth"
 					/>
-					<CurseForgeIcon v-else class="browse-source-icon browse-source-icon--curseforge" />
+					<CurseForgeIcon v-else-if="current.value === 'curseforge'" class="browse-source-icon browse-source-icon--curseforge" />
+					<span v-else class="browse-source-ftb">FTB</span>
 					<span>{{ current.label }}</span>
 				</template>
 			</span>
@@ -89,7 +91,8 @@ function pick(value: BrowseMode, close: () => void) {
 								v-if="icon === 'modrinth'"
 								class="browse-source-icon browse-source-icon--modrinth"
 							/>
-							<CurseForgeIcon v-else class="browse-source-icon browse-source-icon--curseforge" />
+							<CurseForgeIcon v-else-if="icon === 'curseforge'" class="browse-source-icon browse-source-icon--curseforge" />
+							<span v-else class="browse-source-ftb">FTB</span>
 						</template>
 					</span>
 					<span class="browse-source-row-text">
@@ -122,6 +125,19 @@ function pick(value: BrowseMode, close: () => void) {
 
 .browse-source-icon--curseforge {
 	color: #f16436;
+}
+
+
+.browse-source-ftb {
+	display: inline-grid;
+	width: 1.65rem;
+	height: 1.05rem;
+	place-items: center;
+	border-radius: 0.3rem;
+	background: #e5a83b;
+	color: #241a0b;
+	font-size: 0.62rem;
+	font-weight: 900;
 }
 
 .browse-source-plus {
