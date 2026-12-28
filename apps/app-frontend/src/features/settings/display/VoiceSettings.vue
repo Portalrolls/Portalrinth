@@ -107,6 +107,22 @@
 			<p v-if="testError" class="m-0 text-xs font-semibold text-red">{{ testError }}</p>
 		</div>
 
+		<div v-if="adminSectionsEnabled" class="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4">
+			<div class="min-w-0">
+				<h3 class="m-0 text-base font-semibold text-contrast">{{ formatMessage(messages.rtcRouteTitle) }}</h3>
+				<p class="m-0 mt-1 text-sm text-secondary">{{ formatMessage(messages.rtcRouteDescription) }}</p>
+			</div>
+			<Combobox
+				v-model="rtcRouteMode"
+				:options="rtcRouteOptions"
+				:display-value="rtcRouteMode === 'relay' ? formatMessage(messages.rtcRelay) : formatMessage(messages.rtcAuto)"
+				listbox
+				show-chevron
+				aria-label="RTC route"
+			/>
+			<p v-if="rtcRouteMode === 'relay'" class="m-0 text-xs text-orange">{{ formatMessage(messages.rtcRelayWarning) }}</p>
+		</div>
+
 		<div class="flex flex-col gap-4">
 			<div v-for="row in toggles" :key="row.key" class="flex items-center justify-between gap-4">
 				<div class="min-w-0">
@@ -166,8 +182,10 @@ import {
 	startMicTest,
 	type VoicePrefs,
 	voicePrefs,
+	rtcRouteMode,
 } from '@/components/ui/messenger/devices'
 import HeadphonesIcon from '@/components/ui/messenger/HeadphonesIcon.vue'
+import { adminSectionsEnabled, refreshPortalrinthAdminAccess } from '@/helpers/portal-admin-activation'
 import { reopenMicrophone } from '@/helpers/messenger-call'
 
 const { formatMessage } = useVIntl()
@@ -227,6 +245,17 @@ const messages = defineMessages({
 	},
 	notifyVolume: { id: 'app.settings.voice.notify-volume', defaultMessage: 'Notification volume' },
 	preview: { id: 'app.settings.voice.preview', defaultMessage: 'Listen' },
+	rtcRouteTitle: { id: 'app.settings.voice.rtc-route-title', defaultMessage: 'RTC route (admin)' },
+	rtcRouteDescription: {
+		id: 'app.settings.voice.rtc-route-description',
+		defaultMessage: 'Auto uses the service ICE configuration. Relay-only forces TURN and requires a working TURN server.',
+	},
+	rtcAuto: { id: 'app.settings.voice.rtc-auto', defaultMessage: 'Automatic (recommended)' },
+	rtcRelay: { id: 'app.settings.voice.rtc-relay', defaultMessage: 'TURN relay only' },
+	rtcRelayWarning: {
+		id: 'app.settings.voice.rtc-relay-warning',
+		defaultMessage: 'If the service has no reachable TURN server, voice connections will fail in this mode.',
+	},
 })
 
 type ToggleKey = keyof Pick<
@@ -270,6 +299,11 @@ function withDefault(list: { id: string; label: string }[]): ComboboxOption<stri
 			.map((device) => ({ value: device.id, label: device.label })),
 	]
 }
+
+const rtcRouteOptions: ComboboxOption<string>[] = [
+	{ value: 'auto', label: formatMessage(messages.rtcAuto) },
+	{ value: 'relay', label: formatMessage(messages.rtcRelay) },
+]
 
 const inputOptions = computed(() => withDefault(devices.inputs))
 const outputOptions = computed(() => withDefault(devices.outputs))
@@ -331,6 +365,7 @@ async function toggleTest(): Promise<void> {
 
 onMounted(() => {
 	void refreshDevices()
+	void refreshPortalrinthAdminAccess()
 })
 
 onBeforeUnmount(stopTest)
