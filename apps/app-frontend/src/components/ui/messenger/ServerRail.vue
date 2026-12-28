@@ -342,4 +342,21 @@ function act(fn: () => void): void {
 		animation: none;
 	}
 }
+
+.msgr-rail {
+	border-right: 1px solid var(--msgr-edge-soft);
+	background: color-mix(in srgb, var(--msgr-rail) 96%, var(--msgr-inset));
+}
+.msgr-rail__icon {
+	border: 1px solid var(--msgr-edge-soft);
+	background: color-mix(in srgb, var(--msgr-btn2) 88%, transparent);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035);
+}
+.msgr-rail__item:hover .msgr-rail__icon,
+.msgr-rail__item.is-active .msgr-rail__icon {
+	border-color: color-mix(in srgb, var(--color-brand, #8b6cff) 38%, transparent);
+	background: var(--color-brand);
+	box-shadow: 0 5px 16px color-mix(in srgb, var(--color-brand, #8b6cff) 20%, transparent);
+}
+
 </style>
