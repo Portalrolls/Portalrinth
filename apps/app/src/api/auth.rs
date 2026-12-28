@@ -1,5 +1,6 @@
 use crate::api::Result;
 use anyhow::Context;
+use theseus::ely_auth;
 use chrono::{Duration, Utc};
 use tauri::plugin::TauriPlugin;
 use tauri::{Manager, Runtime, UserAttentionType};
