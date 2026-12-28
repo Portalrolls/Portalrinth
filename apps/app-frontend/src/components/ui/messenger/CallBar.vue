@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SearchIcon, UserPlusIcon } from '@modrinth/assets'
+import { SearchIcon, SettingsIcon, UserPlusIcon } from '@modrinth/assets'
 import { computed, ref } from 'vue'
 
 import {
@@ -14,6 +14,8 @@ import {
 	toggleCallDeafen,
 	toggleCallMute,
 } from '@/helpers/messenger-call'
+
+import { injectSettingsActions } from '@/features/settings/settings-actions'
 
 import FloatingMenu from './FloatingMenu.vue'
 import HeadphonesIcon from './HeadphonesIcon.vue'
@@ -32,6 +34,7 @@ import { leaveVoice, toggleVoiceDeafen, toggleVoiceMute, voice } from './voice-c
 const props = defineProps<{ mode: 'bar' | 'stage' | 'incoming' }>()
 
 const t = useMessengerT()
+const settingsActions = injectSettingsActions()
 
 const call = computed(() => {
 	void state.callTick
@@ -295,6 +298,13 @@ async function invite(id: string, username: string): Promise<void> {
 						<HeadphonesIcon :off="voice.deafened" />
 					</button>
 				</template>
+				<button
+					v-tip="t('app.settings.voice.title', 'Настройки звука')"
+					type="button"
+					@click="settingsActions.openSettings()"
+				>
+					<SettingsIcon />
+				</button>
 				<button
 					v-tip="t('app.messenger.call.hangup', 'Отключиться')"
 					type="button"
