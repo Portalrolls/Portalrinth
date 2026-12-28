@@ -377,7 +377,7 @@ const loaderOptions = computed(() =>
 		value: loader,
 		label: formatLoaderLabel(loader),
 		icon: getLoaderIcon(loader),
-		class: '!transition-none hover:!brightness-100 focus:!brightness-100 hover:!scale-100',
+		class: 'hover:!brightness-125 focus:!brightness-125 hover:!scale-100 focus:!scale-100',
 	})),
 )
 
