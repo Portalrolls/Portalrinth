@@ -33,6 +33,8 @@ const messages = defineMessages({
 		id: 'portalrinth.local-server.create',
 		defaultMessage: 'Create server',
 	},
+	freeBadge: { id: 'portalrinth.local-server.free', defaultMessage: 'FREE' },
+	wipBadge: { id: 'portalrinth.local-server.wip-badge', defaultMessage: 'WIP' },
 })
 
 const { formatMessage } = useVIntl()
@@ -100,8 +102,8 @@ async function createAndOpenLocalServer(close?: () => boolean | undefined) {
 				<div class="flex min-w-0 flex-[1_1_20rem] flex-col gap-1">
 					<div class="flex flex-wrap items-center gap-2 text-2xl font-semibold text-contrast">
 						{{ formatMessage(messages.localTitle) }}
-						<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400">FREE</span>
-						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange">WIP</span>
+						<span class="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-400" >{{ formatMessage(messages.freeBadge) }}</span>
+						<span class="rounded-full bg-surface-4 px-2 py-1 text-xs font-bold text-orange" >{{ formatMessage(messages.wipBadge) }}</span>
 					</div>
 					<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.localDescription) }}</p>
 					<p class="m-0 text-sm text-orange">{{ formatMessage(messages.localWarning) }}</p>
