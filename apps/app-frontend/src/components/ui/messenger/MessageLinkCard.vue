@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { useRouter } from 'vue-router'
 
-import { get_project_v3 } from '@/helpers/cache'
+import { get_organization, get_project_v3, get_user } from '@/helpers/cache.js'
 import { curseforgeSearch } from '@/helpers/curseforge'
 
 const props = defineProps<{ href: string }>()
@@ -39,10 +39,18 @@ const parsed = computed(() => {
 
 const query = useQuery(computed(() => ({
 	queryKey: ['messenger-link-card', parsed.value?.source, parsed.value?.kind, parsed.value?.slug],
-	enabled: !!parsed.value && !parsed.value.route,
+	enabled: !!parsed.value,
 	staleTime: 5 * 60 * 1000,
 	queryFn: async () => {
 		const target = parsed.value!
+		if (target.source === 'modrinth' && target.kind === 'user') {
+			const user = await get_user(target.slug, 'must_revalidate')
+			return { title: user.username || target.slug, icon: user.avatar_url || '', route: target.route }
+		}
+		if (target.source === 'modrinth' && target.kind === 'organization') {
+			const organization = await get_organization(target.slug, 'must_revalidate')
+			return { title: organization.name || target.slug, icon: organization.icon_url || '', route: target.route }
+		}
 		if (target.source === 'modrinth') {
 			const project = await get_project_v3(target.slug, 'must_revalidate')
 			return {
@@ -51,6 +59,7 @@ const query = useQuery(computed(() => ({
 				route: `/project/${encodeURIComponent(project.slug || project.id || target.slug)}`,
 			}
 		}
+		if (target.kind === 'member') return { title: target.slug, icon: '', route: target.route }
 		const result = await curseforgeSearch({
 			query: target.slug,
 			project_type: target.kind,
