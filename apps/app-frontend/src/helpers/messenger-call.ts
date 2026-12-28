@@ -12,6 +12,7 @@ import {
 	startLoop,
 	stopLoop,
 	voicePrefs,
+	withRtcRouteMode,
 } from '@/components/ui/messenger/devices'
 
 export type CallPhase = 'idle' | 'outgoing' | 'incoming' | 'connecting' | 'active'
@@ -639,7 +640,7 @@ function onLinkState(leg: Leg, pc: RTCPeerConnection): void {
 async function makePc(leg: Leg): Promise<RTCPeerConnection> {
 	await ensureMic()
 	const audio = audioContext()
-	const pc = new RTCPeerConnection(ice)
+	const pc = new RTCPeerConnection(withRtcRouteMode(ice))
 	leg.mix = audio.createMediaStreamDestination()
 	rewire()
 	const track = leg.mix.stream.getAudioTracks()[0]
