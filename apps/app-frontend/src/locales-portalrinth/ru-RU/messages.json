@@ -137,6 +137,15 @@
 	"app.ai.builds.none-hint": {
 		"message": "Как со сборкой, но не только с ней — агент сам уточняет, куда ставить"
 	},
+	"app.ai.cards.file-install": {
+		"message": "Установить"
+	},
+	"app.ai.cards.file-install-hint": {
+		"message": "Выбрать сборку и поставить файл"
+	},
+	"app.ai.cards.files": {
+		"message": "Вложения"
+	},
 	"app.ai.cards.install": {
 		"message": "В сборку"
 	},
@@ -263,6 +272,12 @@
 	"app.ai.composer.attach-hint": {
 		"message": "Картинка, лог, конфиг"
 	},
+	"app.ai.composer.build-studio": {
+		"message": "Построить структуру"
+	},
+	"app.ai.composer.build-studio-hint": {
+		"message": "Генерация постройки и экспорт схемы"
+	},
 	"app.ai.composer.commands": {
 		"message": "Команды"
 	},
@@ -301,6 +316,12 @@
 	},
 	"app.ai.composer.mode.build-hint": {
 		"message": "Отвечает на вопросы и сам выполняет задачи в лаунчере"
+	},
+	"app.ai.composer.skin-studio": {
+		"message": "Создать скин"
+	},
+	"app.ai.composer.skin-studio-hint": {
+		"message": "AI-редактор 64×64 и 3D-примерка"
 	},
 	"app.ai.composer.tools": {
 		"message": "Возможности"
@@ -704,6 +725,9 @@
 	},
 	"app.ai.thinking": {
 		"message": "Думает…"
+	},
+	"app.ai.thinking.title": {
+		"message": "Порталус думает — можно заглянуть в мысли"
 	},
 	"app.appearance-settings.accent-icons.description": {
 		"message": "Иконки Modrinth, CurseForge и наш логотип - сверху и на рабочем столе - берут цвет акцента. Градиент отдаёт им свой первый цвет. Иконки аккаунта остаются своими."
@@ -2844,11 +2868,11 @@
 	"app.media-viewer.download": {
 		"message": "Скачать"
 	},
-	"app.media-viewer.downloadFailed": {
-		"message": "Не удалось сохранить"
-	},
 	"app.media-viewer.downloaded": {
 		"message": "Изображение сохранено"
+	},
+	"app.media-viewer.downloadFailed": {
+		"message": "Не удалось сохранить"
 	},
 	"app.media-viewer.image": {
 		"message": "Изображение"
@@ -2865,11 +2889,11 @@
 	"app.media-viewer.pickInstance": {
 		"message": "В какую сборку?"
 	},
-	"app.media-viewer.saveToScreensFailed": {
-		"message": "Не удалось сохранить в скриншоты"
-	},
 	"app.media-viewer.savedToScreens": {
 		"message": "Сохранено в скриншоты"
+	},
+	"app.media-viewer.saveToScreensFailed": {
+		"message": "Не удалось сохранить в скриншоты"
 	},
 	"app.media-viewer.toScreens": {
 		"message": "В скриншоты"
@@ -3252,12 +3276,6 @@
 	"app.messenger.friends.block": {
 		"message": "Заблокировать"
 	},
-	"app.messenger.friends.blockText": {
-		"message": "Он не сможет писать вам и звонить. Разблокировать можно во вкладке «Заблокированные»."
-	},
-	"app.messenger.friends.blockTitle": {
-		"message": "Заблокировать {name}?"
-	},
 	"app.messenger.friends.blocked": {
 		"message": "Заблокированные"
 	},
@@ -3266,6 +3284,12 @@
 	},
 	"app.messenger.friends.blockedCount": {
 		"message": "Заблокированные — {count}"
+	},
+	"app.messenger.friends.blockText": {
+		"message": "Он не сможет писать вам и звонить. Разблокировать можно во вкладке «Заблокированные»."
+	},
+	"app.messenger.friends.blockTitle": {
+		"message": "Заблокировать {name}?"
 	},
 	"app.messenger.friends.cancel": {
 		"message": "Отменить заявку"
@@ -3555,6 +3579,7 @@
 		"message": "НОВЫЕ"
 	},
 	"app.messenger.noBlocked": "Заблокированных нет",
+	"app.messenger.nobodyPlaying": "Сейчас никто не играет",
 	"app.messenger.noChats": {
 		"message": "Чатов пока нет — найдите друга во вкладке «Друзья»."
 	},
@@ -3566,11 +3591,10 @@
 	},
 	"app.messenger.noPins": "Закреплённых сообщений нет",
 	"app.messenger.noRequests": "Заявок нет",
-	"app.messenger.noWorlds": "Открытых миров нет — друзья ещё не в игре",
-	"app.messenger.nobodyPlaying": "Сейчас никто не играет",
 	"app.messenger.nothingFound": {
 		"message": "Ничего не найдено"
 	},
+	"app.messenger.noWorlds": "Открытых миров нет — друзья ещё не в игре",
 	"app.messenger.ok": {
 		"message": "Готово"
 	},
@@ -3785,8 +3809,8 @@
 	"app.messenger.report.title": {
 		"message": "Пожаловаться на сообщение"
 	},
-	"app.messenger.reportFailed": "Не удалось отправить жалобу",
 	"app.messenger.reported": "Жалоба отправлена",
+	"app.messenger.reportFailed": "Не удалось отправить жалобу",
 	"app.messenger.requests": {
 		"message": "Заявки"
 	},
@@ -3940,11 +3964,11 @@
 	"app.messenger.settings.addCount": {
 		"message": "Добавить ({count})"
 	},
-	"app.messenger.settings.addFriends": {
-		"message": "Добавить друзей"
-	},
 	"app.messenger.settings.added": {
 		"message": "Друзья добавлены на сервер"
+	},
+	"app.messenger.settings.addFriends": {
+		"message": "Добавить друзей"
 	},
 	"app.messenger.settings.banner": {
 		"message": "Сменить баннер"
@@ -4087,11 +4111,11 @@
 	},
 	"app.messenger.unpin": "Открепить",
 	"app.messenger.unpinMessage": "Открепить сообщение",
-	"app.messenger.viewProfile": {
-		"message": "Открыть полный профиль"
-	},
 	"app.messenger.viewingOlder": {
 		"message": "Вы просматриваете старые сообщения"
+	},
+	"app.messenger.viewProfile": {
+		"message": "Открыть полный профиль"
 	},
 	"app.messenger.voice.connected": {
 		"message": "Голос подключён"
@@ -4494,11 +4518,11 @@
 	"app.news.bookmarkAdd": {
 		"message": "В закладки"
 	},
-	"app.news.bookmarkRemove": {
-		"message": "Убрать из закладок"
-	},
 	"app.news.bookmarked": {
 		"message": "Пост добавлен в закладки"
+	},
+	"app.news.bookmarkRemove": {
+		"message": "Убрать из закладок"
 	},
 	"app.news.cancel": {
 		"message": "Отмена"
@@ -4569,6 +4593,9 @@
 	"app.news.delete": {
 		"message": "Удалить"
 	},
+	"app.news.deleted": {
+		"message": "Пост удалён"
+	},
 	"app.news.deleteFailed": {
 		"message": "Не удалось удалить пост"
 	},
@@ -4581,9 +4608,6 @@
 	"app.news.deleteTitle": {
 		"message": "Удалить пост?"
 	},
-	"app.news.deleted": {
-		"message": "Пост удалён"
-	},
 	"app.news.feedEmpty": "Пока тихо.",
 	"app.news.feedFailed": {
 		"message": "Не удалось загрузить ленту"
@@ -4591,14 +4615,14 @@
 	"app.news.follow": {
 		"message": "Подписаться"
 	},
-	"app.news.followFailed": {
-		"message": "Не удалось изменить подписку"
-	},
-	"app.news.followShort": "Читать",
 	"app.news.followersCount": {
 		"message": "{n} {word}"
 	},
+	"app.news.followFailed": {
+		"message": "Не удалось изменить подписку"
+	},
 	"app.news.followingEmpty": "В подписках пока пусто. Нажмите «Подписаться» у автора.",
+	"app.news.followShort": "Читать",
 	"app.news.gateArticles": {
 		"message": "Статьи Undefined, Portalrinth и Noctrinth читаются и без аккаунта."
 	},
@@ -4729,14 +4753,14 @@
 	"app.news.popularEmpty": {
 		"message": "За этот период популярных постов нет"
 	},
+	"app.news.postingBanned": {
+		"message": "Публикация постов и комментариев для тебя ограничена."
+	},
 	"app.news.postMenu": {
 		"message": "Действия с постом"
 	},
 	"app.news.postTitle": {
 		"message": "Пост"
-	},
-	"app.news.postingBanned": {
-		"message": "Публикация постов и комментариев для тебя ограничена."
 	},
 	"app.news.prevMedia": {
 		"message": "Предыдущее фото"
@@ -4744,14 +4768,14 @@
 	"app.news.publish": {
 		"message": "Опубликовать"
 	},
+	"app.news.published": {
+		"message": "Пост опубликован"
+	},
 	"app.news.publishFailed": {
 		"message": "Не удалось опубликовать"
 	},
 	"app.news.publishHint": {
 		"message": "Опубликовать (Ctrl+Enter)"
-	},
-	"app.news.published": {
-		"message": "Пост опубликован"
 	},
 	"app.news.railEmpty": "Лента ещё наполняется.",
 	"app.news.railNote": "Лента общая с Undefined Client — посты видны всем.",
@@ -4815,6 +4839,12 @@
 	"app.news.repostComment": {
 		"message": "Добавь комментарий (необязательно)"
 	},
+	"app.news.repostedChats": {
+		"message": "Отправлено в чаты: {n}"
+	},
+	"app.news.repostedWall": {
+		"message": "Пост появился у тебя на стене"
+	},
 	"app.news.repostFailed": {
 		"message": "Репост не удался"
 	},
@@ -4835,12 +4865,6 @@
 	},
 	"app.news.repostWallSubmit": {
 		"message": "Репостнуть"
-	},
-	"app.news.repostedChats": {
-		"message": "Отправлено в чаты: {n}"
-	},
-	"app.news.repostedWall": {
-		"message": "Пост появился у тебя на стене"
 	},
 	"app.news.retry": {
 		"message": "Повторить"
@@ -8046,6 +8070,24 @@
 	"portalrinth.instance.stop-copy": {
 		"message": "Остановить {name} · {time}"
 	},
+	"portalrinth.local-server.create": {
+		"message": "Создать сервер"
+	},
+	"portalrinth.local-server.description": {
+		"message": "Запусти собственный сервер Minecraft Java на своём компьютере — без подписки на хостинг."
+	},
+	"portalrinth.local-server.free": {
+		"message": "БЕСПЛАТНО"
+	},
+	"portalrinth.local-server.title": {
+		"message": "Бесплатный сервер на этом ПК"
+	},
+	"portalrinth.local-server.wip": {
+		"message": "Функция пока дорабатывается. Некоторые возможности ещё недоступны."
+	},
+	"portalrinth.local-server.wip-badge": {
+		"message": "В РАЗРАБОТКЕ"
+	},
 	"portalrinth.settings.accent-places.brand": {
 		"message": "Фирменные иконки и логотип"
 	},
@@ -8321,24 +8363,5 @@
 	},
 	"skin.preview.scroll-to-zoom": {
 		"message": "Колёсико — масштаб"
-	},
-
-	"portalrinth.local-server.title": {
-		"message": "Бесплатный сервер на этом ПК"
-	},
-	"portalrinth.local-server.wip": {
-		"message": "Функция пока дорабатывается. Некоторые возможности ещё недоступны."
-	},
-	"portalrinth.local-server.description": {
-		"message": "Запусти собственный сервер Minecraft Java на своём компьютере — без подписки на хостинг."
-	},
-	"portalrinth.local-server.create": {
-		"message": "Создать сервер"
-	},
-	"portalrinth.local-server.free": {
-		"message": "БЕСПЛАТНО"
-	},
-	"portalrinth.local-server.wip-badge": {
-		"message": "В РАЗРАБОТКЕ"
 	}
 }
