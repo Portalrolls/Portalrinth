@@ -35,12 +35,17 @@ const messages = defineMessages({
 		defaultMessage: 'Failed to read your servers',
 	},
 	create: { id: 'app.server-hosting.create', defaultMessage: 'Create server' },
+	oneServerLimit: {
+		id: 'app.server-hosting.one-server-limit',
+		defaultMessage: 'You can have one free server here. Delete it before creating another.',
+	},
 	gridView: { id: 'app.server-hosting.view.grid', defaultMessage: 'Grid' },
 	listView: { id: 'app.server-hosting.view.list', defaultMessage: 'List' },
 })
 
 const serversQuery = useQuery(hostedServersQueryOptions())
 const servers = computed(() => serversQuery.data.value ?? [])
+const canCreateServer = computed(() => servers.value.length === 0)
 const grid = useStorage('portalrinth-server-hosting-grid', false)
 
 const actions = useHostedServerActions()
@@ -75,7 +80,7 @@ function power(server: HostedServerView) {
 					<ListIcon v-if="grid" />
 					<LayoutGridIcon v-else />
 				</Button>
-				<Button type="colored" color="brand" @click="(event) => createModal?.show(event)">
+				<Button v-if="canCreateServer" type="colored" color="brand" @click="(event) => createModal?.show(event)">
 					<PlusIcon />
 					{{ formatMessage(messages.create) }}
 				</Button>
@@ -110,15 +115,18 @@ function power(server: HostedServerView) {
 				</template>
 			</EmptyState>
 
-			<div
-				v-else
-				:class="
+			<div v-else class="flex flex-col gap-3">
+				<p v-if="!canCreateServer" class="m-0 text-sm text-secondary">
+					{{ formatMessage(messages.oneServerLimit) }}
+				</p>
+				<div
+					:class="
 					grid
 						? 'grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-3'
 						: 'flex flex-col gap-2'
 				"
 			>
-				<ServerRow
+					<ServerRow
 					v-for="server in servers"
 					:key="server.id"
 					:server="server"
@@ -126,7 +134,8 @@ function power(server: HostedServerView) {
 					:busy="actions.isPending(server.id)"
 					@open="open"
 					@power="power"
-				/>
+					/>
+				</div>
 			</div>
 		</ReadyTransition>
 
