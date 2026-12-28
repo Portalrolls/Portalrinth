@@ -2120,7 +2120,11 @@ provideBrowseManager({
 	<div class="flex flex-col gap-2 p-6">
 		<BrowsePageLayout>
 			<template v-if="sourcePickerOffered" #tabs-end>
-				<BrowseSourcePicker v-model="browseSource" :show-ftb="ftbOffered" />
+				<BrowseSourcePicker
+					v-model="browseSource"
+					:show-ftb="ftbOffered"
+					:show-curseforge="curseforgeOffered"
+				/>
 			</template>
 			<template v-if="curseforgeNeedsKey" #results-replacement>
 				<div
