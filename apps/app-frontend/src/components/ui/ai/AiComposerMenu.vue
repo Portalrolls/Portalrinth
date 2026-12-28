@@ -28,8 +28,8 @@ const emit = defineEmits<{
 
 const { formatMessage } = useVIntl()
 const messages = {
-	modeAsk: { id: 'app.ai.composer.mode.ask', defaultMessage: 'Ask' },
-	modeBuild: { id: 'app.ai.composer.mode.build', defaultMessage: 'Build' },
+	modeAsk: { id: 'app.ai.composer.mode.ask', defaultMessage: 'Спросить' },
+	modeBuild: { id: 'app.ai.composer.mode.build', defaultMessage: 'Выполнить' },
 	modeAskHint: {
 		id: 'app.ai.composer.mode.ask-hint',
 		defaultMessage: 'Только отвечает и ищет, ничего не меняет в лаунчере',
