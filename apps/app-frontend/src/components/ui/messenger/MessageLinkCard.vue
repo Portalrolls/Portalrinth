@@ -22,7 +22,7 @@ const parsed = computed(() => {
 			) {
 				return { source: 'modrinth' as const, kind, slug: parts[1], route: '' }
 			}
-			if (kind === 'project' && parts[1]) return { source: 'modrinth' as const, kind: 'project', slug: parts[1], route: '' }
+			if (kind === 'project' && parts[1]) return { source: 'modrinth' as const, kind: 'project', slug: parts[1], route: `/project/${encodeURIComponent(parts[1])}` }
 			if (kind === 'user' && parts[1]) return { source: 'modrinth' as const, kind: 'user', slug: parts[1], route: `/user/${encodeURIComponent(parts[1])}` }
 			if (kind === 'organization' && parts[1]) return { source: 'modrinth' as const, kind: 'organization', slug: parts[1], route: `/organization/${encodeURIComponent(parts[1])}` }
 		}
