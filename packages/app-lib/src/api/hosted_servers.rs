@@ -650,6 +650,11 @@ pub async fn create(
 ) -> crate::Result<HostedServerView> {
     let _lock = STORE.lock().await;
     let mut list = load_all().await?;
+    if !list.is_empty() {
+        return Err(input_error(
+            "the free hosting plan allows one server; delete the existing server first",
+        ));
+    }
     let mut server = HostedServer {
         id: uuid::Uuid::new_v4().simple().to_string()[..12].to_string(),
         name,
