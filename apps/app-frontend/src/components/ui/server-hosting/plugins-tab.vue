@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
 	BlocksIcon,
-	BoxIcon,
 	CheckIcon,
 	CompassIcon,
 	FolderOpenIcon,
