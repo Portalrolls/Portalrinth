@@ -97,7 +97,7 @@ function pick(value: BrowseMode, close: () => void) {
 								class="browse-source-icon browse-source-icon--modrinth"
 							/>
 							<CurseForgeIcon v-else-if="icon === 'curseforge'" class="browse-source-icon browse-source-icon--curseforge" />
-							<span v-else class="browse-source-ftb">FTB</span>
+							<img v-else class="browse-source-icon browse-source-icon--ftb" src="https://cdn.feed-the-beast.com/assets/a1/branding/ftb-logo-color-1024-1024.png" alt="Feed The Beast" />
 						</template>
 					</span>
 					<span class="browse-source-row-text">
