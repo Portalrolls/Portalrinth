@@ -1,4 +1,4 @@
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 
 import connectSound from '@/assets/sounds/messenger/connect.mp3'
 import hangupSound from '@/assets/sounds/messenger/hangup.mp3'
@@ -46,6 +46,37 @@ function readPrefs(): Partial<VoicePrefs> {
 }
 
 export const voicePrefs = reactive<VoicePrefs>({ ...DEFAULTS, ...readPrefs() })
+
+export type RtcRouteMode = 'auto' | 'relay'
+
+const RTC_ROUTE_KEY = 'portalrinth.messenger.rtc-route'
+
+function readRtcRouteMode(): RtcRouteMode {
+	try {
+		return localStorage.getItem(RTC_ROUTE_KEY) === 'relay' ? 'relay' : 'auto'
+	} catch {
+		return 'auto'
+	}
+}
+
+/** Admin-selectable ICE policy. Relay-only requires a TURN server in /rtc-config. */
+export const rtcRouteMode = ref<RtcRouteMode>(readRtcRouteMode())
+
+watch(rtcRouteMode, (mode) => {
+	try {
+		localStorage.setItem(RTC_ROUTE_KEY, mode)
+	} catch {
+		/* The setting remains active for this session. */
+	}
+})
+
+export function withRtcRouteMode(config: RTCConfiguration): RTCConfiguration {
+	return {
+		...config,
+		iceServers: [...(config.iceServers ?? [])],
+		iceTransportPolicy: rtcRouteMode.value === 'relay' ? 'relay' : 'all',
+	}
+}
 
 watch(
 	voicePrefs,
