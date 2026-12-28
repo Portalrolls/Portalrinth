@@ -101,8 +101,8 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
 	hosting: { id: 'app.hosting.title', defaultMessage: 'Hosting' },
 	localWarning: {
-		id: 'noctrinth.local-server.wip',
-		defaultMessage: 'Self-hosting is still in development. Some features are unavailable.',
+		id: 'portalrinth.local-server.wip',
+		defaultMessage: 'This feature is still being improved. Some options are not available yet.',
 	},
 	thisPC: { id: 'servers.settings.network.local.addresses.this-pc', defaultMessage: 'This PC' },
 	title: { id: 'servers.list-empty.modrinth-hosting-label', defaultMessage: 'Modrinth Hosting' },
