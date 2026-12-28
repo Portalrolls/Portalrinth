@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { get_organization, get_project_v3, get_user } from '@/helpers/cache.js'
@@ -16,7 +16,10 @@ const parsed = computed(() => {
 		const parts = url.pathname.split('/').filter(Boolean)
 		if (host === 'modrinth.com' || host === 'modrinth.org') {
 			const kind = parts[0]
-			if (['mod', 'plugin', 'datapack', 'resourcepack', 'shader', 'modpack'].includes(kind) && parts[1]) {
+			if (
+				['mod', 'plugin', 'datapack', 'resourcepack', 'shader', 'modpack'].includes(kind) &&
+				parts[1]
+			) {
 				return { source: 'modrinth' as const, kind, slug: parts[1], route: '' }
 			}
 			if (kind === 'project' && parts[1]) return { source: 'modrinth' as const, kind: 'project', slug: parts[1], route: '' }
@@ -27,7 +30,9 @@ const parsed = computed(() => {
 			if (['members', 'authors'].includes(parts[0]) && parts[1]) {
 				return { source: 'curseforge' as const, kind: 'member', slug: parts[1], route: `/curseforge/member/${encodeURIComponent(parts[1])}?name=${encodeURIComponent(parts[1])}` }
 			}
-			const kindIndex = parts.findIndex((part) => ['mc-mods', 'modpacks', 'texture-packs', 'shaders', 'customization'].includes(part))
+			const kindIndex = parts.findIndex((part) =>
+				['mc-mods', 'modpacks', 'texture-packs', 'shaders', 'customization'].includes(part),
+			)
 			if (kindIndex >= 0 && parts[kindIndex + 1]) {
 				const kind = parts[kindIndex] === 'modpacks' ? 'modpack' : parts[kindIndex] === 'texture-packs' ? 'resourcepack' : parts[kindIndex] === 'shaders' ? 'shader' : 'mod'
 				return { source: 'curseforge' as const, kind, slug: parts[kindIndex + 1], route: '' }
@@ -70,7 +75,9 @@ const query = useQuery(computed(() => ({
 			offset: 0,
 			limit: 20,
 		})
-		const hit = result.hits.find((item) => item.slug?.toLowerCase() === target.slug.toLowerCase()) ?? result.hits[0]
+		const hit =
+			result.hits.find((item) => item.slug?.toLowerCase() === target.slug.toLowerCase()) ??
+			result.hits[0]
 		if (!hit) throw new Error('CurseForge project not found')
 		return { title: hit.name, icon: hit.icon_url || '', route: `/curseforge/${hit.project_id}` }
 	},
@@ -79,7 +86,9 @@ const query = useQuery(computed(() => ({
 const title = computed(() => query.data.value?.title ?? parsed.value?.slug?.replace(/[-_]+/g, ' ') ?? props.href)
 const icon = computed(() => query.data.value?.icon ?? '')
 const destination = computed(() => parsed.value?.route || query.data.value?.route || '')
-const sourceLabel = computed(() => parsed.value?.source === 'curseforge' ? 'CurseForge' : 'Modrinth')
+const sourceLabel = computed(() =>
+	parsed.value?.source === 'curseforge' ? 'CurseForge' : 'Modrinth',
+)
 
 function open(): void {
 	if (destination.value) void router.push(destination.value)
