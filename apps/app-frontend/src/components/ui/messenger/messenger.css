@@ -2480,3 +2480,30 @@ html.portalrinth-backdrop-active .msgr-rail {
 	.msgr-composer__send { flex-basis: 1.9rem; width: 1.9rem; height: 1.9rem; }
 	.msgr-composer__box > textarea { padding-inline: 0.2rem; }
 }
+
+
+/* Keep channel hover feedback plain: no glow, AI-like sweep, or lift. */
+.msgr-side__channel,
+.msgr-side__channel:hover,
+.msgr-side__channel:focus-visible {
+	background-image: none !important;
+	box-shadow: none !important;
+	filter: none !important;
+	text-shadow: none !important;
+	transform: none !important;
+	animation: none !important;
+	transition: background-color 120ms ease, color 120ms ease !important;
+}
+.msgr-side__channel:hover {
+	border-color: var(--msgr-edge-soft) !important;
+	background-color: var(--msgr-hover) !important;
+}
+.msgr-side__channel.is-active,
+.msgr-side__channel.is-voice-on {
+	background-color: var(--msgr-selected) !important;
+}
+.msgr-side__channel::before,
+.msgr-side__channel::after {
+	display: none !important;
+	content: none !important;
+}
