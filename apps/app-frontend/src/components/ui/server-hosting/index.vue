@@ -121,19 +121,19 @@ function power(server: HostedServerView) {
 				</p>
 				<div
 					:class="
-					grid
-						? 'grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-3'
-						: 'flex flex-col gap-2'
-				"
-			>
+						grid
+							? 'grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-3'
+							: 'flex flex-col gap-2'
+					"
+				>
 					<ServerRow
-					v-for="server in servers"
-					:key="server.id"
-					:server="server"
-					:grid="grid"
-					:busy="actions.isPending(server.id)"
-					@open="open"
-					@power="power"
+						v-for="server in servers"
+						:key="server.id"
+						:server="server"
+						:grid="grid"
+						:busy="actions.isPending(server.id)"
+						@open="open"
+						@power="power"
 					/>
 				</div>
 			</div>
