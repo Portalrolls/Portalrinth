@@ -1201,4 +1201,63 @@ div.msgr-stage__person {
 	color: white;
 }
 
+.msgr-callbar {
+	min-width: 0;
+	align-items: center;
+	row-gap: 0.55rem;
+}
+.msgr-callbar__info {
+	min-width: 0;
+	flex: 1 1 12rem;
+}
+.msgr-callbar__text {
+	min-width: 0;
+	max-width: 100%;
+}
+.msgr-callbar__text b,
+.msgr-callbar__text button {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.msgr-callbar__actions {
+	flex: 0 0 auto;
+	flex-wrap: nowrap;
+	margin-left: auto;
+}
+.msgr-callbar__people {
+	min-width: 0;
+	flex: 1 0 100%;
+	order: 3;
+}
+.msgr-stage__people {
+	display: flex;
+	max-width: 100%;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: center;
+	gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+.msgr-stage__person {
+	min-width: 0;
+	max-width: min(9rem, 28vw);
+	flex: 0 1 7rem;
+	align-items: center;
+	text-align: center;
+}
+.msgr-stage__person b {
+	max-width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.msgr-stage__avatar {
+	flex: 0 0 auto;
+}
+@media (max-width: 560px) {
+	.msgr-callbar__info { flex-basis: 100%; }
+	.msgr-callbar__actions { margin-left: 0; }
+	.msgr-stage__person { flex-basis: 5.5rem; }
+}
 </style>
