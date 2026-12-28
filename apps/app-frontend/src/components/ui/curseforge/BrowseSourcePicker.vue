@@ -68,7 +68,7 @@ function pick(value: BrowseMode, close: () => void) {
 						class="browse-source-icon browse-source-icon--modrinth"
 					/>
 					<CurseForgeIcon v-else-if="current.value === 'curseforge'" class="browse-source-icon browse-source-icon--curseforge" />
-					<span v-else class="browse-source-ftb">FTB</span>
+					<img v-else class="browse-source-icon browse-source-icon--ftb" src="https://cdn.feed-the-beast.com/assets/a1/branding/ftb-logo-color-1024-1024.png" alt="Feed The Beast" />
 					<span>{{ current.label }}</span>
 				</template>
 			</span>
@@ -133,16 +133,10 @@ function pick(value: BrowseMode, close: () => void) {
 }
 
 
-.browse-source-ftb {
-	display: inline-grid;
-	width: 1.65rem;
-	height: 1.05rem;
-	place-items: center;
-	border-radius: 0.3rem;
-	background: #e5a83b;
-	color: #241a0b;
-	font-size: 0.62rem;
-	font-weight: 900;
+.browse-source-icon--ftb {
+	width: 1.35rem;
+	height: 1.35rem;
+	object-fit: contain;
 }
 
 .browse-source-plus {
