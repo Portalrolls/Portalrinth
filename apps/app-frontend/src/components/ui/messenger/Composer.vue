@@ -1473,4 +1473,24 @@ defineExpose({ addFile, focus, insertText: (value: string) => (text.value += val
 		animation: none;
 	}
 }
+
+.msgr-composer {
+	padding: 0.65rem 1rem 1rem;
+}
+.msgr-composer__box {
+	min-height: 3.2rem;
+	border-radius: 12px;
+}
+.msgr-composer__icon,
+.msgr-composer__send {
+	width: 2.15rem;
+	height: 2.15rem;
+	border-radius: 9px;
+}
+@media (max-width: 560px) {
+	.msgr-composer {
+		padding-inline: 0.55rem;
+	}
+}
+
 </style>
