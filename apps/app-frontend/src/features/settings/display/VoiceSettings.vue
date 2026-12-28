@@ -300,7 +300,7 @@ function withDefault(list: { id: string; label: string }[]): ComboboxOption<stri
 	]
 }
 
-const rtcRouteOptions: ComboboxOption<string>[] = [
+const rtcRouteOptions: ComboboxOption<'auto' | 'relay'>[] = [
 	{ value: 'auto', label: formatMessage(messages.rtcAuto) },
 	{ value: 'relay', label: formatMessage(messages.rtcRelay) },
 ]
