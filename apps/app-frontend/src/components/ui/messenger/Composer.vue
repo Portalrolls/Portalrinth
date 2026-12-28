@@ -709,7 +709,7 @@ defineExpose({ addFile, focus, insertText: (value: string) => (text.value += val
 			/>
 			<button
 				type="button"
-				class="msgr-composer__icon"
+				class="msgr-composer__icon msgr-composer__voice"
 				:class="{ 'is-recording': recording }"
 				:title="
 					recording
