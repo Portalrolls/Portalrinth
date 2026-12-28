@@ -276,6 +276,11 @@ async function copyId(text: string): Promise<void> {
 						}}</span>
 						<HashIcon v-else />
 						<span class="msgr-side__channel-name">{{ channel.name }}</span>
+						<b
+							v-if="channel.kind === 'text' && (state.channelUnread[channel.id] ?? 0) > 0"
+							class="msgr-side__unread-count"
+							:aria-label="t('app.messenger.channel.unreadCount', '{count} непрочитанных сообщений', { count: state.channelUnread[channel.id] })"
+						>{{ state.channelUnread[channel.id] > 99 ? '99+' : state.channelUnread[channel.id] }}</b>
 						<span
 							v-if="
 								channel.kind === 'voice' &&
@@ -518,6 +523,20 @@ async function copyId(text: string): Promise<void> {
 	min-height: 1.85rem;
 	margin: 1px 0;
 	padding: 0.2rem 0.4rem;
+}
+
+.msgr-side__unread-count {
+	flex: 0 0 auto;
+	min-width: 1.15rem;
+	padding: 0.12rem 0.36rem;
+	border-radius: 999px;
+	background: var(--msgr-danger, #f23f43);
+	color: #fff;
+	font-size: 0.68rem;
+	font-weight: 800;
+	line-height: 1.15;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
 }
 
 </style>
