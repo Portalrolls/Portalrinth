@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { BoxIcon, FolderOpenIcon, TrashIcon, UploadIcon } from '@modrinth/assets'
+import {
+	BlocksIcon,
+	BoxIcon,
+	CheckIcon,
+	CompassIcon,
+	FolderOpenIcon,
+	PackageIcon,
+	PlugIcon,
+	TrashIcon,
+	UploadIcon,
+} from '@modrinth/assets'
 import {
 	Admonition,
 	Button,
@@ -96,6 +106,9 @@ async function restoreMods() {
 
 const kind = computed(() => contentKind(props.server))
 const kindLabel = computed(() => formatMessage(contentMessages[kind.value]))
+const kindIcon = computed(() =>
+	kind.value === 'mods' ? BlocksIcon : kind.value === 'datapacks' ? PackageIcon : PlugIcon,
+)
 const subTab = ref<'installed' | 'catalog'>('installed')
 
 const queryKey = computed(() => ['server-hosting', 'plugins', props.server.id] as const)
@@ -178,6 +191,7 @@ watch(
 		<section class="hosting-panel flex flex-col gap-3">
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				<h2 class="m-0 flex items-center gap-2 text-lg font-bold text-contrast">
+					<component :is="kindIcon" class="size-5 shrink-0 text-secondary" aria-hidden="true" />
 					{{ kindLabel }}
 					<span v-if="plugins.length > 0" class="text-secondary">{{ plugins.length }}</span>
 				</h2>
@@ -201,6 +215,7 @@ watch(
 					:class="{ 'is-active': subTab === 'installed' }"
 					@click="subTab = 'installed'"
 				>
+					<CheckIcon class="size-4" aria-hidden="true" />
 					{{ formatMessage(messages.tabInstalled) }}
 				</button>
 				<button
@@ -210,7 +225,8 @@ watch(
 					:class="{ 'is-active': subTab === 'catalog' }"
 					@click="subTab = 'catalog'"
 				>
-					{{ formatMessage(messages.tabCatalog) }}
+					<CompassIcon class="size-4" aria-hidden="true" />
+					{{ formatMessage(messages.tabCatalog, { kind: kindLabel.toLowerCase() }) }}
 				</button>
 			</nav>
 			<p class="m-0 text-sm text-secondary">
@@ -242,7 +258,7 @@ watch(
 								alt=""
 								class="hosting-item-icon"
 							/>
-							<BoxIcon v-else class="shrink-0 text-secondary" />
+							<component :is="kindIcon" v-else class="size-6 shrink-0 text-secondary" aria-hidden="true" />
 							<span class="min-w-0 flex-1 truncate font-semibold text-contrast">{{
 								plugin.name
 							}}</span>
