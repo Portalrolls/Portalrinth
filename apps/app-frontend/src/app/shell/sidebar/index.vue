@@ -239,7 +239,7 @@ const messages = defineMessages({
 					/>
 					<button
 						type="button"
-						class="mx-4 mt-3 flex items-center gap-2 rounded-xl border border-solid border-[--brand-gradient-border] bg-[--surface-2] px-3 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-[--surface-3]"
+						class="mx-4 mt-3 flex items-center gap-2 rounded-xl border border-solid border-[--brand-gradient-border] bg-surface-2 px-3 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface-3"
 						@click="void router.push('/hosting/manage/')"
 					>
 						<GlobeIcon class="size-4 shrink-0 text-brand" />
