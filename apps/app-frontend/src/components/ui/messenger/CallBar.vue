@@ -1165,4 +1165,40 @@ div.msgr-stage__person {
 		transition: none;
 	}
 }
+
+.msgr-callbar {
+	margin: 0.45rem 0.55rem 0.3rem;
+	gap: 0.45rem;
+	padding: 0.6rem 0.55rem;
+	border: 1px solid color-mix(in srgb, #23a55a 20%, var(--msgr-edge));
+	border-radius: 10px;
+	background:
+		linear-gradient(135deg, color-mix(in srgb, #23a55a 7%, transparent), transparent 70%),
+		color-mix(in srgb, var(--msgr-inset) 80%, var(--msgr-panel));
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+.msgr-callbar__actions button {
+	display: grid;
+	width: 1.9rem;
+	height: 1.9rem;
+	place-items: center;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--color-contrast, #fff) 5%, transparent);
+	color: var(--color-secondary);
+}
+.msgr-callbar__actions button:hover {
+	border-color: var(--msgr-edge);
+	background: var(--msgr-hover);
+	color: var(--color-contrast);
+}
+.msgr-callbar__actions button.is-off {
+	background: color-mix(in srgb, #f23f43 15%, transparent);
+	color: #ff777b;
+}
+.msgr-callbar__actions button.is-hangup {
+	background: #d9434b;
+	color: white;
+}
+
 </style>
