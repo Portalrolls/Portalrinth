@@ -894,9 +894,28 @@ function edit(): void {
 .upm__head {
 	display: flex;
 	align-items: flex-end;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: 0.75rem;
+	margin-top: 0;
+}
+.upm__avatar {
 	margin-top: -46px;
+}
+.upm__identity {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+}
+@media (max-width: 560px) {
+	.upm__head {
+		align-items: flex-start;
+	}
+	.upm__actions {
+		max-width: 100%;
+	}
+	.upm__name {
+		max-width: 100%;
+	}
 }
 
 .upm__avatar {
