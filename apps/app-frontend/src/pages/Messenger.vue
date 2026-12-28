@@ -333,4 +333,54 @@ onUnmounted(() => {
 		transition: none;
 	}
 }
+
+/* Messenger 1.0: the three-column shell stays flush like a chat client. */
+.msgr-page__layout {
+	gap: 0;
+	padding: 0;
+	border: 1px solid var(--msgr-edge);
+	border-radius: 14px;
+	background: var(--msgr-rail);
+	box-shadow: 0 16px 42px rgb(0 0 0 / 0.16);
+}
+.msgr-page__side {
+	width: clamp(14rem, 19vw, 16rem);
+	flex: 0 0 clamp(14rem, 19vw, 16rem);
+	border: 0;
+	border-right: 1px solid var(--msgr-edge);
+	border-radius: 0;
+	background: color-mix(in srgb, var(--msgr-side-bg) 96%, var(--msgr-panel));
+	box-shadow: none;
+}
+.msgr-page__main {
+	border: 0;
+	border-radius: 0;
+	background: var(--msgr-main-bg);
+	box-shadow: none;
+}
+@media (max-width: 1180px) {
+	.msgr-page__side {
+		width: 14rem;
+		flex-basis: 14rem;
+	}
+}
+@media (max-width: 920px) {
+	.msgr-page__side {
+		width: 12.5rem;
+		flex-basis: 12.5rem;
+	}
+}
+@media (max-width: 760px) {
+	.msgr-page__side {
+		width: 12rem;
+		flex-basis: 12rem;
+	}
+}
+@media (max-width: 560px) {
+	.msgr-page__side {
+		width: 10.5rem;
+		flex-basis: 10.5rem;
+	}
+}
+
 </style>
