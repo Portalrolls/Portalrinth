@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src=".github/assets/portalrinth-banner.svg" alt="Portalrinth" width="100%"/>
-
 # Portalrinth
 
 ### Твой Minecraft. Твои миры. Твои правила.
