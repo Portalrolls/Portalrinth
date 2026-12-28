@@ -1631,4 +1631,49 @@ function onDrop(event: DragEvent): void {
 	width: 0.95rem;
 	height: 0.95rem;
 }
+
+.msgr-chat__head {
+	height: 3.35rem;
+	padding-inline: 1.1rem;
+	border-bottom: 1px solid var(--msgr-edge);
+	background: color-mix(in srgb, var(--msgr-panel) 62%, transparent);
+	box-shadow: 0 5px 16px rgb(0 0 0 / 0.055);
+}
+.msgr-chat__action {
+	width: 2.2rem;
+	height: 2.2rem;
+	border: 1px solid transparent;
+	border-radius: 8px;
+}
+.msgr-chat__action:hover:not(:disabled),
+.msgr-chat__action.is-on {
+	border-color: var(--msgr-edge);
+	background: var(--msgr-hover);
+}
+.msgr-chat__scroll {
+	padding-top: 1.15rem;
+	scrollbar-gutter: stable;
+}
+@media (max-width: 920px) {
+	.msgr-chat__topic {
+		display: none;
+	}
+}
+@media (max-width: 760px) {
+	.msgr-chat__head {
+		padding-inline: 0.7rem;
+	}
+	.msgr-chat__search {
+		width: 7rem;
+	}
+	.msgr-chat__search:focus-within {
+		width: 10rem;
+	}
+}
+@media (max-width: 560px) {
+	.msgr-chat__search {
+		display: none;
+	}
+}
+
 </style>
