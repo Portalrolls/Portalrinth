@@ -13,17 +13,16 @@ export function hostedServersQueryOptions() {
 		queryFn: () => hosting_list(),
 		refetchInterval: REFETCH_INTERVAL,
 		refetchOnWindowFocus: false,
-	}
+	})
 }
 
 export function hostedServerQueryOptions(id: () => string) {
 	return {
-		// Keep the actual server ID in the key. A getter function here is not
-		// unwrapped by Vue Query and makes every server share the same cache key.
+		// Use the actual server ID in the key; a getter function is not a cache key.
 		queryKey: computed(() => [...hostedServersKey, 'one', id()] as const),
 		queryFn: () => hosting_get(id()),
 		enabled: computed(() => Boolean(id())),
 		refetchInterval: REFETCH_INTERVAL,
 		refetchOnWindowFocus: false,
-	})
+	}
 }
