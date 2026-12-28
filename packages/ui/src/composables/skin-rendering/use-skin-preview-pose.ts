@@ -107,11 +107,15 @@ export function useSkinPreviewPose(options: {
 		// The front of the model is -Z in its own frame (the cape hangs on +Z),
 		// so leaning forward and swinging a limb forward are opposite turns.
 		const lean = -CROUCH_LEAN * crouchAmount
+		// A crouch bends both knees as well as leaning the torso forward.
+		// Blending is frame-rate independent above, so this stays smooth when
+		// the viewer is opened or closed while the model is already animating.
+		const kneeBend = 0.72 * crouchAmount
 		pose('Body', lean)
 		pose('Right_Arm', swing + 0.15 * crouchAmount)
 		pose('Left_Arm', -swing + 0.15 * crouchAmount)
-		pose('Right_Leg', -swing)
-		pose('Left_Leg', swing)
+		pose('Right_Leg', -swing + kneeBend)
+		pose('Left_Leg', swing + kneeBend)
 		// The cape swings out behind while walking, a little more while crouched.
 		pose('Cape', -0.25 * walkAmount - 0.2 * crouchAmount)
 	}
