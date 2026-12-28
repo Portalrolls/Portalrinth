@@ -12,7 +12,7 @@ import { computed } from 'vue'
 import type { BrowseMode } from '@/helpers/curseforge'
 
 const model = defineModel<BrowseMode>({ required: true })
-const props = withDefaults(defineProps<{ showFtb?: boolean }>(), { showFtb: false })
+const props = withDefaults(defineProps<{ showFtb?: boolean; showCurseforge?: boolean }>(), { showFtb: false, showCurseforge: true })
 
 const { formatMessage } = useVIntl()
 
@@ -23,12 +23,16 @@ const messages = defineMessages({
 
 const options = computed(() => [
 	{ value: 'modrinth' as const, label: 'Modrinth', icons: ['modrinth'] as const },
-	{
-		value: 'both' as const,
-		label: formatMessage(messages.both),
-		icons: ['modrinth', 'curseforge'] as const,
-	},
-	{ value: 'curseforge' as const, label: 'CurseForge', icons: ['curseforge'] as const },
+	...(props.showCurseforge
+		? [
+				{
+					value: 'both' as const,
+					label: formatMessage(messages.both),
+					icons: ['modrinth', 'curseforge'] as const,
+				},
+				{ value: 'curseforge' as const, label: 'CurseForge', icons: ['curseforge'] as const },
+			]
+		: []),
 	...(props.showFtb ? [{ value: 'ftb' as const, label: 'Feed The Beast', icons: ['ftb'] as const }] : []),
 ])
 
