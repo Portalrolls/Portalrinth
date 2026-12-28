@@ -1691,7 +1691,7 @@ async function searchFtb(requestParams: string) {
 	const limit = Math.min(100, Math.max(1, Number(params.get('limit') ?? 20)))
 	const controller = new AbortController()
 	const page = await ftbSearchPage(queryClient, { query, updated: params.get('index') === 'updated', offset, limit, signal: controller.signal })
-	const projectHits = page.packs.map((pack) => ftbHit(pack))
+	const projectHits = page.packs.map((pack) => ({ ...ftbHit(pack), slug: `ftb/${pack.id}` }))
 	return { projectHits, serverHits: [], total_hits: page.total, per_page: limit }
 }
 
