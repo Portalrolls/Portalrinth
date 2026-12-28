@@ -2283,8 +2283,9 @@ mod tests {
     }
 
     #[test]
-    fn a_project_type_curseforge_lacks_is_refused() {
-        assert!(search_url(&query("plugin")).is_err());
+    fn plugin_search_uses_the_curseforge_plugin_class() {
+        let url = search_url(&query("plugin")).unwrap();
+        assert!(url.contains("classId=5"));
     }
 
     #[test]
