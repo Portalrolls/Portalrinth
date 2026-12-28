@@ -135,9 +135,18 @@ pub async fn get_users() -> Result<Vec<Credentials>> {
     Ok(minecraft_auth::users().await?)
 }
 
-/// Checks whether a saved Microsoft Java account belongs to the Portalrinth owner.
-/// Ely.by and offline identities cannot pass: they have no Microsoft refresh token,
-/// and the profile name is read from the authenticated Minecraft Services token.
+/// Account names are checked only after reading profiles from credentials
+/// previously authenticated by Microsoft or Ely.by. The UI never grants access.
+const PORTALRINTH_MICROSOFT_ADMINS: &[&str] = &["Portalrolls", "MEM4UK1"];
+const PORTALRINTH_ELY_ADMINS: &[&str] = &["Timur_play3026", "TatsyaHashira7"];
+
+fn is_admin_name(username: &str, allowed: &[&str]) -> bool {
+    allowed.iter().any(|name| username.eq_ignore_ascii_case(name))
+}
+
+/// Checks saved, authenticated Microsoft Java and Ely.by accounts. Microsoft
+/// names come from the online Minecraft profile; Ely.by names come from the
+/// selected profile stored after a successful Ely.by authentication.
 #[tauri::command]
 pub async fn is_portalrinth_admin() -> Result<bool> {
     for credentials in minecraft_auth::users().await? {
@@ -146,11 +155,36 @@ pub async fn is_portalrinth_admin() -> Result<bool> {
         }
 
         if let Some(profile) = credentials.online_profile().await
-            && profile.name.eq_ignore_ascii_case("Portalrolls")
+            && is_admin_name(&profile.name, PORTALRINTH_MICROSOFT_ADMINS)
         {
             return Ok(true);
         }
     }
 
+    for credentials in ely_auth::users().await? {
+        if is_admin_name(&credentials.username, PORTALRINTH_ELY_ADMINS) {
+            return Ok(true);
+        }
+    }
+
     Ok(false)
+}
+
+#[cfg(test)]
+mod portalrinth_admin_tests {
+    use super::{is_admin_name, PORTALRINTH_ELY_ADMINS, PORTALRINTH_MICROSOFT_ADMINS};
+
+    #[test]
+    fn microsoft_admin_allowlist_is_case_insensitive() {
+        assert!(is_admin_name("MEM4UK1", PORTALRINTH_MICROSOFT_ADMINS));
+        assert!(is_admin_name("portalrolls", PORTALRINTH_MICROSOFT_ADMINS));
+        assert!(!is_admin_name("Timur_play3026", PORTALRINTH_MICROSOFT_ADMINS));
+    }
+
+    #[test]
+    fn ely_admin_allowlist_is_case_insensitive() {
+        assert!(is_admin_name("Timur_play3026", PORTALRINTH_ELY_ADMINS));
+        assert!(is_admin_name("TatsyaHashira7", PORTALRINTH_ELY_ADMINS));
+        assert!(!is_admin_name("MEM4UK1", PORTALRINTH_ELY_ADMINS));
+    }
 }
