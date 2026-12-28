@@ -1143,4 +1143,40 @@ function mention(name: string, el: HTMLElement): void {
 		transition: none;
 	}
 }
+
+.msgr-msg {
+	padding-right: 1.1rem;
+	margin-top: 0.5rem;
+}
+.msgr-msg.is-grouped {
+	margin-top: 0.12rem;
+}
+.msgr-msg:hover,
+.msgr-msg.is-menu,
+.msgr-msg.is-editing {
+	background: color-mix(in srgb, var(--color-contrast, #fff) 4%, transparent);
+}
+.msgr-msg__author {
+	font-size: 0.91rem;
+}
+.msgr-msg__body {
+	font-size: 0.9rem;
+	line-height: 1.48;
+}
+.msgr-msg__toolbar {
+	top: -0.85rem;
+	border-color: var(--msgr-edge);
+	border-radius: 9px;
+	background: var(--msgr-float);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.24);
+}
+@media (max-width: 560px) {
+	.msgr-msg__gutter {
+		width: 3.4rem;
+	}
+	.msgr-msg__reply {
+		padding-left: 3.4rem;
+	}
+}
+
 </style>
