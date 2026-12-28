@@ -1685,7 +1685,7 @@ async function searchCombined(requestParams: string) {
 }
 
 async function searchFtb(requestParams: string) {
-	const params = new URLSearchParams(requestParams.replace(/^\\?/, ''))
+	const params = new URLSearchParams(requestParams.replace(/^\?/, ''))
 	const query = params.get('query')?.trim() ?? ''
 	const offset = Math.max(0, Number(params.get('offset') ?? 0))
 	const limit = Math.min(100, Math.max(1, Number(params.get('limit') ?? 20)))
