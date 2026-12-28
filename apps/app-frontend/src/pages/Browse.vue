@@ -84,6 +84,7 @@ import {
 	isCurseforgeId,
 } from '@/helpers/curseforge'
 import { curseforgeCategoryIcon, curseforgeCategoryMessage } from '@/helpers/curseforge-categories'
+import { ftbHit, ftbSearchPage } from '@/features/ftb/queries'
 import { curseforgeKeyAvailable, curseforgeSettings } from '@/helpers/curseforge-settings'
 import {
 	get as getInstance,
@@ -793,6 +794,7 @@ function initialBrowseSource(): BrowseMode {
 	const src = route.query.src
 	if (src === 'all') return 'both'
 	if (src === 'cf') return 'curseforge'
+	if (src === 'ftb' && route.params.projectType === 'modpack') return 'ftb'
 	if (src === 'mr') return 'modrinth'
 	return curseforgeSettings.defaultSource
 }
@@ -800,7 +802,7 @@ const browseSource = ref<BrowseMode>(initialBrowseSource())
 /** The source in the URL; only the one that is not the default is written. */
 function sourceQuery(source: BrowseMode) {
 	if (source === curseforgeSettings.defaultSource) return undefined
-	return source === 'both' ? 'all' : source === 'curseforge' ? 'cf' : 'mr'
+	return source === 'both' ? 'all' : source === 'curseforge' ? 'cf' : source === 'ftb' ? 'ftb' : 'mr'
 }
 // Offered whenever CurseForge is on, key or no key: without one, picking it
 // says where to put one instead of the switch never showing at all.
@@ -810,6 +812,8 @@ const curseforgeOffered = computed(
 		!isServerContext.value &&
 		(CURSEFORGE_PROJECT_TYPES as readonly string[]).includes(projectType.value),
 )
+const ftbOffered = computed(() => !isServerContext.value && projectType.value === 'modpack')
+const sourcePickerOffered = computed(() => curseforgeOffered.value || ftbOffered.value)
 const isCurseforge = computed(() => curseforgeOffered.value && browseSource.value === 'curseforge')
 /** Both at once; without a key it is Modrinth alone. */
 const isCombined = computed(
@@ -899,6 +903,7 @@ watch(
 		}
 
 		if (!newType || newType === projectType.value) return
+		if (newType !== 'modpack' && browseSource.value === 'ftb') browseSource.value = 'modrinth'
 
 		debugLog('projectType route param changed', { from: projectType.value, to: newType })
 		projectType.value = newType
@@ -1679,7 +1684,21 @@ async function searchCombined(requestParams: string) {
 	}
 }
 
+async function searchFtb(requestParams: string) {
+	const params = new URLSearchParams(requestParams.replace(/^\\?/, ''))
+	const query = params.get('query')?.trim() ?? ''
+	const offset = Math.max(0, Number(params.get('offset') ?? 0))
+	const limit = Math.min(100, Math.max(1, Number(params.get('limit') ?? 20)))
+	const controller = new AbortController()
+	const page = await ftbSearchPage(queryClient, { query, updated: params.get('index') === 'updated', offset, limit, signal: controller.signal })
+	const projectHits = page.packs.map((pack) => ftbHit(pack))
+	return { projectHits, serverHits: [], total_hits: page.total, per_page: limit }
+}
+
 async function search(requestParams: string) {
+	if (browseSource.value === 'ftb' && ftbOffered.value) {
+		return await searchFtb(requestParams)
+	}
 	if (isCurseforge.value) {
 		return await searchCurseforge(requestParams)
 	}
@@ -2030,7 +2049,9 @@ provideBrowseManager({
 	),
 	onProjectHover: prefetchCurseforgeProject,
 	getServerProjectLink: (result: Labrinth.Search.v3.ResultSearchProject) => ({
-		path: `/project/${result.slug ?? result.project_id}`,
+		path: result.project_id.startsWith('ftb:')
+			? `/project/ftb/${result.project_id.slice(4)}`
+			: `/project/${result.slug ?? result.project_id}`,
 		query: getProjectBrowseQuery(),
 	}),
 	selectableProjectTypes,
@@ -2098,8 +2119,8 @@ provideBrowseManager({
 <template>
 	<div class="flex flex-col gap-2 p-6">
 		<BrowsePageLayout>
-			<template v-if="curseforgeOffered" #tabs-end>
-				<BrowseSourcePicker v-model="browseSource" />
+			<template v-if="sourcePickerOffered" #tabs-end>
+				<BrowseSourcePicker v-model="browseSource" :show-ftb="ftbOffered" />
 			</template>
 			<template v-if="curseforgeNeedsKey" #results-replacement>
 				<div
