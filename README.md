@@ -13,9 +13,9 @@ A desktop Minecraft launcher built around a simple idea: **everything you need t
 
 **English** · [Русский](README.ru.md)
 
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-windows.svg" alt="Download for Windows" height="56"/></a>
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-macos.svg" alt="Download for macOS" height="56"/></a>
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-linux.svg" alt="Download for Linux" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-windows.svg" alt="Download for Windows" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-macos.svg" alt="Download for macOS" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-linux.svg" alt="Download for Linux" height="56"/></a>
 
 [Explore releases](https://github.com/Portalrolls/Portalrinth/releases) · [Report a bug](https://github.com/Portalrolls/Portalrinth/issues/new/choose) · [View source](https://github.com/Portalrolls/Portalrinth)
 
@@ -124,7 +124,7 @@ It brings together instance management, content discovery, skins, online LAN sha
 
 ## Download
 
-Get the latest build from the [GitHub Releases page](https://github.com/Portalrolls/Portalrinth/releases/latest).
+Find published installers on the [GitHub Releases page](https://github.com/Portalrolls/Portalrinth/releases).
 
 | Platform | Available package |
 | --- | --- |
