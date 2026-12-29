@@ -580,7 +580,7 @@ jobs:
 
           # No Windows code-signing certificate or Apple Developer ID/notarization
           # is configured. Make the expected OS security warnings clear to users.
-          printf '\\n---\\n\\n**Platform security notice:** These installers are not code-signed or notarized. Windows may show a Microsoft Defender SmartScreen warning, and macOS Gatekeeper may warn or block the app. Download only from this official repository and install only if you trust the build.\\n' >> RELEASE_BODY.md
+          printf '\n---\n\n**Platform security notice:** These installers are not code-signed or notarized. Windows may show a Microsoft Defender SmartScreen warning, and macOS Gatekeeper may warn or block the app. Download only from this official repository and install only if you trust the build.\n' >> RELEASE_BODY.md
           gh release edit "$TAG" --notes-file RELEASE_BODY.md
 
       - name: Relocate updater manifest and strip signatures
