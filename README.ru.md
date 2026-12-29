@@ -13,9 +13,9 @@
 
 [English](README.md) · **Русский**
 
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-windows.ru.svg" alt="Скачать для Windows" height="56"/></a>
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-macos.ru.svg" alt="Скачать для macOS" height="56"/></a>
-<a href="https://github.com/Portalrolls/Portalrinth/releases/latest"><img src=".github/assets/readme/download-linux.ru.svg" alt="Скачать для Linux" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-windows.ru.svg" alt="Скачать для Windows" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-macos.ru.svg" alt="Скачать для macOS" height="56"/></a>
+<a href="https://github.com/Portalrolls/Portalrinth/releases"><img src=".github/assets/readme/download-linux.ru.svg" alt="Скачать для Linux" height="56"/></a>
 
 [Все релизы](https://github.com/Portalrolls/Portalrinth/releases) · [Сообщить об ошибке](https://github.com/Portalrolls/Portalrinth/issues/new/choose) · [Исходный код](https://github.com/Portalrolls/Portalrinth)
 
@@ -124,7 +124,7 @@ Portalrinth — независимый настольный лаунчер на 
 
 ## Скачать
 
-Последнюю версию можно найти на странице [GitHub Releases](https://github.com/Portalrolls/Portalrinth/releases/latest).
+Опубликованные установщики находятся на странице [GitHub Releases](https://github.com/Portalrolls/Portalrinth/releases).
 
 | Платформа | Доступный пакет |
 | --- | --- |
