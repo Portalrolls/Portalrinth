@@ -2926,7 +2926,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		class="app-grid-layout relative"
 		:class="{ 'disable-advanced-rendering': !appTheme.advancedRendering }"
 	>
-		<WinterSnow v-if="appTheme.showWinterSnow" :sidebar-visible="sidebarVisible" />
+		<WinterSnow
+			v-if="appTheme.showWinterSnow"
+			:sidebar-visible="sidebarVisible"
+			:sidebar-collapsed="sidebarVisible && sidebarCollapsed"
+		/>
 		<Transition name="fade">
 			<div
 				v-if="restarting"

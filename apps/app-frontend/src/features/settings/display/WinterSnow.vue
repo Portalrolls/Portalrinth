@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { useGameRunning } from '@/composables/use-game-running'
 
-defineProps<{ sidebarVisible: boolean }>()
+defineProps<{ sidebarVisible: boolean; sidebarCollapsed?: boolean }>()
 
 interface Particle {
 	x: number
@@ -345,7 +345,10 @@ onBeforeUnmount(() => {
 	<div
 		ref="containerRef"
 		class="winter-snow"
-		:class="{ 'winter-snow--sidebar': sidebarVisible }"
+		:class="{
+			'winter-snow--sidebar': sidebarVisible,
+			'winter-snow--sidebar-collapsed': sidebarVisible && sidebarCollapsed,
+		}"
 		aria-hidden="true"
 	>
 		<canvas ref="canvasRef" class="winter-snow__canvas" />
@@ -364,6 +367,12 @@ onBeforeUnmount(() => {
 
 .winter-snow--sidebar {
 	right: var(--right-bar-width);
+}
+
+/* Folded, the friends column shrinks to the rail's width; the snow
+   follows the same edge instead of stopping at the open panel's. */
+.winter-snow--sidebar-collapsed {
+	right: var(--left-bar-width);
 }
 
 .winter-snow__canvas {

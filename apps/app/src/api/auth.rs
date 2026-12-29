@@ -163,7 +163,16 @@ pub async fn is_portalrinth_admin() -> Result<bool> {
     }
 
     for credentials in ely_auth::users().await? {
-        if is_admin_name(&credentials.username, PORTALRINTH_ELY_ADMINS) {
+        if !is_admin_name(&credentials.username, PORTALRINTH_ELY_ADMINS) {
+            continue;
+        }
+        // The local database is not proof: its username and uuid must be the
+        // pairing Ely.by itself keeps for that name. Editing the stored rows -
+        // a name, a uuid, both - no longer borrows an admin's identity, and
+        // the check still costs one small unauthenticated GET.
+        if let Some(server_id) = ely_auth::profile_id_by_name(&credentials.username).await
+            && server_id == credentials.uuid
+        {
             return Ok(true);
         }
     }

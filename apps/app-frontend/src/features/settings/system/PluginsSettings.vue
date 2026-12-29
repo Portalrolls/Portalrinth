@@ -809,7 +809,15 @@ onMounted(() => {
 					>
 						<div class="flex items-start justify-between gap-4">
 							<div class="flex min-w-0 flex-1 items-start gap-3">
+								<!-- The manifest's own picture when the author shipped one. -->
+								<img
+									v-if="plugin.manifest.icon"
+									:src="plugin.manifest.icon"
+									alt=""
+									class="size-10 shrink-0 rounded-xl object-cover"
+								/>
 								<div
+									v-else
 									class="flex size-10 shrink-0 items-center justify-center rounded-xl"
 									:class="typeBadgeClass(plugin.manifest.type)"
 								>

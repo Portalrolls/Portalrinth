@@ -59,6 +59,7 @@ import {
 	WrenchIcon,
 	XIcon,
 } from '@modrinth/assets'
+import { useVIntl } from '@modrinth/ui'
 import { type Component, computed, onBeforeUnmount, ref, watch } from 'vue'
 
 import type { AiStep } from '@/helpers/ai-assistant'
@@ -83,6 +84,60 @@ const emit = defineEmits<{
 const open = ref(props.defaultOpen || props.live)
 const expanded = ref<Record<string, boolean>>({})
 const copied = ref('')
+
+const { formatMessage, locale } = useVIntl()
+
+// Every visible word of the run comes from here, so the run speaks the
+// player's language; the tool names fall back to the map below when a key
+// has not landed in the catalogues yet.
+const messages = {
+	thought: { id: 'app.ai.steps.thought', defaultMessage: 'Размышление' },
+	action: { id: 'app.ai.steps.action', defaultMessage: 'Действие' },
+	working: { id: 'app.ai.steps.working', defaultMessage: 'Работаю' },
+	thoughtsTitle: { id: 'app.ai.steps.thoughts-title', defaultMessage: 'Ход размышлений' },
+	stepsDone: {
+		id: 'app.ai.steps.steps-done',
+		defaultMessage:
+			'Выполнено {count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}',
+	},
+	drawing: { id: 'app.ai.steps.drawing', defaultMessage: 'Рисую…' },
+	output: { id: 'app.ai.steps.output', defaultMessage: 'Вывод' },
+	copy: { id: 'app.ai.steps.copy', defaultMessage: 'Скопировать' },
+	langText: { id: 'app.ai.steps.lang-text', defaultMessage: 'текст' },
+	fileFallback: { id: 'app.ai.steps.file-fallback', defaultMessage: 'файл' },
+	editFallback: { id: 'app.ai.steps.edit-fallback', defaultMessage: 'правка' },
+	statPages: {
+		id: 'app.ai.steps.stat.pages',
+		defaultMessage:
+			'{count, plural, one {# страница} few {# страницы} many {# страниц} other {# страницы}}',
+	},
+	statSources: {
+		id: 'app.ai.steps.stat.sources',
+		defaultMessage:
+			'{count, plural, one {# источник} few {# источника} many {# источников} other {# источника}}',
+	},
+	statSearches: {
+		id: 'app.ai.steps.stat.searches',
+		defaultMessage:
+			'{count, plural, one {# поиск} few {# поиска} many {# поисков} other {# поиска}}',
+	},
+	statCommands: {
+		id: 'app.ai.steps.stat.commands',
+		defaultMessage:
+			'{count, plural, one {# команда} few {# команды} many {# команд} other {# команды}}',
+	},
+	statFiles: {
+		id: 'app.ai.steps.stat.files',
+		defaultMessage: '{count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}',
+	},
+	statImages: {
+		id: 'app.ai.steps.stat.images',
+		defaultMessage:
+			'{count, plural, one {# изображение} few {# изображения} many {# изображений} other {# изображения}}',
+	},
+	timeSec: { id: 'app.ai.steps.time-sec', defaultMessage: '{n} с' },
+	timeMinSec: { id: 'app.ai.steps.time-min-sec', defaultMessage: '{m} мин {s} с' },
+}
 
 // ---- What each tool is called and drawn with --------------------------------
 
@@ -169,11 +224,19 @@ const TOOLS: Record<string, ToolMeta> = {
 	web_image: { title: 'Поиск картинок', icon: ImagesIcon },
 }
 
-function metaOf(step: AiStep): ToolMeta {
-	if (step.kind === 'thought') return { title: 'Размышление', icon: BrainCircuitIcon }
-	return TOOLS[step.tool ?? ''] ?? { title: step.tool ?? 'Действие', icon: WrenchIcon }
+function toolTitle(tool: string | undefined): string {
+	if (!tool) return formatMessage(messages.action)
+	const meta = TOOLS[tool]
+	return formatMessage({ id: `app.ai.steps.tool.${tool}`, defaultMessage: meta?.title ?? tool })
 }
 
+function metaOf(step: AiStep): ToolMeta {
+	if (step.kind === 'thought')
+		return { title: formatMessage(messages.thought), icon: BrainCircuitIcon }
+	return { title: toolTitle(step.tool), icon: TOOLS[step.tool ?? '']?.icon ?? WrenchIcon }
+}
+
+/** Code-language label; plain extensions render as themselves. */
 const LANGS: Record<string, string> = {
 	js: 'javascript',
 	ts: 'typescript',
@@ -190,7 +253,6 @@ const LANGS: Record<string, string> = {
 	toml: 'toml',
 	yml: 'yaml',
 	yaml: 'yaml',
-	txt: 'текст',
 }
 
 /** The first argument, before `::`. */
@@ -210,6 +272,10 @@ function hostOf(url: string) {
 	} catch {
 		return url
 	}
+}
+
+function langLabel(ext: string): string {
+	return ext === 'txt' ? formatMessage(messages.langText) : langLabel(ext)
 }
 
 function pathOf(url: string) {
@@ -280,8 +346,8 @@ function detailOf(step: AiStep): Detail {
 			const ext = file.split('.').pop()?.toLowerCase() ?? ''
 			return {
 				kind: 'code',
-				label: file || 'файл',
-				lang: LANGS[ext] ?? ext,
+				label: file || formatMessage(messages.fileFallback),
+				lang: langLabel(ext),
 				code: rest(args).replace(/^\n/, ''),
 				output,
 			}
@@ -291,19 +357,30 @@ function detailOf(step: AiStep): Detail {
 			const ext = file.split('.').pop()?.toLowerCase() ?? ''
 			return {
 				kind: 'code',
-				label: file || 'файл',
-				lang: LANGS[ext] ?? ext,
+				label: file || formatMessage(messages.fileFallback),
+				lang: langLabel(ext),
 				code: rest(args).replace(/^\n/, ''),
 				output,
 			}
 		}
 		case 'sandbox_image_edit':
 		case 'instance_edit':
-			return { kind: 'code', label: head(args) || 'правка', lang: 'bash', code: args, output }
+			return {
+				kind: 'code',
+				label: head(args) || formatMessage(messages.editFallback),
+				lang: 'bash',
+				code: args,
+				output,
+			}
 		case 'sandbox_read': {
 			const ext = head(args).split('.').pop()?.toLowerCase() ?? ''
 			return output
-				? { kind: 'code', label: head(args) || 'файл', lang: LANGS[ext] ?? ext, code: output }
+				? {
+						kind: 'code',
+						label: head(args) || formatMessage(messages.fileFallback),
+						lang: LANGS[ext] ?? ext,
+						code: output,
+					}
 				: { kind: 'none' }
 		}
 		default:
@@ -416,9 +493,16 @@ onBeforeUnmount(() => clearInterval(ticker))
 
 function seconds(ms: number) {
 	const total = Math.max(0, ms) / 1000
-	if (total < 10) return `${total.toFixed(1).replace('.', ',')} с`
-	if (total < 60) return `${Math.round(total)} с`
-	return `${Math.floor(total / 60)} мин ${Math.round(total % 60)} с`
+	if (total < 60) {
+		const n = new Intl.NumberFormat(locale.value, {
+			maximumFractionDigits: total < 10 ? 1 : 0,
+		}).format(total)
+		return formatMessage(messages.timeSec, { n })
+	}
+	return formatMessage(messages.timeMinSec, {
+		m: Math.floor(total / 60),
+		s: Math.round(total % 60),
+	})
 }
 
 function durationOf(step: AiStep) {
@@ -427,14 +511,6 @@ function durationOf(step: AiStep) {
 }
 
 // ---- What the run amounted to ------------------------------------------------
-
-function plural(count: number, one: string, few: string, many: string) {
-	const mod10 = count % 10
-	const mod100 = count % 100
-	if (mod10 === 1 && mod100 !== 11) return one
-	if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few
-	return many
-}
 
 const toolSteps = computed(() => props.steps.filter((step) => step.kind === 'tool'))
 
@@ -452,33 +528,33 @@ const stats = computed(() => {
 		list.push({
 			key: 'p',
 			icon: GlobeIcon,
-			text: `${pages} ${plural(pages, 'страница', 'страницы', 'страниц')}`,
+			text: formatMessage(messages.statPages, { count: pages }),
 		})
 	if (searches.length)
 		list.push({
 			key: 's',
 			icon: SearchIcon,
 			text: found
-				? `${found} ${plural(found, 'источник', 'источника', 'источников')}`
-				: `${searches.length} ${plural(searches.length, 'поиск', 'поиска', 'поисков')}`,
+				? formatMessage(messages.statSources, { count: found })
+				: formatMessage(messages.statSearches, { count: searches.length }),
 		})
 	if (commands)
 		list.push({
 			key: 'c',
 			icon: TerminalSquareIcon,
-			text: `${commands} ${plural(commands, 'команда', 'команды', 'команд')}`,
+			text: formatMessage(messages.statCommands, { count: commands }),
 		})
 	if (files)
 		list.push({
 			key: 'f',
 			icon: FileCodeIcon,
-			text: `${files} ${plural(files, 'файл', 'файла', 'файлов')}`,
+			text: formatMessage(messages.statFiles, { count: files }),
 		})
 	if (images)
 		list.push({
 			key: 'i',
 			icon: SparklesIcon,
-			text: `${images} ${plural(images, 'изображение', 'изображения', 'изображений')}`,
+			text: formatMessage(messages.statImages, { count: images }),
 		})
 	return list
 })
@@ -498,13 +574,13 @@ const runningStep = computed(() =>
 
 const headline = computed(() => {
 	if (props.live) {
-		if (runningStep.value) return `${metaOf(runningStep.value).title}…`
-		return props.phase || 'Работаю'
+		if (runningStep.value) return `${toolTitle(runningStep.value.tool)}…`
+		return props.phase || formatMessage(messages.working)
 	}
 	const count = toolSteps.value.length
 	return count > 0
-		? `Выполнено ${count} ${plural(count, 'шаг', 'шага', 'шагов')}`
-		: 'Ход размышлений'
+		? formatMessage(messages.stepsDone, { count })
+		: formatMessage(messages.thoughtsTitle)
 })
 
 const failedCount = computed(() => toolSteps.value.filter((step) => step.status === 'error').length)
@@ -736,7 +812,7 @@ async function copy(key: string, text: string) {
 									<span class="ai-gen-grain" />
 									<span class="ai-gen-label">
 										<SparklesIcon class="size-4" />
-										<span class="ai-shimmer">Рисую…</span>
+										<span class="ai-shimmer">{{ formatMessage(messages.drawing) }}</span>
 									</span>
 								</div>
 								<p v-else-if="step.status === 'error'" class="ai-gen-failed">{{ step.output }}</p>
@@ -761,7 +837,7 @@ async function copy(key: string, text: string) {
 													<button
 														type="button"
 														class="ai-icon-btn"
-														:aria-label="'Скопировать'"
+														:aria-label="formatMessage(messages.copy)"
 														@click.stop="copy(`${step.id}-code`, detail.code)"
 													>
 														<CheckIcon
@@ -776,11 +852,11 @@ async function copy(key: string, text: string) {
 											<div v-if="detail.output" class="ai-codebox ai-codebox--output">
 												<div class="ai-codebox-head">
 													<TerminalSquareIcon class="size-3.5" />
-													<span class="grow">Вывод</span>
+													<span class="grow">{{ formatMessage(messages.output) }}</span>
 													<button
 														type="button"
 														class="ai-icon-btn"
-														:aria-label="'Скопировать'"
+														:aria-label="formatMessage(messages.copy)"
 														@click.stop="copy(`${step.id}-out`, detail.output)"
 													>
 														<CheckIcon

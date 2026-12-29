@@ -140,6 +140,39 @@ pub async fn users() -> crate::Result<Vec<ElyCredentials>> {
     ElyCredentials::get_all(&state.pool).await
 }
 
+/// The uuid Ely.by itself gives a username, or `None` when Ely.by has no such
+/// player or could not be reached.
+///
+/// The admin gate asks for this: its allowlist holds a name, and the account
+/// stored locally must carry the same name-to-uuid pairing the server keeps.
+/// With this check in place, editing the local database cannot borrow an
+/// admin's identity - the pairing belongs to Ely.by, not to us.
+pub async fn profile_id_by_name(username: &str) -> Option<Uuid> {
+    use crate::util::fetch::INSECURE_REQWEST_CLIENT;
+    use std::time::Duration;
+
+    let encoded = urlencoding::encode(username);
+    let response = INSECURE_REQWEST_CLIENT
+        .get(format!(
+            "https://authserver.ely.by/api/users/profiles/minecraft/{encoded}"
+        ))
+        .timeout(Duration::from_secs(5))
+        .send()
+        .await
+        .ok()?;
+    if !response.status().is_success() {
+        return None;
+    }
+
+    #[derive(serde::Deserialize)]
+    struct ServerProfile {
+        id: String,
+    }
+
+    let profile: ServerProfile = response.json().await.ok()?;
+    Uuid::parse_str(&profile.id).ok()
+}
+
 /// Sends an Ely.by request, and once more if the first one did not get through.
 ///
 /// Their servers, and whatever proxy sits in front of them, drop a connection

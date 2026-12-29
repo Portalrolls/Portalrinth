@@ -37,6 +37,15 @@ const messages = defineMessages({
 		id: 'app.settings.connections.copied',
 		defaultMessage: 'Скопировано!',
 	},
+	statusError: {
+		id: 'app.settings.connections.status-error',
+		defaultMessage: 'сбой: {error}',
+	},
+	statusNoAnswer: {
+		id: 'app.settings.connections.status-no-answer',
+		defaultMessage: 'не ответил',
+	},
+	ms: { id: 'app.settings.connections.ms', defaultMessage: '{n} мс' },
 })
 
 const copied = ref(false)
@@ -57,8 +66,8 @@ function timeOf(entry: ConnectionEntry): string {
 }
 
 function statusOf(entry: ConnectionEntry): string {
-	if (entry.error) return `сбой: ${entry.error}`
-	if (entry.status === 0) return 'не ответил'
+	if (entry.error) return formatMessage(messages.statusError, { error: entry.error })
+	if (entry.status === 0) return formatMessage(messages.statusNoAnswer)
 	return String(entry.status)
 }
 
@@ -68,7 +77,7 @@ async function copyAll() {
 			connectionLog.value
 				.map(
 					(entry) =>
-						`${timeOf(entry)} ${entry.method} ${entry.url} → ${statusOf(entry)} (${entry.ms} мс)`,
+						`${timeOf(entry)} ${entry.method} ${entry.url} → ${statusOf(entry)} (${formatMessage(messages.ms, { n: entry.ms })})`,
 				)
 				.join('\n'),
 		)
@@ -129,7 +138,7 @@ function pathOf(url: string): string {
 						class="connections-status"
 						:class="{ 'connections-fail': entry.status === 0 || entry.status >= 400 }"
 					>
-						{{ statusOf(entry) }} · {{ entry.ms }} мс
+						{{ statusOf(entry) }} · {{ formatMessage(messages.ms, { n: entry.ms }) }}
 					</span>
 				</div>
 			</div>

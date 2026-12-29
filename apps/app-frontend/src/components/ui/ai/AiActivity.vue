@@ -12,11 +12,24 @@ import {
 	MessageIcon,
 	SparklesIcon,
 } from '@modrinth/assets'
+import { useVIntl } from '@modrinth/ui'
 import { type Component, computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import type { AgentPhase } from '@/helpers/ai-assistant'
 
 const props = defineProps<{ phase: AgentPhase }>()
+
+const { formatMessage, locale } = useVIntl()
+
+const messages = {
+	working: { id: 'app.ai.activity.working', defaultMessage: 'Работаю' },
+	speaking: { id: 'app.ai.activity.speaking', defaultMessage: 'Пишу ответ' },
+	reading: { id: 'app.ai.activity.reading', defaultMessage: 'Читаю сообщение' },
+	thinking: { id: 'app.ai.activity.thinking', defaultMessage: 'Обдумываю' },
+	shaping: { id: 'app.ai.activity.shaping', defaultMessage: 'Собираю ответ' },
+	slow: { id: 'app.ai.activity.slow', defaultMessage: 'Модель думает дольше обычного' },
+	timeSec: { id: 'app.ai.activity.time-sec', defaultMessage: '{n} с' },
+}
 
 const startedAt = Date.now()
 const now = ref(startedAt)
@@ -29,18 +42,25 @@ onBeforeUnmount(() => clearInterval(ticker))
 const elapsed = computed(() => (now.value - startedAt) / 1000)
 
 const state = computed<{ key: string; icon: Component; text: string }>(() => {
-	if (props.phase === 'working') return { key: 'work', icon: HammerIcon, text: 'Работаю' }
-	if (props.phase === 'speaking') return { key: 'speak', icon: EditIcon, text: 'Пишу ответ' }
+	if (props.phase === 'working')
+		return { key: 'work', icon: HammerIcon, text: formatMessage(messages.working) }
+	if (props.phase === 'speaking')
+		return { key: 'speak', icon: EditIcon, text: formatMessage(messages.speaking) }
 	const seconds = elapsed.value
-	if (seconds < 1.5) return { key: 'read', icon: MessageIcon, text: 'Читаю сообщение' }
-	if (seconds < 5) return { key: 'think', icon: BrainCircuitIcon, text: 'Обдумываю' }
-	if (seconds < 12) return { key: 'shape', icon: SparklesIcon, text: 'Собираю ответ' }
-	return { key: 'slow', icon: ClockIcon, text: 'Модель думает дольше обычного' }
+	if (seconds < 1.5)
+		return { key: 'read', icon: MessageIcon, text: formatMessage(messages.reading) }
+	if (seconds < 5)
+		return { key: 'think', icon: BrainCircuitIcon, text: formatMessage(messages.thinking) }
+	if (seconds < 12)
+		return { key: 'shape', icon: SparklesIcon, text: formatMessage(messages.shaping) }
+	return { key: 'slow', icon: ClockIcon, text: formatMessage(messages.slow) }
 })
 
 const clock = computed(() => {
-	const seconds = elapsed.value
-	return seconds < 10 ? `${seconds.toFixed(1).replace('.', ',')} с` : `${Math.floor(seconds)} с`
+	const n = new Intl.NumberFormat(locale.value, {
+		maximumFractionDigits: elapsed.value < 10 ? 1 : 0,
+	}).format(elapsed.value)
+	return formatMessage(messages.timeSec, { n })
 })
 </script>
 

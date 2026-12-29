@@ -38,6 +38,12 @@ const note = ref('')
 const rows = computed(() =>
 	HOTKEY_ACTIONS.map((action) => ({
 		...action,
+		// The helper keeps the Russian strings as fallbacks; the catalogue
+		// overrides them per locale.
+		label: formatMessage({
+			id: `app.hotkeys.action.${action.id}`,
+			defaultMessage: action.label,
+		}),
 		combo: combos.value[action.id] ?? action.defaultCombo,
 		display: formatCombo(combos.value[action.id] ?? action.defaultCombo),
 	})),

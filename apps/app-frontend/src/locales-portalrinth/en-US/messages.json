@@ -2391,13 +2391,27 @@
 	"app.ai.settings.models.alloff": {
 		"message": "All models of this provider are switched off"
 	},
-	"app.ai.code.edit": "Редактировать",
-	"app.ai.code.done": "Готово",
-	"app.ai.code.ping": "Пингануть",
-	"app.ai.code.ping-hint": "Прицепить к следующему сообщению — ИИ будет знать, какой код иметь в виду",
-	"app.ai.code.file-created": "файл создан",
-	"app.ai.code.file-changed": "файл изменён",
-	"app.ai.pings": "Пинг",
+	"app.ai.code.edit": {
+		"message": "Edit"
+	},
+	"app.ai.code.done": {
+		"message": "Done"
+	},
+	"app.ai.code.ping": {
+		"message": "Ping"
+	},
+	"app.ai.code.ping-hint": {
+		"message": "Attach to the next message — the AI will know which code you mean"
+	},
+	"app.ai.code.file-created": {
+		"message": "file created"
+	},
+	"app.ai.code.file-changed": {
+		"message": "file changed"
+	},
+	"app.ai.pings": {
+		"message": "Pings"
+	},
 	"app.settings.ai-assistant.effects-hint": {
 		"message": "Replies type out letter by letter, code appears with an animation."
 	},
@@ -5686,5 +5700,536 @@
 	},
 	"modal.modrinth-account-required.login-choice-window": {
 		"message": "Open the sign-in window over the launcher"
+	},
+	"app.ai.cards.files": {
+		"message": "Attachments"
+	},
+	"app.ai.cards.file-install": {
+		"message": "Install"
+	},
+	"app.ai.cards.file-install-hint": {
+		"message": "Pick an instance and install the file"
+	},
+	"app.ai.thinking.title": {
+		"message": "Portalus is thinking — you can peek at the thoughts"
+	},
+	"app.ai.composer.skin-studio": {
+		"message": "Create a skin"
+	},
+	"app.ai.composer.skin-studio-hint": {
+		"message": "64×64 AI editor with a 3D try-on"
+	},
+	"app.ai.composer.build-studio": {
+		"message": "Build a structure"
+	},
+	"app.ai.composer.build-studio-hint": {
+		"message": "Generate a build and export its schematic"
+	},
+	"app.ai.steps.tool.web_search": {
+		"message": "Web search"
+	},
+	"app.ai.steps.tool.web_fetch": {
+		"message": "Reading a page"
+	},
+	"app.ai.steps.tool.open_page": {
+		"message": "Article in the launcher"
+	},
+	"app.ai.steps.tool.sandbox_download": {
+		"message": "Downloading a file"
+	},
+	"app.ai.steps.tool.sandbox_show": {
+		"message": "Showing a picture"
+	},
+	"app.ai.steps.tool.instance_search": {
+		"message": "Searching instances"
+	},
+	"app.ai.steps.tool.instance_logs": {
+		"message": "Instance logs"
+	},
+	"app.ai.steps.tool.instance_files": {
+		"message": "Instance files"
+	},
+	"app.ai.steps.tool.instance_read": {
+		"message": "Reading an instance file"
+	},
+	"app.ai.steps.tool.instance_worlds": {
+		"message": "Instance worlds"
+	},
+	"app.ai.steps.tool.build_modpack": {
+		"message": "Assembling a modpack"
+	},
+	"app.ai.steps.tool.scaffold": {
+		"message": "New project"
+	},
+	"app.ai.steps.tool.install_to_instance": {
+		"message": "Installing into an instance"
+	},
+	"app.ai.steps.tool.launcher_set_gradient": {
+		"message": "Accent gradient"
+	},
+	"app.ai.steps.tool.launcher_gradient_animation": {
+		"message": "Gradient animation"
+	},
+	"app.ai.steps.tool.launcher_accent_tint": {
+		"message": "Tinting the background"
+	},
+	"app.ai.steps.tool.launcher_appearance": {
+		"message": "Appearance"
+	},
+	"app.ai.steps.tool.launcher_apply_theme": {
+		"message": "Applying the theme"
+	},
+	"app.ai.steps.tool.launcher_save_theme": {
+		"message": "Saving the theme"
+	},
+	"app.ai.steps.tool.view_image": {
+		"message": "Viewing a picture"
+	},
+	"app.ai.steps.tool.gen_image": {
+		"message": "Generating an image"
+	},
+	"app.ai.steps.tool.sandbox_bash": {
+		"message": "Terminal"
+	},
+	"app.ai.steps.tool.sandbox_write": {
+		"message": "Writing a file"
+	},
+	"app.ai.steps.tool.sandbox_read": {
+		"message": "Reading a file"
+	},
+	"app.ai.steps.tool.sandbox_list": {
+		"message": "Sandbox files"
+	},
+	"app.ai.steps.tool.sandbox_delete": {
+		"message": "Deleting"
+	},
+	"app.ai.steps.tool.sandbox_pack": {
+		"message": "Packing an archive"
+	},
+	"app.ai.steps.tool.sandbox_unpack": {
+		"message": "Unpacking an archive"
+	},
+	"app.ai.steps.tool.launcher_compile_java": {
+		"message": "Building the .jar"
+	},
+	"app.ai.steps.tool.launcher_search_mods": {
+		"message": "Searching mods"
+	},
+	"app.ai.steps.tool.launcher_install": {
+		"message": "Installing into an instance"
+	},
+	"app.ai.steps.tool.navigate": {
+		"message": "Navigating"
+	},
+	"app.ai.steps.tool.open_instance": {
+		"message": "Opened the instance"
+	},
+	"app.ai.steps.tool.open_creation_modal": {
+		"message": "Creating an instance"
+	},
+	"app.ai.steps.tool.list_instances": {
+		"message": "Listing instances"
+	},
+	"app.ai.steps.tool.get_page": {
+		"message": "Current screen"
+	},
+	"app.ai.steps.tool.launcher_set_accent": {
+		"message": "Accent colour"
+	},
+	"app.ai.steps.tool.launcher_set_background": {
+		"message": "Launcher background"
+	},
+	"app.ai.steps.tool.launcher_set_theme": {
+		"message": "Theme"
+	},
+	"app.ai.steps.tool.memory_read": {
+		"message": "Reading notes"
+	},
+	"app.ai.steps.tool.memory_write": {
+		"message": "New note"
+	},
+	"app.ai.steps.tool.session_list": {
+		"message": "Past sessions"
+	},
+	"app.ai.steps.tool.session_read": {
+		"message": "Past session"
+	},
+	"app.ai.steps.tool.skill_save": {
+		"message": "New skill"
+	},
+	"app.ai.steps.tool.show_poll": {
+		"message": "Poll"
+	},
+	"app.ai.steps.tool.task_start": {
+		"message": "New task"
+	},
+	"app.ai.steps.tool.ask_user": {
+		"message": "Question"
+	},
+	"app.ai.steps.tool.music_add_url": {
+		"message": "Track to the playlist"
+	},
+	"app.ai.steps.tool.find_wallpaper": {
+		"message": "Looking for wallpapers"
+	},
+	"app.ai.steps.tool.sysinfo": {
+		"message": "System"
+	},
+	"app.ai.steps.tool.skin_recommend": {
+		"message": "Picking skins"
+	},
+	"app.ai.steps.tool.timer_set": {
+		"message": "Timer"
+	},
+	"app.ai.steps.tool.celebrate": {
+		"message": "Celebration"
+	},
+	"app.ai.steps.tool.fandom": {
+		"message": "Wiki"
+	},
+	"app.ai.steps.tool.plan_start": {
+		"message": "Plan"
+	},
+	"app.ai.steps.tool.instance_info": {
+		"message": "Instance"
+	},
+	"app.ai.steps.tool.launch_instance": {
+		"message": "Launching the game"
+	},
+	"app.ai.steps.tool.stop_instance": {
+		"message": "Closing the game"
+	},
+	"app.ai.steps.tool.lan_status": {
+		"message": "LAN"
+	},
+	"app.ai.steps.tool.lan_publish": {
+		"message": "World for friends"
+	},
+	"app.ai.steps.tool.lan_stop": {
+		"message": "Closing LAN"
+	},
+	"app.ai.steps.tool.hosting_list": {
+		"message": "My servers"
+	},
+	"app.ai.steps.tool.hosting_status": {
+		"message": "Server status"
+	},
+	"app.ai.steps.tool.hosting_power": {
+		"message": "Server power"
+	},
+	"app.ai.steps.tool.hosting_console": {
+		"message": "Server console"
+	},
+	"app.ai.steps.tool.hosting_cmd": {
+		"message": "Command to the server"
+	},
+	"app.ai.steps.tool.hosting_build": {
+		"message": "Building on the server"
+	},
+	"app.ai.steps.tool.hosting_player": {
+		"message": "Player on the server"
+	},
+	"app.ai.steps.tool.hosting_chest": {
+		"message": "Chest contents"
+	},
+	"app.ai.steps.tool.hosting_install": {
+		"message": "Plugin onto the server"
+	},
+	"app.ai.steps.tool.hosting_update": {
+		"message": "Updating server content"
+	},
+	"app.ai.steps.tool.hosting_set": {
+		"message": "Server settings"
+	},
+	"app.ai.steps.tool.hosting_icon": {
+		"message": "Server icon"
+	},
+	"app.ai.steps.tool.hosting_upgrade": {
+		"message": "Swapping the core/version"
+	},
+	"app.ai.steps.tool.web_image": {
+		"message": "Searching images"
+	},
+	"app.ai.steps.thought": {
+		"message": "Thinking"
+	},
+	"app.ai.steps.action": {
+		"message": "Action"
+	},
+	"app.ai.steps.working": {
+		"message": "Working"
+	},
+	"app.ai.steps.thoughts-title": {
+		"message": "Chain of thought"
+	},
+	"app.ai.steps.steps-done": {
+		"message": "Done in {count, plural, one {# step} other {# steps}}"
+	},
+	"app.ai.steps.drawing": {
+		"message": "Drawing…"
+	},
+	"app.ai.steps.output": {
+		"message": "Output"
+	},
+	"app.ai.steps.copy": {
+		"message": "Copy"
+	},
+	"app.ai.steps.lang-text": {
+		"message": "text"
+	},
+	"app.ai.steps.file-fallback": {
+		"message": "file"
+	},
+	"app.ai.steps.edit-fallback": {
+		"message": "patch"
+	},
+	"app.ai.steps.stat.pages": {
+		"message": "{count, plural, one {# page} other {# pages}}"
+	},
+	"app.ai.steps.stat.sources": {
+		"message": "{count, plural, one {# source} other {# sources}}"
+	},
+	"app.ai.steps.stat.searches": {
+		"message": "{count, plural, one {# search} other {# searches}}"
+	},
+	"app.ai.steps.stat.commands": {
+		"message": "{count, plural, one {# command} other {# commands}}"
+	},
+	"app.ai.steps.stat.files": {
+		"message": "{count, plural, one {# file} other {# files}}"
+	},
+	"app.ai.steps.stat.images": {
+		"message": "{count, plural, one {# image} other {# images}}"
+	},
+	"app.ai.steps.time-sec": {
+		"message": "{n}s"
+	},
+	"app.ai.steps.time-min-sec": {
+		"message": "{m}m {s}s"
+	},
+	"app.ai.activity.working": {
+		"message": "Working"
+	},
+	"app.ai.activity.speaking": {
+		"message": "Writing the reply"
+	},
+	"app.ai.activity.reading": {
+		"message": "Reading your message"
+	},
+	"app.ai.activity.thinking": {
+		"message": "Thinking it over"
+	},
+	"app.ai.activity.shaping": {
+		"message": "Shaping the reply"
+	},
+	"app.ai.activity.slow": {
+		"message": "The model is taking longer than usual"
+	},
+	"app.ai.activity.time-sec": {
+		"message": "{n}s"
+	},
+	"app.ai.agent-nav.working": {
+		"message": "Working"
+	},
+	"app.ai.agent-nav.thinking": {
+		"message": "Thinking"
+	},
+	"app.ai.agent-nav.hint-phase": {
+		"message": "Portalus · {phase}…"
+	},
+	"app.ai.agent-nav.hint-tool": {
+		"message": "Portalus · {phase} · {tool}"
+	},
+	"app.ai.agent-nav.hint-news": {
+		"message": "Portalus · {news}"
+	},
+	"app.ai.agent-nav.hint-done": {
+		"message": "Portalus · done — carry on"
+	},
+	"app.ai.agent-nav.tool.web_search": {
+		"message": "searching the web"
+	},
+	"app.ai.agent-nav.tool.web_fetch": {
+		"message": "reading a page"
+	},
+	"app.ai.agent-nav.tool.fandom": {
+		"message": "reading the wiki"
+	},
+	"app.ai.agent-nav.tool.launcher_search_mods": {
+		"message": "searching mods"
+	},
+	"app.ai.agent-nav.tool.launcher_install": {
+		"message": "installing"
+	},
+	"app.ai.agent-nav.tool.install_modpack": {
+		"message": "installing a modpack"
+	},
+	"app.ai.agent-nav.tool.create_instance": {
+		"message": "creating an instance"
+	},
+	"app.ai.agent-nav.tool.launch_instance": {
+		"message": "launching the game"
+	},
+	"app.ai.agent-nav.tool.lan_publish": {
+		"message": "opening a world"
+	},
+	"app.ai.agent-nav.tool.update_mods": {
+		"message": "updating mods"
+	},
+	"app.ai.agent-nav.tool.navigate": {
+		"message": "opening a screen"
+	},
+	"app.ai.agent-nav.tool.gen_image": {
+		"message": "drawing"
+	},
+	"app.ai.agent-nav.tool.sandbox_bash": {
+		"message": "running a command"
+	},
+	"app.ai.agent-nav.tool.sandbox_write": {
+		"message": "writing a file"
+	},
+	"app.ai.agent-nav.tool.instance_info": {
+		"message": "checking the instance"
+	},
+	"app.ai.agent-nav.tool.instance_logs": {
+		"message": "reading the crash log"
+	},
+	"app.ai.agent-nav.tool.instance_read": {
+		"message": "reading a file"
+	},
+	"app.ai.agent-nav.tool.instance_files": {
+		"message": "checking instance files"
+	},
+	"app.ai.agent-nav.tool.instance_worlds": {
+		"message": "checking worlds"
+	},
+	"app.ai.agent-nav.tool.sandbox_read": {
+		"message": "reading a file"
+	},
+	"app.ai.agent-nav.tool.sandbox_list": {
+		"message": "checking files"
+	},
+	"app.ai.agent-nav.tool.sandbox_download": {
+		"message": "downloading a file"
+	},
+	"app.ai.agent-nav.tool.sandbox_show": {
+		"message": "showing a picture"
+	},
+	"app.ai.agent-nav.tool.sandbox_pack": {
+		"message": "packing an archive"
+	},
+	"app.ai.agent-nav.tool.sandbox_unpack": {
+		"message": "unpacking an archive"
+	},
+	"app.ai.agent-nav.tool.sandbox_delete": {
+		"message": "deleting"
+	},
+	"app.ai.agent-nav.tool.find_wallpaper": {
+		"message": "looking for wallpapers"
+	},
+	"app.ai.agent-nav.tool.web_image": {
+		"message": "searching images"
+	},
+	"app.ai.agent-nav.tool.launcher_set_accent": {
+		"message": "changing the accent"
+	},
+	"app.ai.agent-nav.tool.launcher_set_gradient": {
+		"message": "changing the gradient"
+	},
+	"app.ai.agent-nav.tool.launcher_set_background": {
+		"message": "setting the background"
+	},
+	"app.ai.agent-nav.tool.launcher_set_theme": {
+		"message": "changing the theme"
+	},
+	"app.ai.agent-nav.tool.launcher_compile_java": {
+		"message": "compiling a mod"
+	},
+	"app.ai.agent-nav.tool.open_page": {
+		"message": "opening an article"
+	},
+	"app.ai.agent-nav.tool.get_page": {
+		"message": "checking the screen"
+	},
+	"app.ai.agent-nav.tool.list_instances": {
+		"message": "checking instances"
+	},
+	"app.ai.agent-nav.tool.instance_search": {
+		"message": "searching instances"
+	},
+	"app.ai.agent-nav.tool.open_instance": {
+		"message": "opening an instance"
+	},
+	"app.ai.agent-nav.tool.show_poll": {
+		"message": "asking"
+	},
+	"app.ai.agent-nav.tool.task_start": {
+		"message": "drawing up a plan"
+	},
+	"app.ai.agent-nav.tool.mod_toggle": {
+		"message": "toggling a mod"
+	},
+	"app.ai.agent-nav.tool.mod_update": {
+		"message": "updating mods"
+	},
+	"app.ai.agent-nav.tool.launcher_gradle_build": {
+		"message": "building a mod"
+	},
+	"app.ai.agent-nav.tool.hosting_set": {
+		"message": "changing server settings"
+	},
+	"app.ai.agent-nav.tool.hosting_icon": {
+		"message": "setting the server icon"
+	},
+	"app.ai.agent-nav.tool.hosting_upgrade": {
+		"message": "moving to another core"
+	},
+	"app.ai.agent-nav.tool.hosting_update": {
+		"message": "updating server mods"
+	},
+	"app.hotkeys.action.new-instance": {
+		"message": "Create an instance"
+	},
+	"app.hotkeys.action.instance-picker": {
+		"message": "Open an instance (picker)"
+	},
+	"app.hotkeys.action.page-home": {
+		"message": "Screen: Home"
+	},
+	"app.hotkeys.action.page-mods": {
+		"message": "Screen: Find mods"
+	},
+	"app.hotkeys.action.page-modpacks": {
+		"message": "Screen: Modpacks (Modrinth)"
+	},
+	"app.hotkeys.action.page-skins": {
+		"message": "Screen: Skins"
+	},
+	"app.hotkeys.action.page-ai": {
+		"message": "Screen: Portalus (AI)"
+	},
+	"app.hotkeys.action.page-screenshots": {
+		"message": "Screen: Screenshots"
+	},
+	"app.hotkeys.action.page-settings": {
+		"message": "Screen: Settings"
+	},
+	"app.hotkeys.action.new-chat": {
+		"message": "Portalus: new chat"
+	},
+	"app.hotkeys.action.kill-game": {
+		"message": "Close the game"
+	},
+	"app.hotkeys.action.fullscreen": {
+		"message": "Fullscreen"
+	},
+	"app.settings.connections.status-error": {
+		"message": "failed: {error}"
+	},
+	"app.settings.connections.status-no-answer": {
+		"message": "no answer"
+	},
+	"app.settings.connections.ms": {
+		"message": "{n} ms"
 	}
 }

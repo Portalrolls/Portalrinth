@@ -8363,5 +8363,740 @@
 	},
 	"skin.preview.scroll-to-zoom": {
 		"message": "Колёсико — масштаб"
+	},
+	"app.ai.steps.tool.web_search": {
+		"message": "Поиск в интернете"
+	},
+	"app.ai.steps.tool.web_fetch": {
+		"message": "Чтение страницы"
+	},
+	"app.ai.steps.tool.open_page": {
+		"message": "Статья в лаунчере"
+	},
+	"app.ai.steps.tool.sandbox_download": {
+		"message": "Скачивание файла"
+	},
+	"app.ai.steps.tool.sandbox_show": {
+		"message": "Показ картинки"
+	},
+	"app.ai.steps.tool.instance_search": {
+		"message": "Поиск сборок"
+	},
+	"app.ai.steps.tool.instance_logs": {
+		"message": "Логи сборки"
+	},
+	"app.ai.steps.tool.instance_files": {
+		"message": "Файлы сборки"
+	},
+	"app.ai.steps.tool.instance_read": {
+		"message": "Чтение файла сборки"
+	},
+	"app.ai.steps.tool.instance_worlds": {
+		"message": "Миры сборки"
+	},
+	"app.ai.steps.tool.build_modpack": {
+		"message": "Сборка модпака"
+	},
+	"app.ai.steps.tool.scaffold": {
+		"message": "Новый проект"
+	},
+	"app.ai.steps.tool.install_to_instance": {
+		"message": "Установка в сборку"
+	},
+	"app.ai.steps.tool.launcher_set_gradient": {
+		"message": "Градиент акцента"
+	},
+	"app.ai.steps.tool.launcher_gradient_animation": {
+		"message": "Анимация градиента"
+	},
+	"app.ai.steps.tool.launcher_accent_tint": {
+		"message": "Подкраска фона"
+	},
+	"app.ai.steps.tool.launcher_appearance": {
+		"message": "Оформление"
+	},
+	"app.ai.steps.tool.launcher_apply_theme": {
+		"message": "Применение темы"
+	},
+	"app.ai.steps.tool.launcher_save_theme": {
+		"message": "Сохранение темы"
+	},
+	"app.ai.steps.tool.view_image": {
+		"message": "Просмотр картинки"
+	},
+	"app.ai.steps.tool.gen_image": {
+		"message": "Генерация изображения"
+	},
+	"app.ai.steps.tool.sandbox_bash": {
+		"message": "Терминал"
+	},
+	"app.ai.steps.tool.sandbox_write": {
+		"message": "Запись файла"
+	},
+	"app.ai.steps.tool.sandbox_read": {
+		"message": "Чтение файла"
+	},
+	"app.ai.steps.tool.sandbox_list": {
+		"message": "Файлы песочницы"
+	},
+	"app.ai.steps.tool.sandbox_delete": {
+		"message": "Удаление"
+	},
+	"app.ai.steps.tool.sandbox_pack": {
+		"message": "Упаковка архива"
+	},
+	"app.ai.steps.tool.sandbox_unpack": {
+		"message": "Распаковка архива"
+	},
+	"app.ai.steps.tool.launcher_compile_java": {
+		"message": "Сборка .jar"
+	},
+	"app.ai.steps.tool.launcher_search_mods": {
+		"message": "Поиск модов"
+	},
+	"app.ai.steps.tool.launcher_install": {
+		"message": "Установка в сборку"
+	},
+	"app.ai.steps.tool.navigate": {
+		"message": "Переход"
+	},
+	"app.ai.steps.tool.open_instance": {
+		"message": "Открыл сборку"
+	},
+	"app.ai.steps.tool.open_creation_modal": {
+		"message": "Создание сборки"
+	},
+	"app.ai.steps.tool.list_instances": {
+		"message": "Список сборок"
+	},
+	"app.ai.steps.tool.get_page": {
+		"message": "Текущий экран"
+	},
+	"app.ai.steps.tool.launcher_set_accent": {
+		"message": "Цвет акцента"
+	},
+	"app.ai.steps.tool.launcher_set_background": {
+		"message": "Фон лаунчера"
+	},
+	"app.ai.steps.tool.launcher_set_theme": {
+		"message": "Тема"
+	},
+	"app.ai.steps.tool.memory_read": {
+		"message": "Чтение заметок"
+	},
+	"app.ai.steps.tool.memory_write": {
+		"message": "Новая заметка"
+	},
+	"app.ai.steps.tool.session_list": {
+		"message": "Прошлые сессии"
+	},
+	"app.ai.steps.tool.session_read": {
+		"message": "Прошлая сессия"
+	},
+	"app.ai.steps.tool.skill_save": {
+		"message": "Новый навык"
+	},
+	"app.ai.steps.tool.show_poll": {
+		"message": "Опрос"
+	},
+	"app.ai.steps.tool.task_start": {
+		"message": "Новая задача"
+	},
+	"app.ai.steps.tool.ask_user": {
+		"message": "Вопрос"
+	},
+	"app.ai.steps.tool.music_add_url": {
+		"message": "Трек в плейлист"
+	},
+	"app.ai.steps.tool.find_wallpaper": {
+		"message": "Поиск обоев"
+	},
+	"app.ai.steps.tool.sysinfo": {
+		"message": "Система"
+	},
+	"app.ai.steps.tool.skin_recommend": {
+		"message": "Подбор скинов"
+	},
+	"app.ai.steps.tool.timer_set": {
+		"message": "Таймер"
+	},
+	"app.ai.steps.tool.celebrate": {
+		"message": "Праздник"
+	},
+	"app.ai.steps.tool.fandom": {
+		"message": "Вики"
+	},
+	"app.ai.steps.tool.plan_start": {
+		"message": "План"
+	},
+	"app.ai.steps.tool.instance_info": {
+		"message": "Сборка"
+	},
+	"app.ai.steps.tool.launch_instance": {
+		"message": "Запуск игры"
+	},
+	"app.ai.steps.tool.stop_instance": {
+		"message": "Закрытие игры"
+	},
+	"app.ai.steps.tool.lan_status": {
+		"message": "LAN"
+	},
+	"app.ai.steps.tool.lan_publish": {
+		"message": "Мир для друзей"
+	},
+	"app.ai.steps.tool.lan_stop": {
+		"message": "Закрытие LAN"
+	},
+	"app.ai.steps.tool.hosting_list": {
+		"message": "Мои серверы"
+	},
+	"app.ai.steps.tool.hosting_status": {
+		"message": "Состояние сервера"
+	},
+	"app.ai.steps.tool.hosting_power": {
+		"message": "Питание сервера"
+	},
+	"app.ai.steps.tool.hosting_console": {
+		"message": "Консоль сервера"
+	},
+	"app.ai.steps.tool.hosting_cmd": {
+		"message": "Команда серверу"
+	},
+	"app.ai.steps.tool.hosting_build": {
+		"message": "Стройка на сервере"
+	},
+	"app.ai.steps.tool.hosting_player": {
+		"message": "Игрок на сервере"
+	},
+	"app.ai.steps.tool.hosting_chest": {
+		"message": "Содержимое сундука"
+	},
+	"app.ai.steps.tool.hosting_install": {
+		"message": "Плагин на сервер"
+	},
+	"app.ai.steps.tool.hosting_update": {
+		"message": "Обновление контента сервера"
+	},
+	"app.ai.steps.tool.hosting_set": {
+		"message": "Настройки сервера"
+	},
+	"app.ai.steps.tool.hosting_icon": {
+		"message": "Иконка сервера"
+	},
+	"app.ai.steps.tool.hosting_upgrade": {
+		"message": "Смена ядра/версии"
+	},
+	"app.ai.steps.tool.web_image": {
+		"message": "Поиск картинок"
+	},
+	"app.ai.steps.thought": {
+		"message": "Размышление"
+	},
+	"app.ai.steps.action": {
+		"message": "Действие"
+	},
+	"app.ai.steps.working": {
+		"message": "Работаю"
+	},
+	"app.ai.steps.thoughts-title": {
+		"message": "Ход размышлений"
+	},
+	"app.ai.steps.steps-done": {
+		"message": "Выполнено {count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}"
+	},
+	"app.ai.steps.drawing": {
+		"message": "Рисую…"
+	},
+	"app.ai.steps.output": {
+		"message": "Вывод"
+	},
+	"app.ai.steps.copy": {
+		"message": "Скопировать"
+	},
+	"app.ai.steps.lang-text": {
+		"message": "текст"
+	},
+	"app.ai.steps.file-fallback": {
+		"message": "файл"
+	},
+	"app.ai.steps.edit-fallback": {
+		"message": "правка"
+	},
+	"app.ai.steps.stat.pages": {
+		"message": "{count, plural, one {# страница} few {# страницы} many {# страниц} other {# страницы}}"
+	},
+	"app.ai.steps.stat.sources": {
+		"message": "{count, plural, one {# источник} few {# источника} many {# источников} other {# источника}}"
+	},
+	"app.ai.steps.stat.searches": {
+		"message": "{count, plural, one {# поиск} few {# поиска} many {# поисков} other {# поиска}}"
+	},
+	"app.ai.steps.stat.commands": {
+		"message": "{count, plural, one {# команда} few {# команды} many {# команд} other {# команды}}"
+	},
+	"app.ai.steps.stat.files": {
+		"message": "{count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}"
+	},
+	"app.ai.steps.stat.images": {
+		"message": "{count, plural, one {# изображение} few {# изображения} many {# изображений} other {# изображения}}"
+	},
+	"app.ai.steps.time-sec": {
+		"message": "{n} с"
+	},
+	"app.ai.steps.time-min-sec": {
+		"message": "{m} мин {s} с"
+	},
+	"app.ai.activity.working": {
+		"message": "Работаю"
+	},
+	"app.ai.activity.speaking": {
+		"message": "Пишу ответ"
+	},
+	"app.ai.activity.reading": {
+		"message": "Читаю сообщение"
+	},
+	"app.ai.activity.thinking": {
+		"message": "Обдумываю"
+	},
+	"app.ai.activity.shaping": {
+		"message": "Собираю ответ"
+	},
+	"app.ai.activity.slow": {
+		"message": "Модель думает дольше обычного"
+	},
+	"app.ai.activity.time-sec": {
+		"message": "{n} с"
+	},
+	"app.ai.agent-nav.working": {
+		"message": "Работаю"
+	},
+	"app.ai.agent-nav.thinking": {
+		"message": "Думаю"
+	},
+	"app.ai.agent-nav.hint-phase": {
+		"message": "Порталус · {phase}…"
+	},
+	"app.ai.agent-nav.hint-tool": {
+		"message": "Порталус · {phase} · {tool}"
+	},
+	"app.ai.agent-nav.hint-news": {
+		"message": "Порталус · {news}"
+	},
+	"app.ai.agent-nav.hint-done": {
+		"message": "Порталус · готово — можно продолжать"
+	},
+	"app.ai.agent-nav.tool.web_search": {
+		"message": "ищу в интернете"
+	},
+	"app.ai.agent-nav.tool.web_fetch": {
+		"message": "читаю страницу"
+	},
+	"app.ai.agent-nav.tool.fandom": {
+		"message": "читаю вики"
+	},
+	"app.ai.agent-nav.tool.launcher_search_mods": {
+		"message": "ищу моды"
+	},
+	"app.ai.agent-nav.tool.launcher_install": {
+		"message": "ставлю"
+	},
+	"app.ai.agent-nav.tool.install_modpack": {
+		"message": "ставлю модпак"
+	},
+	"app.ai.agent-nav.tool.create_instance": {
+		"message": "создаю сборку"
+	},
+	"app.ai.agent-nav.tool.launch_instance": {
+		"message": "запускаю игру"
+	},
+	"app.ai.agent-nav.tool.lan_publish": {
+		"message": "открываю мир"
+	},
+	"app.ai.agent-nav.tool.update_mods": {
+		"message": "обновляю моды"
+	},
+	"app.ai.agent-nav.tool.navigate": {
+		"message": "открываю экран"
+	},
+	"app.ai.agent-nav.tool.gen_image": {
+		"message": "рисую"
+	},
+	"app.ai.agent-nav.tool.sandbox_bash": {
+		"message": "выполняю команду"
+	},
+	"app.ai.agent-nav.tool.sandbox_write": {
+		"message": "пишу файл"
+	},
+	"app.ai.agent-nav.tool.instance_info": {
+		"message": "смотрю сборку"
+	},
+	"app.ai.agent-nav.tool.instance_logs": {
+		"message": "читаю лог краша"
+	},
+	"app.ai.agent-nav.tool.instance_read": {
+		"message": "читаю файл"
+	},
+	"app.ai.agent-nav.tool.instance_files": {
+		"message": "смотрю файлы сборки"
+	},
+	"app.ai.agent-nav.tool.instance_worlds": {
+		"message": "смотрю миры"
+	},
+	"app.ai.agent-nav.tool.sandbox_read": {
+		"message": "читаю файл"
+	},
+	"app.ai.agent-nav.tool.sandbox_list": {
+		"message": "смотрю файлы"
+	},
+	"app.ai.agent-nav.tool.sandbox_download": {
+		"message": "скачиваю файл"
+	},
+	"app.ai.agent-nav.tool.sandbox_show": {
+		"message": "показываю картинку"
+	},
+	"app.ai.agent-nav.tool.sandbox_pack": {
+		"message": "упаковываю архив"
+	},
+	"app.ai.agent-nav.tool.sandbox_unpack": {
+		"message": "распаковываю архив"
+	},
+	"app.ai.agent-nav.tool.sandbox_delete": {
+		"message": "удаляю"
+	},
+	"app.ai.agent-nav.tool.find_wallpaper": {
+		"message": "ищу обои"
+	},
+	"app.ai.agent-nav.tool.web_image": {
+		"message": "ищу картинки"
+	},
+	"app.ai.agent-nav.tool.launcher_set_accent": {
+		"message": "меняю акцент"
+	},
+	"app.ai.agent-nav.tool.launcher_set_gradient": {
+		"message": "меняю градиент"
+	},
+	"app.ai.agent-nav.tool.launcher_set_background": {
+		"message": "ставлю фон"
+	},
+	"app.ai.agent-nav.tool.launcher_set_theme": {
+		"message": "меняю тему"
+	},
+	"app.ai.agent-nav.tool.launcher_compile_java": {
+		"message": "компилирую мод"
+	},
+	"app.ai.agent-nav.tool.open_page": {
+		"message": "открываю статью"
+	},
+	"app.ai.agent-nav.tool.get_page": {
+		"message": "смотрю экран"
+	},
+	"app.ai.agent-nav.tool.list_instances": {
+		"message": "смотрю сборки"
+	},
+	"app.ai.agent-nav.tool.instance_search": {
+		"message": "ищу сборки"
+	},
+	"app.ai.agent-nav.tool.open_instance": {
+		"message": "открываю сборку"
+	},
+	"app.ai.agent-nav.tool.show_poll": {
+		"message": "спрашиваю"
+	},
+	"app.ai.agent-nav.tool.task_start": {
+		"message": "составляю план"
+	},
+	"app.ai.agent-nav.tool.mod_toggle": {
+		"message": "переключаю мод"
+	},
+	"app.ai.agent-nav.tool.mod_update": {
+		"message": "обновляю моды"
+	},
+	"app.ai.agent-nav.tool.launcher_gradle_build": {
+		"message": "собираю мод"
+	},
+	"app.ai.agent-nav.tool.hosting_set": {
+		"message": "меняю настройки сервера"
+	},
+	"app.ai.agent-nav.tool.hosting_icon": {
+		"message": "ставлю иконку сервера"
+	},
+	"app.ai.agent-nav.tool.hosting_upgrade": {
+		"message": "переезжаю на другое ядро"
+	},
+	"app.ai.agent-nav.tool.hosting_update": {
+		"message": "обновляю моды сервера"
+	},
+	"app.hotkeys.action.new-instance": {
+		"message": "Создать сборку"
+	},
+	"app.hotkeys.action.instance-picker": {
+		"message": "Открыть сборку (выбор сборки)"
+	},
+	"app.hotkeys.action.page-home": {
+		"message": "Экран: Домашний"
+	},
+	"app.hotkeys.action.page-mods": {
+		"message": "Экран: Найти моды"
+	},
+	"app.hotkeys.action.page-modpacks": {
+		"message": "Экран: Сборки (Modrinth)"
+	},
+	"app.hotkeys.action.page-skins": {
+		"message": "Экран: Скины"
+	},
+	"app.hotkeys.action.page-ai": {
+		"message": "Экран: Порталус (ИИ)"
+	},
+	"app.hotkeys.action.page-screenshots": {
+		"message": "Экран: Скриншоты"
+	},
+	"app.hotkeys.action.page-settings": {
+		"message": "Экран: Настройки"
+	},
+	"app.hotkeys.action.new-chat": {
+		"message": "Порталус: новый чат"
+	},
+	"app.hotkeys.action.kill-game": {
+		"message": "Закрыть игру"
+	},
+	"app.hotkeys.action.fullscreen": {
+		"message": "Полный экран"
+	},
+	"app.settings.connections.status-error": {
+		"message": "сбой: {error}"
+	},
+	"app.settings.connections.status-no-answer": {
+		"message": "не ответил"
+	},
+	"app.settings.connections.ms": {
+		"message": "{n} мс"
+	},
+	"app.plugins.title": {
+		"message": "Плагины"
+	},
+	"app.plugins.description": {
+		"message": "Расширяйте Noctrinth темами, источниками контента и изолированными расширениями."
+	},
+	"app.plugins.disclaimer.header": {
+		"message": "Сторонние плагины"
+	},
+	"app.plugins.disclaimer.body": {
+		"message": "Плагины создаются сторонними авторами. Noctrinth не отвечает за безопасность, надёжность, потерю данных или вредоносный код установленных плагинов. Устанавливайте плагины только из источников, которым доверяете."
+	},
+	"app.plugins.safe-mode.header": {
+		"message": "Безопасный режим активен"
+	},
+	"app.plugins.safe-mode.body": {
+		"message": "Все плагины и быстрый CSS временно приостановлены. Нажмите Ctrl+Shift+Alt+P в любой момент, если сломанная тема или плагин заблокировал интерфейс."
+	},
+	"app.plugins.safe-mode.exit": {
+		"message": "Выйти из безопасного режима"
+	},
+	"app.plugins.safe-mode.hint": {
+		"message": "Безопасный режим: нажмите Ctrl+Shift+Alt+P в любой момент (или запустите с --safe-mode), чтобы отключить все плагины и быстрый CSS, если что-то сломало интерфейс."
+	},
+	"app.plugins.tab.installed": {
+		"message": "Установленные"
+	},
+	"app.plugins.tab.catalog": {
+		"message": "Каталог"
+	},
+	"app.plugins.action.install-zip": {
+		"message": "Установить из .zip"
+	},
+	"app.plugins.action.open-folder": {
+		"message": "Открыть папку"
+	},
+	"app.plugins.action.docs": {
+		"message": "Документация"
+	},
+	"app.plugins.action.browse-catalog": {
+		"message": "Открыть каталог"
+	},
+	"app.plugins.action.refresh": {
+		"message": "Обновить"
+	},
+	"app.plugins.action.reload": {
+		"message": "Перезагрузить плагин"
+	},
+	"app.plugins.toast.reloaded": {
+		"message": "«{name}» перезагружен"
+	},
+	"app.plugins.action.update-all": {
+		"message": "Обновить всё ({count})"
+	},
+	"app.plugins.toast.updated-all": {
+		"message": "Обновлено плагинов: {count}"
+	},
+	"app.plugins.action.logs": {
+		"message": "Логи плагинов"
+	},
+	"app.plugins.logs.empty": {
+		"message": "Пока ничего не записано."
+	},
+	"app.plugins.logs.clear": {
+		"message": "Очистить"
+	},
+	"app.plugins.quick-css.title": {
+		"message": "Быстрый CSS"
+	},
+	"app.plugins.quick-css.description": {
+		"message": "Свой CSS поверх текущей темы, применяется сразу."
+	},
+	"app.plugins.quick-css.clear": {
+		"message": "Очистить"
+	},
+	"app.plugins.action.install": {
+		"message": "Установить"
+	},
+	"app.plugins.action.update": {
+		"message": "Обновить"
+	},
+	"app.plugins.badge.installed": {
+		"message": "Установлен"
+	},
+	"app.plugins.badge.local": {
+		"message": "Локальный"
+	},
+	"app.plugins.type.all": {
+		"message": "Все"
+	},
+	"app.plugins.type.theme": {
+		"message": "Тема"
+	},
+	"app.plugins.type.content-source": {
+		"message": "Источник контента"
+	},
+	"app.plugins.type.extension": {
+		"message": "Расширение"
+	},
+	"app.plugins.empty.installed.heading": {
+		"message": "Плагинов нет"
+	},
+	"app.plugins.empty.installed.description": {
+		"message": "Установите проверенный плагин из каталога или загрузите локальный .zip-архив."
+	},
+	"app.plugins.catalog.search": {
+		"message": "Поиск плагинов..."
+	},
+	"app.plugins.catalog.url": {
+		"message": "URL индекса каталога"
+	},
+	"app.plugins.catalog.url.description": {
+		"message": "JSON-индекс, из которого берутся и проверяются плагины сообщества."
+	},
+	"app.plugins.catalog.reset": {
+		"message": "Сбросить"
+	},
+	"app.plugins.catalog.error": {
+		"message": "Каталог плагинов не загрузился."
+	},
+	"app.plugins.catalog.empty": {
+		"message": "Под ваш поиск ничего нет."
+	},
+	"app.plugins.permissions.title": {
+		"message": "Разрешения"
+	},
+	"app.plugins.action.more": {
+		"message": "Ещё действия"
+	},
+	"app.plugins.action.homepage": {
+		"message": "Сайт плагина"
+	},
+	"app.plugins.safe-mode.title": {
+		"message": "Безопасный режим"
+	},
+	"app.plugins.install.review": {
+		"message": "Проверяем {name} v{version}"
+	},
+	"app.plugins.install.review-file": {
+		"message": "Архив: {file}"
+	},
+	"app.plugins.folders.title": {
+		"message": "Данные папки"
+	},
+	"app.plugins.folders.empty": {
+		"message": "Папок пока нет. Выберите папку, чтобы плагин получил к ней доступ."
+	},
+	"app.plugins.folders.add-readonly": {
+		"message": "Добавить папку (только чтение)"
+	},
+	"app.plugins.folders.add-readwrite": {
+		"message": "Добавить папку"
+	},
+	"app.plugins.folders.badge-readonly": {
+		"message": "Только чтение"
+	},
+	"app.plugins.folders.badge-readwrite": {
+		"message": "Чтение и запись"
+	},
+	"app.plugins.folders.revoke": {
+		"message": "Отозвать"
+	},
+	"app.plugins.full-access.title": {
+		"message": "Полный доступ"
+	},
+	"app.plugins.full-access.approved": {
+		"message": "Одобрено для v{version} ({sha})"
+	},
+	"app.plugins.full-access.reapproval": {
+		"message": "Плагин обновился до v{version}. Заново одобрите полный доступ, чтобы его внешняя программа могла запускаться."
+	},
+	"app.plugins.full-access.inactive": {
+		"message": "Разрешает плагину запускать внешнюю программу с вашими правами пользователя. Одобрение привязано к этому релизу."
+	},
+	"app.plugins.full-access.confirm-title": {
+		"message": "Разрешить полный доступ для «{name}»?"
+	},
+	"app.plugins.full-access.confirm-desc": {
+		"message": "«{name}» v{version} (SHA-256: {sha}) сможет запускать внешнюю программу с правами вашей учётной записи. Одобрение действует только для этого релиза и отзывается при обновлении."
+	},
+	"app.plugins.full-access.confirm-button": {
+		"message": "Разрешить полный доступ"
+	},
+	"app.plugins.settings": {
+		"message": "Настройки плагина"
+	},
+	"app.plugins.remove.title": {
+		"message": "Удалить плагин?"
+	},
+	"app.plugins.remove.description": {
+		"message": "Удалить «{name}» из Noctrinth? Его файлы будут стёрты."
+	},
+	"app.plugins.remove.confirm": {
+		"message": "Удалить"
+	},
+	"app.plugins.toast.installed": {
+		"message": "«{name}» установлен"
+	},
+	"app.plugins.toast.removed": {
+		"message": "«{name}» удалён"
+	},
+	"app.plugins.permissions.domains": {
+		"message": "Сеть: {domains}"
+	},
+	"app.plugins.permissions.events": {
+		"message": "События: {events}"
+	},
+	"app.plugins.permissions.instances": {
+		"message": "Сборки: {perms}"
+	},
+	"app.plugins.permissions.ui": {
+		"message": "Интерфейс: {perms}"
+	},
+	"app.plugins.permissions.files": {
+		"message": "Файлы: {perms}"
+	},
+	"app.plugins.permissions.full-access": {
+		"message": "Полный доступ"
+	},
+	"app.plugins.permissions.theme-css": {
+		"message": "Может менять CSS интерфейса лаунчера"
+	},
+	"app.plugins.permissions.none": {
+		"message": "Дополнительных разрешений не запрашивает."
+	},
+	"app.plugins.permissions.scope": {
+		"message": "Отчёт построен только по манифесту плагина."
 	}
 }

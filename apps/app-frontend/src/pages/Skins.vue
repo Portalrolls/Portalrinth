@@ -55,11 +55,14 @@ import {
 	uploadElySkin,
 	wearElySkin,
 } from '@/helpers/ely_skins'
-import { offline_player_cape, type PlayerCapeSource } from '@/helpers/offline_auth'
+import {
+	mojang_player_skin,
+	offline_player_cape,
+	type PlayerCapeSource,
+} from '@/helpers/offline_auth'
 import { componentLayouts } from '@/helpers/portalrinth-layouts.ts'
 import { playSoundEffect } from '@/helpers/portalrinth-sfx'
 import { cleanupUnusedPreviews } from '@/helpers/rendering/skin-previews'
-import { getSkinEars } from '@/platform/app-lib/skins/commands'
 import type { Cape, Skin, SkinModel, SkinTextureUrl } from '@/helpers/skins.ts'
 import {
 	determineModelType,
@@ -78,6 +81,7 @@ import {
 	set_custom_skin_order,
 } from '@/helpers/skins.ts'
 import { hasPride26Badge } from '@/helpers/user-campaigns.ts'
+import { getSkinEars } from '@/platform/app-lib/skins/commands'
 import { useRootBreadcrumb } from '@/shared/breadcrumbs'
 import { appMessages } from '@/utils/app-messages'
 
@@ -1061,9 +1065,23 @@ const skinTexture = computedAsync(async () => {
 			return ''
 		}
 	}
-	// With no account there is no skin to load, and an empty source is what the
-	// renderer takes for "still loading" — so the preview stood empty for good.
-	return currentUser.value || offlineAccount.value ? '' : ELY_FALLBACK_SKIN
+	// Demo (no Modrinth sign-in): the management list stays empty, but the
+	// model should still wear what the player wears. The selected account's
+	// skin comes straight from Mojang; a name-only account has no skin to
+	// fetch, so it gets the fallback rather than an empty, black model -
+	// and the demo keeps every change button locked either way.
+	if (!currentUser.value) {
+		const selected = minecraftAccounts.value?.selectedAccount as ElySelectedAccount | undefined
+		if (
+			selected?.profile?.id &&
+			(!selected.auth_provider || selected.auth_provider === 'microsoft')
+		) {
+			const texture = await mojang_player_skin(selected.profile.id).catch(() => null)
+			if (texture) return texture
+		}
+		return ELY_FALLBACK_SKIN
+	}
+	return ''
 })
 const capeTexture = computed(
 	() =>

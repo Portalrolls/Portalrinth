@@ -174,6 +174,13 @@ const removeMutation = useMutation({
 				data?.filter((sharedInstanceId) => !removedIds.has(sharedInstanceId)),
 			)
 		}
+		// The offline copy of the cloud library keeps entries for years by
+		// design; without this refetch a just-unpublished instance would
+		// linger on the Cloud tab until the next full sync.
+		void queryClient.invalidateQueries({ queryKey: sharedInstanceIdsKey })
+		void queryClient.invalidateQueries({
+			queryKey: [...sharedInstanceLibraryKeys.all, 'cached'],
+		})
 	},
 	onError: (error, _, context) => {
 		for (const [queryKey, data] of context?.previous ?? []) {

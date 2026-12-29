@@ -602,6 +602,11 @@ provideAppearanceSettings({
                         able to see that colour rather than read its name, and a row of names
                         cannot show twelve of them at once without becoming a list.
                 -->
+		<!--
+			The circles clip their own background by the radius alone: an
+			overflow-hidden here makes the compositor square off the corners of
+			the painted gradient in WebView2, so it is deliberately absent.
+		-->
 		<div class="flex flex-wrap items-center gap-2">
 			<button
 				v-for="preset in ACCENT_PRESETS"
@@ -610,7 +615,7 @@ provideAppearanceSettings({
 				:title="formatMessage(presetNames[preset.id] ?? preset.name)"
 				:aria-label="formatMessage(presetNames[preset.id] ?? preset.name)"
 				:aria-pressed="current.accentPreset === preset.id"
-				class="h-8 w-8 overflow-hidden rounded-full border-2 bg-clip-padding transition-transform hover:scale-110 motion-reduce:transition-none"
+				class="h-8 w-8 rounded-full border-2 bg-clip-padding transition-transform hover:scale-110 motion-reduce:transition-none"
 				:class="
 					current.accentPreset === preset.id ? 'border-contrast scale-110' : 'border-transparent'
 				"
@@ -638,13 +643,13 @@ provideAppearanceSettings({
 				:add-stop-label="formatMessage(messages.accentAddStop)"
 				:remove-stop-label="formatMessage(messages.accentRemoveStop)"
 				:apply-label="formatMessage(messages.accentApply)"
-				class="!h-8 !w-8 !overflow-hidden !rounded-full"
+				class="!h-8 !w-8 !rounded-full"
 				@update:model-value="onColourPicked"
 				@preview="onPickerPreview"
 			>
 				<template #trigger>
 					<span
-						class="grid size-full overflow-hidden place-items-center rounded-full border-2 border-dashed border-surface-5 bg-clip-padding text-secondary transition-colors hover:text-contrast"
+						class="grid size-full place-items-center rounded-full border-2 border-dashed border-surface-5 bg-clip-padding text-secondary transition-colors hover:text-contrast"
 						aria-hidden="true"
 					>
 						<PlusIcon class="size-4" />
@@ -658,7 +663,7 @@ provideAppearanceSettings({
 			>
 				<button
 					type="button"
-					class="h-8 w-8 cursor-pointer overflow-hidden rounded-full border-2 bg-clip-padding p-0 transition-transform hover:scale-110"
+					class="h-8 w-8 cursor-pointer rounded-full border-2 bg-clip-padding p-0 transition-transform hover:scale-110"
 					:class="
 						current.accentPreset === CUSTOM_ACCENT_ID && current.accentColor === color
 							? 'border-contrast scale-110'

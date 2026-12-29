@@ -309,16 +309,44 @@ pub(super) async fn delete_remote_instance(
     let operation = "delete_instance";
     let method = Method::DELETE;
     let path = format!("/instances/{shared_instance_id}");
-    let response =
-        send_request(operation, method.clone(), &path, None, state).await?;
 
-    if response.status().is_success()
-        || matches!(response.status(), StatusCode::NOT_FOUND | StatusCode::GONE)
-    {
-        return Ok(());
+    // A deletion must land even when the service hiccups once, or the
+    // instance stays published and the player has to press Unpublish again.
+    // One quiet retry for the statuses that mean "try again", and the
+    // genuine refusals (401/403/...) are surfaced as they are.
+    for attempt in 0..2 {
+        let response = send_request(operation, method.clone(), &path, None, state).await;
+        let response = match response {
+            Ok(response) => response,
+            Err(_error) if attempt == 0 => {
+                tokio::time::sleep(std::time::Duration::from_millis(800)).await;
+                continue;
+            }
+            Err(error) => return Err(error),
+        };
+
+        let status = response.status();
+        if status.is_success() || matches!(status, StatusCode::NOT_FOUND | StatusCode::GONE) {
+            return Ok(());
+        }
+
+        let transient = matches!(
+            status,
+            StatusCode::TOO_MANY_REQUESTS
+                | StatusCode::INTERNAL_SERVER_ERROR
+                | StatusCode::BAD_GATEWAY
+                | StatusCode::SERVICE_UNAVAILABLE
+                | StatusCode::GATEWAY_TIMEOUT
+        );
+        if transient && attempt == 0 {
+            tokio::time::sleep(std::time::Duration::from_millis(800)).await;
+            continue;
+        }
+
+        return shared_instances_request_error(operation, method, &path, response).await;
     }
 
-    shared_instances_request_error(operation, method, &path, response).await
+    unreachable!("the delete loop returns on every path")
 }
 
 pub(super) async fn update_remote_instance(

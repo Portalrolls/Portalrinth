@@ -6,7 +6,7 @@
 			type="button"
 			class="portalus-chip"
 			:style="{ left: `${anchorLeft}px` }"
-			aria-label="Порталус"
+			:aria-label="formatMessage(messages.name)"
 			@click="openChat"
 		>
 			<span class="portalus-chip-orb" :class="{ 'portalus-chip-orb--busy': agentBusy }">
@@ -30,6 +30,7 @@
  * in full view there.
  */
 import { CheckCircleIcon, MessagesSquareIcon } from '@modrinth/assets'
+import { useVIntl } from '@modrinth/ui'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -46,6 +47,21 @@ import { titlebarClockShift } from '@/helpers/titlebar-clock'
 const route = useRoute()
 const router = useRouter()
 const dismissed = ref(false)
+
+const { formatMessage } = useVIntl()
+
+const messages = {
+	name: { id: 'app.ai.name', defaultMessage: 'Порталус' },
+	working: { id: 'app.ai.agent-nav.working', defaultMessage: 'Работаю' },
+	thinking: { id: 'app.ai.agent-nav.thinking', defaultMessage: 'Думаю' },
+	hintPhase: { id: 'app.ai.agent-nav.hint-phase', defaultMessage: 'Порталус · {phase}…' },
+	hintTool: { id: 'app.ai.agent-nav.hint-tool', defaultMessage: 'Порталус · {phase} · {tool}' },
+	hintNews: { id: 'app.ai.agent-nav.hint-news', defaultMessage: 'Порталус · {news}' },
+	hintDone: {
+		id: 'app.ai.agent-nav.hint-done',
+		defaultMessage: 'Порталус · готово — можно продолжать',
+	},
+}
 /** One showing per action: while Portalus works the icon is up, a click that
  * opens the chat puts it away, and only the next run brings it back. */
 const visible = computed(
@@ -55,7 +71,11 @@ const visible = computed(
 		(agentBusy.value || aiDockDone.value || agentNavNotice.value !== null || aiDockUnread.value),
 )
 
-const phaseLabel = computed(() => (agentPhase.value === 'working' ? 'Работаю' : 'Думаю'))
+const phaseLabel = computed(() =>
+	agentPhase.value === 'working'
+		? formatMessage(messages.working)
+		: formatMessage(messages.thinking),
+)
 
 const runningStep = computed(() =>
 	[...agentTurn.value.steps].reverse().find((step) => step.status === 'running'),
@@ -112,7 +132,10 @@ const TOOL_LABELS: Record<string, string> = {
 }
 
 function toolLabel(tool: string): string {
-	return TOOL_LABELS[tool] ?? tool.replace(/_/g, ' ')
+	return formatMessage({
+		id: `app.ai.agent-nav.tool.${tool}`,
+		defaultMessage: TOOL_LABELS[tool] ?? tool.replace(/_/g, ' '),
+	})
 }
 
 /** One-line hint on hover: what he is doing, or the last news. */
@@ -120,13 +143,16 @@ const hint = computed(() => {
 	if (agentBusy.value) {
 		const step = runningStep.value
 		if (step?.kind === 'tool' && step.tool)
-			return `Порталус · ${phaseLabel.value} · ${toolLabel(step.tool)}`
-		return `Порталус · ${phaseLabel.value}…`
+			return formatMessage(messages.hintTool, {
+				phase: phaseLabel.value,
+				tool: toolLabel(step.tool),
+			})
+		return formatMessage(messages.hintPhase, { phase: phaseLabel.value })
 	}
 	const news = agentNavNotice.value?.text
-	if (news) return `Порталус · ${news.split('\n')[0].slice(0, 120)}`
-	if (aiDockDone.value) return 'Порталус · готово — можно продолжать'
-	return 'Порталус'
+	if (news) return formatMessage(messages.hintNews, { news: news.split('\n')[0].slice(0, 120) })
+	if (aiDockDone.value) return formatMessage(messages.hintDone)
+	return formatMessage(messages.name)
 })
 
 // News marks the icon unread so the player knows Portalus said something.
