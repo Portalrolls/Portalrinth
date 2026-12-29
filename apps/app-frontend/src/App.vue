@@ -294,11 +294,12 @@ const quickInstances = useQuickInstanceLimit()
 const router = useRouter()
 router.beforeEach((to) => {
 	if (to.path.startsWith('/ai') && !aiSettings.value.enabled) return '/'
+	const publicHosting = to.path.startsWith('/hosting/manage')
 	const adminOnly =
 		to.path === '/news' ||
 		to.path.startsWith('/messenger') ||
 		to.path === '/lan' ||
-		to.path.startsWith('/hosting') ||
+		(to.path.startsWith('/hosting') && !publicHosting) ||
 		to.path.startsWith('/server-hosting')
 	if (adminOnly && !adminSectionsEnabled.value) return '/'
 	return true
@@ -2868,9 +2869,16 @@ function handleContextMenu(event) {
 // предлагает все варианты — вкладка, тултип и иконка следуют за выбранным.
 const netMode = useStorage('portalrinth-net-mode', 'lan')
 const NET_TARGETS = { lan: '/lan', hosting: '/hosting/manage/', server: '/server-hosting' }
-const netTarget = computed(() => NET_TARGETS[netMode.value] ?? '/lan')
+// Non-admin accounts get the existing network button as Modrinth Hosting,
+// regardless of the last admin-only LAN/server choice saved on this device.
+const visibleNetMode = computed(() => (adminSectionsEnabled.value ? netMode.value : 'hosting'))
+const netTarget = computed(() => NET_TARGETS[visibleNetMode.value] ?? NET_TARGETS.hosting)
 const netPrefix = computed(() =>
-	netMode.value === 'hosting' ? '/hosting' : netMode.value === 'server' ? '/server-hosting' : null,
+	visibleNetMode.value === 'hosting'
+		? '/hosting'
+		: visibleNetMode.value === 'server'
+			? '/server-hosting'
+			: null,
 )
 function switchNetMode(mode) {
 	netMode.value = mode
@@ -3049,12 +3057,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				<MessagesSquareIcon />
 			</NavButton>
 			<NavButton
-				v-if="adminSectionsEnabled"
 				v-tooltip.right="
 					formatMessage(
-						netMode === 'hosting'
+						visibleNetMode === 'hosting'
 							? messages.hostingTab
-							: netMode === 'server'
+							: visibleNetMode === 'server'
 								? messages.serverHosting
 								: messages.lan,
 					)
@@ -3062,13 +3069,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				:to="netTarget"
 				:is-primary="(r) => r.path === netTarget"
 				:is-subpage="(r) => !!netPrefix && r.path.startsWith(netPrefix)"
-				@contextmenu.prevent.stop="openLanMenu"
+				@contextmenu.prevent.stop="adminSectionsEnabled ? openLanMenu($event) : undefined"
 			>
-				<ServerIcon v-if="netMode === 'hosting'" />
-				<ServerStackIcon v-else-if="netMode === 'server'" />
+				<ServerIcon v-if="visibleNetMode === 'hosting'" />
+				<ServerStackIcon v-else-if="visibleNetMode === 'server'" />
 				<RadioTowerIcon v-else />
 			</NavButton>
-			<ContextMenu ref="lanMenu" :label="formatMessage(messages.lan)" />
+			<ContextMenu v-if="adminSectionsEnabled" ref="lanMenu" :label="formatMessage(messages.lan)" />
 			<NavButton
 				v-for="entry in pluginNavPages"
 				:key="`${entry.pluginId}/${entry.pageId}`"
