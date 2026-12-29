@@ -26,6 +26,7 @@ import {
 	powerLocalServer,
 	readLocalServerFileV2,
 	updateLocalServerMeta,
+	withLocalTimeout,
 	workspaceV2,
 	writeLocalServerFileV2,
 } from '@/platform/app-lib/local-server/commands'
@@ -146,7 +147,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	s0.get = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS0Get(serverId)
-		const status = await getLocalServer(serverId)
+		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server status')
 		return toArchonServerV0(status)
 	}
 
@@ -195,7 +196,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	s0.getAllocations = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS0GetAllocations(serverId)
-		const status = await getLocalServer(serverId)
+		const status = await withLocalTimeout(getLocalServer(serverId), 'reading server allocations')
 		return [{ port: status.config.port, name: 'Primary' }]
 	}
 
@@ -312,7 +313,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 	s1.get = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS1Get(serverId)
 		const [status, backups] = await Promise.all([
-			getLocalServer(serverId),
+			withLocalTimeout(getLocalServer(serverId), 'reading the server details'),
 			workspaceV2<LocalServerBackupMeta[]>(serverId, { type: 'backups' }).catch(() => []),
 		])
 		return toArchonServerV1(status, backups)

@@ -416,7 +416,7 @@ import { provideBreadcrumbParent, useBreadcrumb } from '@/shared/breadcrumbs'
 dayjs.extend(relativeTime)
 
 const { handleError, addNotification } = injectNotificationManager()
-const { install: installVersion } = injectContentInstall()
+const { install: installVersion, installingItems } = injectContentInstall()
 const route = useRoute()
 const router = useRouter()
 const displayedProjectRoute = shallowRef(router.currentRoute.value)
@@ -768,8 +768,23 @@ const serverProjectInstalled = computed(
 		(serverInstallContent.serverContentProjectIds.value.has(data.value.id) ||
 			serverInstallContent.serverContextServerData.value?.upstream?.project_id === data.value.id),
 )
+// An install started from another surface (search cards) leaves a provider
+// placeholder; the button must not say «Install» while the instance page
+// shows this project downloading.
+const contentInstallInFlight = computed(() => {
+	const projectId = data.value?.id
+	const contextInstanceId = instance.value?.id
+	if (!projectId || !contextInstanceId) return false
+	return (installingItems.value.get(contextInstanceId) ?? []).some(
+		(item) => item.project?.id === projectId,
+	)
+})
+
 const installButtonLoading = computed(
-	() => installing.value || serverInstallContent.isInstallingQueuedServerInstalls.value,
+	() =>
+		installing.value ||
+		contentInstallInFlight.value ||
+		serverInstallContent.isInstallingQueuedServerInstalls.value,
 )
 const installButtonValidating = computed(
 	() =>

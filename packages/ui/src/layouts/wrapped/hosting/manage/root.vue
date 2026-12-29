@@ -619,6 +619,9 @@ const {
 } = useQuery({
 	queryKey: serverKeys.detail(props.serverId),
 	queryFn: () => client.archon.servers_v0.get(props.serverId)!,
+	// One retry, then the error card: a stalled node must not hold the
+	// loading bar forever.
+	retry: 1,
 })
 
 useLoadingBarToken(useReadyState({ isLoading: serverLoading, data: serverData }))

@@ -142,6 +142,31 @@ export function listLocalServers() {
 	}))
 }
 
+/** A local plugin call that never answers must not hold a page hostage: the
+ * server page turns the rejection into its error card instead of an endless
+ * spinner. */
+export function withLocalTimeout<T>(
+	promise: Promise<T>,
+	label: string,
+	timeoutMs = 20_000,
+): Promise<T> {
+	return new Promise<T>((resolve, reject) => {
+		const timer = setTimeout(() => {
+			reject(new Error(`[local-server] ${label} timed out after ${timeoutMs}ms`))
+		}, timeoutMs)
+		promise.then(
+			(value) => {
+				clearTimeout(timer)
+				resolve(value)
+			},
+			(error) => {
+				clearTimeout(timer)
+				reject(error)
+			},
+		)
+	})
+}
+
 export const getLocalServer = (serverId: string) =>
 	invoke<LocalServerStatus>('plugin:noctrinth-local-server|get_server', { serverId })
 

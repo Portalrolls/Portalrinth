@@ -83,6 +83,11 @@ type InstallingProjectDisplay = {
 	organization?: string | null
 	team?: string
 }
+// The backend answers a content install with an app event; ten minutes is
+// far beyond any honest mod install, so a silent wait longer than that means
+// the event was lost and the surfaces would disagree forever.
+const CONTENT_INSTALL_EVENT_TIMEOUT_MS = 10 * 60 * 1000
+
 const LOADER_ORDER = ['vanilla', 'fabric', 'neoforge', 'forge', 'quilt']
 const SUPPORTED_LOADERS: Set<string> = new Set(['vanilla', 'forge', 'fabric', 'quilt', 'neoforge'])
 const VANILLA_COMPATIBLE_LOADERS: Set<string> = new Set(['minecraft', 'datapack'])
@@ -486,6 +491,30 @@ export function createContentInstall(opts: {
 		resolve(succeeded)
 	}
 
+	/**
+	 * Waits for the backend's install event, but not forever: if the event is
+	 * lost (a panicked install task, a dropped event), the placeholder would
+	 * sit in the instance's content as «downloading» while every other
+	 * surface reports the project as not installed. Failing the wait removes
+	 * the placeholder so every surface agrees again.
+	 */
+	async function awaitContentInstallEvent(
+		instanceId: string,
+		projectIds: string[],
+		waiter: { result: Promise<boolean> },
+	) {
+		const timer = setTimeout(() => {
+			removeInstallingItems(instanceId, projectIds)
+			markInstanceContentInstallFailed(instanceId)
+			settleContentInstall(instanceId, [projectIds[0] ?? ''], false)
+		}, CONTENT_INSTALL_EVENT_TIMEOUT_MS)
+		try {
+			return await waiter.result
+		} finally {
+			clearTimeout(timer)
+		}
+	}
+
 	// Noctrinth's own: a CurseForge project goes through the very same flow
 	// as a Modrinth one — the same instance picker with its compatibility and
 	// "already installed" checks, the same incompatible-version warning — and
@@ -843,7 +872,7 @@ export function createContentInstall(opts: {
 				plan.primary.project_id,
 				...plan.dependencies.map((dependency) => dependency.project_id),
 			)
-			if (!(await installWaiter.result)) {
+			if (!(await awaitContentInstallEvent(instance.id, plannedProjectIds, installWaiter))) {
 				if (storeInstance) storeInstance.installing = false
 				return
 			}
@@ -1064,7 +1093,9 @@ export function createContentInstall(opts: {
 			plannedProjectIds = resolvedProjectIds(plan)
 			await addInstallingItemsForPlan(instanceId, plan, project, version)
 			onQueued?.()
-			return (await installWaiter.result) ? plannedProjectIds : null
+			return (await awaitContentInstallEvent(instanceId, plannedProjectIds, installWaiter))
+				? plannedProjectIds
+				: null
 		} catch (err) {
 			installWaiter.cancel()
 			removeInstallingItems(instanceId, plannedProjectIds)

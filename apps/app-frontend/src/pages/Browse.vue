@@ -61,6 +61,7 @@ import HostedInstallModal from '@/components/ui/server-hosting/hosted-install-mo
 import { useAppServerBrowse } from '@/composables/browse/use-app-server-browse'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import { ftbHit, ftbSearchPage } from '@/features/ftb/queries'
 import { injectSettingsActions } from '@/features/settings/settings-actions'
 import {
 	get_organization_many,
@@ -84,7 +85,6 @@ import {
 	isCurseforgeId,
 } from '@/helpers/curseforge'
 import { curseforgeCategoryIcon, curseforgeCategoryMessage } from '@/helpers/curseforge-categories'
-import { ftbHit, ftbSearchPage } from '@/features/ftb/queries'
 import { curseforgeKeyAvailable, curseforgeSettings } from '@/helpers/curseforge-settings'
 import {
 	get as getInstance,
@@ -124,7 +124,7 @@ const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 const { installingServerProjects, playServerProject, showAddServerToInstanceModal } =
 	injectServerInstall()
-const { install: installVersion } = injectContentInstall()
+const { install: installVersion, installingItems } = injectContentInstall()
 const queryClient = useQueryClient()
 const debugLog = useDebugLogger('Browse')
 
@@ -802,7 +802,13 @@ const browseSource = ref<BrowseMode>(initialBrowseSource())
 /** The source in the URL; only the one that is not the default is written. */
 function sourceQuery(source: BrowseMode) {
 	if (source === curseforgeSettings.defaultSource) return undefined
-	return source === 'both' ? 'all' : source === 'curseforge' ? 'cf' : source === 'ftb' ? 'ftb' : 'mr'
+	return source === 'both'
+		? 'all'
+		: source === 'curseforge'
+			? 'cf'
+			: source === 'ftb'
+				? 'ftb'
+				: 'mr'
 }
 // Offered whenever CurseForge is on, key or no key: without one, picking it
 // says where to put one instead of the switch never showing at all.
@@ -1074,6 +1080,16 @@ function setProjectInstalling(projectId: string, installing: boolean) {
 	installingProjectIds.value = next
 }
 
+// An install started on any surface (search cards, the project page) leaves a
+// placeholder in the provider until the backend answers; a card must not say
+// «not installed» while the instance page shows the project downloading.
+const inFlightInstallIds = computed(() => {
+	const instanceId = instance.value?.id
+	if (!instanceId) return new Set<string>()
+	const items = installingItems.value.get(instanceId) ?? []
+	return new Set(items.map((item) => item.project?.id).filter(Boolean))
+})
+
 const serverInstallQueue = {
 	get: getQueuedServerInstallPlans,
 	set: setQueuedServerInstallPlans,
@@ -1190,7 +1206,9 @@ function getCardActions(
 		allInstalledIds.value.has(projectResult.project_id || '') ||
 		serverContentProjectIds.value.has(projectResult.project_id || '') ||
 		serverContextServerData.value?.upstream?.project_id === projectResult.project_id
-	const isInstalling = installingProjectIds.value.has(projectResult.project_id)
+	const isInstalling =
+		installingProjectIds.value.has(projectResult.project_id) ||
+		inFlightInstallIds.value.has(projectResult.project_id)
 	const showAsInstalled = isInstalled && currentProjectType !== 'modpack'
 
 	if (
@@ -1397,7 +1415,9 @@ function getCurseforgeCardActions(
 ): CardAction[] {
 	const projectResult = result as Labrinth.Search.v3.ResultSearchProject & { installed?: boolean }
 	const isModpack = currentProjectType === 'modpack'
-	const isInstalling = installingProjectIds.value.has(projectResult.project_id)
+	const isInstalling =
+		installingProjectIds.value.has(projectResult.project_id) ||
+		inFlightInstallIds.value.has(projectResult.project_id)
 	const isInstalled =
 		!isModpack && (projectResult.installed || allInstalledIds.value.has(projectResult.project_id))
 	const shouldUseInstallIcon = !!instance.value || isModpack
@@ -1690,7 +1710,13 @@ async function searchFtb(requestParams: string) {
 	const offset = Math.max(0, Number(params.get('offset') ?? 0))
 	const limit = Math.min(100, Math.max(1, Number(params.get('limit') ?? 20)))
 	const controller = new AbortController()
-	const page = await ftbSearchPage(queryClient, { query, updated: params.get('index') === 'updated', offset, limit, signal: controller.signal })
+	const page = await ftbSearchPage(queryClient, {
+		query,
+		updated: params.get('index') === 'updated',
+		offset,
+		limit,
+		signal: controller.signal,
+	})
 	const projectHits = page.packs.map((pack) => ({ ...ftbHit(pack), slug: `ftb/${pack.id}` }))
 	return { projectHits, serverHits: [], total_hits: page.total, per_page: limit }
 }

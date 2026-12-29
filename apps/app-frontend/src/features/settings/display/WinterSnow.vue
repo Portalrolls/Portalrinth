@@ -32,6 +32,12 @@ const containerRef = ref<HTMLDivElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const gameRunning = useGameRunning()
 
+// A paused canvas keeps the last painted frame, and frozen snowflakes look
+// exactly like a hung launcher. While the game runs the snow fades out
+// instead, and the frame is wiped once the fade has finished.
+const snowHidden = ref(false)
+let pauseClearTimer: number | null = null
+
 let rafId: number | null = null
 let resizeObserver: ResizeObserver | null = null
 let reducedMotionQuery: MediaQueryList | null = null
@@ -304,8 +310,22 @@ function onReducedMotionChange() {
 
 watch(gameRunning, (running) => {
 	if (running) {
+		snowHidden.value = true
 		stopLoop()
+		if (pauseClearTimer !== null) window.clearTimeout(pauseClearTimer)
+		pauseClearTimer = window.setTimeout(() => {
+			pauseClearTimer = null
+			if (!gameRunning.value) return
+			const canvas = canvasRef.value
+			const ctx = canvas?.getContext('2d')
+			if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
+		}, FADE_OUT_MS)
 	} else {
+		if (pauseClearTimer !== null) {
+			window.clearTimeout(pauseClearTimer)
+			pauseClearTimer = null
+		}
+		snowHidden.value = false
 		startLoop()
 	}
 })
@@ -329,6 +349,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
 	stopLoop()
+	if (pauseClearTimer !== null) window.clearTimeout(pauseClearTimer)
 	resizeObserver?.disconnect()
 	resizeObserver = null
 	document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -351,7 +372,11 @@ onBeforeUnmount(() => {
 		}"
 		aria-hidden="true"
 	>
-		<canvas ref="canvasRef" class="winter-snow__canvas" />
+		<canvas
+			ref="canvasRef"
+			class="winter-snow__canvas"
+			:class="{ 'winter-snow__canvas--hidden': snowHidden }"
+		/>
 	</div>
 </template>
 
@@ -379,5 +404,10 @@ onBeforeUnmount(() => {
 	display: block;
 	width: 100%;
 	height: 100%;
+	transition: opacity 1.6s ease;
+}
+
+.winter-snow__canvas--hidden {
+	opacity: 0;
 }
 </style>

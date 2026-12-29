@@ -7,6 +7,7 @@ import {
 	isLocalServerId,
 	listenLocalServerWs,
 	sendLocalServerCommandV2,
+	withLocalTimeout,
 } from '@/platform/app-lib/local-server/commands'
 
 type WSEvent = Archon.Websocket.v0.WSEvent
@@ -71,7 +72,7 @@ export class LocalAwareWebSocketClient implements WebSocketClientLike {
 		this.emitLocal(serverId, { event: 'filesystem-ops', all: [] })
 
 		try {
-			const status = await getLocalServer(serverId)
+			const status = await withLocalTimeout(getLocalServer(serverId), 'hydrating the server state')
 			if (!this.connectedLocal.has(serverId)) return
 			const state: Archon.Websocket.v0.PowerState = status.stopping
 				? 'stopping'
