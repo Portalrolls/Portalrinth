@@ -78,7 +78,7 @@ import {
 } from '@modrinth/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { openUrl } from '@tauri-apps/plugin-opener'
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
@@ -109,21 +109,13 @@ const messages = defineMessages({
 	signIn: { id: 'servers.list-empty.sign-in-button', defaultMessage: 'Sign in to Modrinth' },
 })
 
-const serverRoute = shallowRef(router.currentRoute.value)
-watch(
-	router.currentRoute,
-	(nextRoute) => {
-		if (nextRoute.matched.some((record) => record.name === 'ServerManage')) {
-			serverRoute.value = nextRoute
-		}
-	},
-	{ flush: 'sync' },
-)
-
-const isOverviewRoute = computed(() => serverRoute.value.name === 'ServerManageOverview')
+// Derive the active server directly from Vue Router. Keeping a second, manually
+// synchronized route snapshot can leave the server shell on the previous route
+// while navigating between the list and a server (or between server tabs).
+const isOverviewRoute = computed(() => route.name === 'ServerManageOverview')
 
 const serverId = computed(() => {
-	const rawId = serverRoute.value.params.id
+	const rawId = route.params.id
 	return Array.isArray(rawId) ? (rawId[0] ?? '') : (rawId ?? '')
 })
 const isLocalServer = computed(() => isLocalServerId(serverId.value))
