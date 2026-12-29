@@ -366,6 +366,20 @@ onMounted(() => {
 	transition: opacity 0.3s ease;
 }
 
+/* The description renders raw HTML (Modrinth markdown and CurseForge's
+   arbitrary bodies) outside the MarkdownBody component, so the image rules
+   that component scopes to its own markup do not reach this one. Without
+   them a full-width banner keeps its natural pixel size and spills out of
+   the card. */
+.nt-body :deep(img) {
+	max-width: 100%;
+	height: auto;
+}
+
+.nt-body :deep(:is(iframe, video)) {
+	max-width: 100%;
+}
+
 .is-working .nt-body {
 	opacity: 0.55;
 	mask-image: linear-gradient(100deg, #000 30%, rgba(0, 0, 0, 0.35) 50%, #000 70%);
