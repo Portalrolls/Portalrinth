@@ -357,7 +357,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build, sign and publish
+      # This key signs Tauri updater artifacts only. It is not an OS code-signing
+      # certificate; Windows and macOS installers remain unsigned/not notarized.
+      - name: Check Tauri updater signing key
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "::error::Missing TAURI_SIGNING_PRIVATE_KEY. Tauri updater artifacts cannot be generated without the private key matching the public key in apps/app/tauri.conf.json."
+            exit 1
+          fi
+          echo "Tauri updater signing key is present. The key/password pair will be validated by the Tauri build."
+
+      - name: Build and publish unsigned OS installers
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -367,6 +380,7 @@ jobs:
           projectPath: apps/app
           tagName: ${{ needs.plan.outputs.tag }}
           releaseName: 'Portalrinth __VERSION__'
+          args: ${{ matrix.args }}
           # A micropatch goes onto a release that is already out, so there is
           # nothing to draft and review: the files on it are replaced one by one
           # as each build finishes.
@@ -558,11 +572,16 @@ jobs:
           # isn't one we leave the auto-generated body alone rather than fail
           # the whole release pipeline.
           if node scripts/extract-changelog.mjs "$VERSION" RELEASE_BODY.md; then
-            echo "Updating release body for $TAG"
-            gh release edit "$TAG" --notes-file RELEASE_BODY.md
+            echo "Using Portalrinth changelog entry for $VERSION"
           else
-            echo "::warning::No changelog entry for $VERSION — release body left as-is"
+            echo "::warning::No changelog entry for $VERSION — keeping the existing release description"
+            gh release view "$TAG" --json body --jq .body > RELEASE_BODY.md
           fi
+
+          # No Windows code-signing certificate or Apple Developer ID/notarization
+          # is configured. Make the expected OS security warnings clear to users.
+          printf '\\n---\\n\\n**Platform security notice:** These installers are not code-signed or notarized. Windows may show a Microsoft Defender SmartScreen warning, and macOS Gatekeeper may warn or block the app. Download only from this official repository and install only if you trust the build.\\n' >> RELEASE_BODY.md
+          gh release edit "$TAG" --notes-file RELEASE_BODY.md
 
       - name: Relocate updater manifest and strip signatures
         env:
