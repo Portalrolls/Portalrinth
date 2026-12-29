@@ -158,6 +158,28 @@ export type AppSettings = {
 	background_dim: number
 
 	/**
+	 * How much darker the page in the middle is than the frame around it,
+	 * from 0 to 100. Null until first written; the interface migrates its
+	 * old local-storage copy then.
+	 */
+	background_page_shade: number | null
+
+	/**
+	 * How solid the bar over the search is, from 0 to 100. Same story as
+	 * `background_page_shade`.
+	 */
+	background_header_shade: number | null
+
+	/** Whether the seasonal themes show their snow. Null until first written. */
+	winter_snow: boolean | null
+
+	/**
+	 * The saved-theme plaques (name, icon, accent, shades) as JSON, kept
+	 * next to the background files they point at. Null until first written.
+	 */
+	saved_themes_json: string | null
+
+	/**
 	 * The CurseForge key this launcher asks with.
 	 *
 	 * Without one, everything CurseForge does is unavailable — searching,

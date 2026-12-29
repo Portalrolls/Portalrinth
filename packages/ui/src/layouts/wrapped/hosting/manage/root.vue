@@ -618,9 +618,22 @@ const {
 	isLoading: serverLoading,
 } = useQuery({
 	queryKey: serverKeys.detail(props.serverId),
-	queryFn: () => client.archon.servers_v0.get(props.serverId)!,
-	// One retry, then the error card: a stalled node must not hold the
-	// loading bar forever.
+	queryFn: async () => {
+		const detail = client.archon.servers_v0.get(props.serverId)!
+		// One retry, then the error card: a stalled node must not hold the
+		// loading bar forever. The layers under this query are bounded
+		// already (local plugin calls, cloud fetch headers); this guard is
+		// the last line, so the spinner always ends within half a minute.
+		let timeout: ReturnType<typeof setTimeout> | undefined
+		const guard = new Promise<never>((_, reject) => {
+			timeout = setTimeout(() => reject(new Error('Loading the server timed out')), 30_000)
+		})
+		try {
+			return await Promise.race([detail, guard])
+		} finally {
+			clearTimeout(timeout)
+		}
+	},
 	retry: 1,
 })
 

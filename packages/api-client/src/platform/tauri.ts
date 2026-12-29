@@ -21,6 +21,42 @@ interface HttpError extends Error {
 }
 
 /**
+ * Bounds the header phase of a request. The Tauri HTTP plugin's fetch has no
+ * timeout of its own, so a stalled connection (a blocked route, a dead
+ * socket) used to hold a query open forever - the server page kept its
+ * loading bar up for good. The fetch is aborted when the request's timeout
+ * fires; once headers have arrived the bound is lifted, so slow downloads
+ * keep working.
+ */
+function boundedRequestSignal(options: Pick<RequestOptions, 'signal' | 'timeout'>): {
+	signal: AbortSignal | undefined
+	settle: () => void
+} {
+	const controller = new AbortController()
+	let timer: ReturnType<typeof setTimeout> | null = null
+	if (options.timeout && options.timeout > 0) {
+		timer = setTimeout(
+			() => controller.abort(new DOMException('Request timed out', 'TimeoutError')),
+			options.timeout,
+		)
+	}
+	const upstream = options.signal
+	const onUpstreamAbort = () => controller.abort(upstream?.reason)
+	if (upstream) {
+		if (upstream.aborted) onUpstreamAbort()
+		else upstream.addEventListener('abort', onUpstreamAbort, { once: true })
+	}
+	const settle = () => {
+		if (timer) {
+			clearTimeout(timer)
+			timer = null
+		}
+		upstream?.removeEventListener('abort', onUpstreamAbort)
+	}
+	return { signal: timer || upstream ? controller.signal : undefined, settle }
+}
+
+/**
  * Tauri platform client using Tauri v2 HTTP plugin
  *
  * Extends XHRUploadClient to provide upload with progress tracking.
@@ -68,11 +104,18 @@ export class TauriModrinthClient extends XHRUploadClient {
 			const body = toFetchBody(options.body)
 			const fullUrl = appendRequestParams(url, options.params)
 
-			const response = await tauriFetch(fullUrl, {
-				method: options.method ?? 'GET',
-				headers: options.headers,
-				body,
-			})
+			const bounded = boundedRequestSignal(options)
+			let response: Response
+			try {
+				response = await tauriFetch(fullUrl, {
+					method: options.method ?? 'GET',
+					headers: options.headers,
+					body,
+					signal: bounded.signal,
+				})
+			} finally {
+				bounded.settle()
+			}
 
 			if (!response.ok) {
 				let responseData: unknown
@@ -133,12 +176,18 @@ export class TauriModrinthClient extends XHRUploadClient {
 	): Promise<ReadableStream<Uint8Array>> {
 		try {
 			const { fetch: tauriFetch } = await import('@tauri-apps/plugin-http')
-			const response = await tauriFetch(appendRequestParams(url, options.params), {
-				method: options.method ?? 'GET',
-				headers: options.headers,
-				body: toFetchBody(options.body),
-				signal: options.signal,
-			})
+			const bounded = boundedRequestSignal(options)
+			let response: Response
+			try {
+				response = await tauriFetch(appendRequestParams(url, options.params), {
+					method: options.method ?? 'GET',
+					headers: options.headers,
+					body: toFetchBody(options.body),
+					signal: bounded.signal,
+				})
+			} finally {
+				bounded.settle()
+			}
 
 			if (!response.ok) {
 				throw this.createNormalizedError(

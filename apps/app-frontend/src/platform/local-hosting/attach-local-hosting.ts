@@ -186,12 +186,12 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	s0.power = async (serverId: string, action) => {
 		if (!isLocalServerId(serverId)) return origS0Power(serverId, action)
-		await powerLocalServer(serverId, action)
+		await withLocalTimeout(powerLocalServer(serverId, action), 'powering the server')
 	}
 
 	s0.updateName = async (serverId: string, name: string) => {
 		if (!isLocalServerId(serverId)) return origS0UpdateName(serverId, name)
-		await updateLocalServerMeta(serverId, { name })
+		await withLocalTimeout(updateLocalServerMeta(serverId, { name }), 'renaming the server')
 	}
 
 	s0.getAllocations = async (serverId: string) => {
@@ -217,7 +217,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	s0.reserveAllocation = async (serverId: string, name?: string) => {
 		if (!isLocalServerId(serverId)) return origS0ReserveAllocation(serverId, name)
-		const status = await getLocalServer(serverId)
+		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server port')
 		return { port: status.config.port, name: name ?? 'Primary' }
 	}
 
@@ -269,7 +269,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 	}
 
 	localHelper.getLocalConfig = async (serverId: string) => {
-		const status = await getLocalServer(serverId)
+		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server settings')
 		return {
 			directory: status.directory,
 			memoryMib: status.config.memoryMib,
@@ -285,7 +285,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	localHelper.updateLocalConfig = async (serverId: string, patch: LocalServerMetaPatch) => {
 		if (!isLocalServerId(serverId)) return
-		await updateLocalServerMeta(serverId, patch)
+		await withLocalTimeout(updateLocalServerMeta(serverId, patch), 'saving the server settings')
 	}
 
 	localHelper.checkLocalNetwork = async (serverId: string, tryMap = false) => {
@@ -314,33 +314,48 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 		if (!isLocalServerId(serverId)) return origS1Get(serverId)
 		const [status, backups] = await Promise.all([
 			withLocalTimeout(getLocalServer(serverId), 'reading the server details'),
-			workspaceV2<LocalServerBackupMeta[]>(serverId, { type: 'backups' }).catch(() => []),
+			withLocalTimeout(
+				workspaceV2<LocalServerBackupMeta[]>(serverId, { type: 'backups' }),
+				'reading the server backups',
+			).catch(() => []),
 		])
 		return toArchonServerV1(status, backups)
 	}
 
 	s1.endIntro = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS1EndIntro(serverId)
-		await updateLocalServerMeta(serverId, { introCompleted: true })
+		await withLocalTimeout(
+			updateLocalServerMeta(serverId, { introCompleted: true }),
+			'finishing the setup tour',
+		)
 	}
 
 	s1.patchServer = async (serverId: string, body) => {
 		if (!isLocalServerId(serverId)) return origS1PatchServer(serverId, body)
 		if (body.auto_restart_on_crash !== undefined) {
-			await updateLocalServerMeta(serverId, { autoRestartOnCrash: body.auto_restart_on_crash })
+			await withLocalTimeout(
+				updateLocalServerMeta(serverId, { autoRestartOnCrash: body.auto_restart_on_crash }),
+				'saving the auto-restart setting',
+			)
 		}
 	}
 
 	s1.patchWorld = async (serverId: string, worldId: string, body) => {
 		if (!isLocalServerId(serverId)) return origS1PatchWorld(serverId, worldId, body)
 		if (body.name) {
-			await updateLocalServerMeta(serverId, { name: body.name })
+			await withLocalTimeout(
+				updateLocalServerMeta(serverId, { name: body.name }),
+				'renaming the world',
+			)
 		}
 	}
 
 	s1.resetToOnboarding = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS1ResetToOnboarding(serverId)
-		await updateLocalServerMeta(serverId, { introCompleted: false, clearModpack: true })
+		await withLocalTimeout(
+			updateLocalServerMeta(serverId, { introCompleted: false, clearModpack: true }),
+			'resetting the server setup',
+		)
 	}
 
 	s1.rollSftp = async (serverId: string) => {
@@ -642,8 +657,11 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 	contentV1.getAddons = async (serverId: string, worldId: string, options) => {
 		if (!isLocalServerId(serverId)) return origGetAddons(serverId, worldId, options)
 		const [status, scanned] = await Promise.all([
-			getLocalServer(serverId),
-			workspaceV2<LocalServerScannedAddon[]>(serverId, { type: 'scan_addons' }).catch(() => []),
+			withLocalTimeout(getLocalServer(serverId), 'reading the server details'),
+			withLocalTimeout(
+				workspaceV2<LocalServerScannedAddon[]>(serverId, { type: 'scan_addons' }),
+				'listing the server content',
+			).catch(() => []),
 		])
 
 		const metaByHash = await addonMetadata(scanned.map((item) => item.sha512))
@@ -680,7 +698,7 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 
 	contentV1.addAddon = async (serverId: string, worldId: string, request) => {
 		if (!isLocalServerId(serverId)) return origAddAddon(serverId, worldId, request)
-		const status = await getLocalServer(serverId)
+		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server details')
 		const version = request.version_id
 			? await client.labrinth.versions_v2.getVersion(request.version_id)
 			: (

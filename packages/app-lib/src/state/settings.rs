@@ -125,6 +125,29 @@ pub struct Settings {
     /// How far the background picture is darkened, from 0 to 100.
     pub background_dim: u32,
 
+    /// How much darker the page in the middle is than the frame around it,
+    /// from 0 to 100. Used to live in the webview's local storage, which a
+    /// webview reset wipes; None means "not written yet", and the interface
+    /// migrates its stored copy then.
+    #[serde(default)]
+    pub background_page_shade: Option<u32>,
+
+    /// How solid the bar over the search is, from 0 to 100. Same story as
+    /// [`Settings::background_page_shade`].
+    #[serde(default)]
+    pub background_header_shade: Option<u32>,
+
+    /// Whether the seasonal themes show their snow. Same story as
+    /// [`Settings::background_page_shade`].
+    #[serde(default)]
+    pub winter_snow: Option<bool>,
+
+    /// The saved-theme plaques (name, icon, accent, shades) as JSON, kept
+    /// next to the background files they point at. Same story as
+    /// [`Settings::background_page_shade`].
+    #[serde(default)]
+    pub saved_themes_json: Option<String>,
+
     /// Where Java is downloaded from: `auto` tries every provider in turn,
     /// or one of [`crate::api::java_providers::JavaProvider`]'s keys pins it.
     pub java_provider: String,
@@ -297,6 +320,25 @@ impl Settings {
                 .fetch_one(exec)
                 .await?;
 
+        // Fork-only columns, so they are read at runtime rather than through
+        // the sqlx offline cache, for the same reason as proxy_url above.
+        let background_page_shade: Option<i64> =
+            sqlx::query_scalar("SELECT background_page_shade FROM settings")
+                .fetch_one(exec)
+                .await?;
+        let background_header_shade: Option<i64> =
+            sqlx::query_scalar("SELECT background_header_shade FROM settings")
+                .fetch_one(exec)
+                .await?;
+        let winter_snow: Option<i64> =
+            sqlx::query_scalar("SELECT winter_snow FROM settings")
+                .fetch_one(exec)
+                .await?;
+        let saved_themes_json: Option<String> =
+            sqlx::query_scalar("SELECT saved_themes_json FROM settings")
+                .fetch_one(exec)
+                .await?;
+
         let discord_rpc_config_raw: String =
             sqlx::query_scalar("SELECT discord_rpc_config FROM settings")
                 .fetch_one(exec)
@@ -441,6 +483,10 @@ impl Settings {
             interface_font,
             background_blur: background_blur == 1,
             background_dim: background_dim.clamp(0, 100) as u32,
+            background_page_shade: background_page_shade.map(|v| v.clamp(0, 100) as u32),
+            background_header_shade: background_header_shade.map(|v| v.clamp(0, 100) as u32),
+            winter_snow: winter_snow.map(|v| v == 1),
+            saved_themes_json,
             sync_theme_across_devices: res.sync_theme_across_devices == 1,
             sync_behavior_across_devices: res.sync_behavior_across_devices == 1,
             sync_features_across_devices: res.sync_features_across_devices == 1,
@@ -646,6 +692,26 @@ impl Settings {
 
         sqlx::query("UPDATE settings SET background_dim = $1")
             .bind(i64::from(self.background_dim.min(100)))
+            .execute(exec)
+            .await?;
+
+        sqlx::query("UPDATE settings SET background_page_shade = $1")
+            .bind(self.background_page_shade.map(|v| i64::from(v.clamp(0, 100))))
+            .execute(exec)
+            .await?;
+
+        sqlx::query("UPDATE settings SET background_header_shade = $1")
+            .bind(self.background_header_shade.map(|v| i64::from(v.clamp(0, 100))))
+            .execute(exec)
+            .await?;
+
+        sqlx::query("UPDATE settings SET winter_snow = $1")
+            .bind(self.winter_snow.map(i64::from))
+            .execute(exec)
+            .await?;
+
+        sqlx::query("UPDATE settings SET saved_themes_json = $1")
+            .bind(self.saved_themes_json.clone())
             .execute(exec)
             .await?;
 

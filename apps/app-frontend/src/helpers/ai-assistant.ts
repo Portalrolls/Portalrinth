@@ -17,7 +17,8 @@ import { listen } from '@tauri-apps/api/event'
 import { ref } from 'vue'
 
 import { addCustomAccentColor, setCustomAccentColor } from '../composables/use-accent'
-import { useTheme } from '../composables/use-theme'
+import { isDarkTheme, useTheme } from '../composables/use-theme'
+import { get as getSettings, set as setSettings } from '../helpers/settings'
 import i18n from '../i18n.config'
 import { describeBuild } from './ai-build-info'
 import { errorText } from './ai-error-text'
@@ -5079,7 +5080,17 @@ registerAiToolHandler(async (tool, args) => {
 		const theme = args.trim().toLowerCase()
 		const known = ['dark', 'light', 'oled', 'retro', 'system']
 		if (!known.includes(theme)) return `Темы бывают: ${known.join(', ')}`
-		useTheme().preferred.value = theme as 'dark' | 'light' | 'oled' | 'retro' | 'system'
+		const store = useTheme()
+		store.preferred.value = theme as 'dark' | 'light' | 'oled' | 'retro' | 'system'
+		if (isDarkTheme(theme)) store.preferredDark.value = theme
+		try {
+			await setSettings({
+				...(await getSettings()),
+				theme: theme as 'dark' | 'light' | 'oled' | 'retro' | 'system',
+			})
+		} catch {
+			/* показана сейчас, просто не запомнится */
+		}
 		return `Тема лаунчера сменена на ${theme}`
 	}
 	if (tool === 'launcher_gradle_build') {

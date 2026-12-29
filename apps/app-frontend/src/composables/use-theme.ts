@@ -1,6 +1,8 @@
 import { isSeasonalAppearanceTheme, prepareThemeColorTransition } from '@modrinth/ui'
 import { computed, reactive, ref, watch } from 'vue'
 
+import { get as getSettings, set as setSettings } from '@/helpers/settings.ts'
+
 export const THEME_OPTIONS = [
 	'dark',
 	'light',
@@ -86,13 +88,43 @@ const showWinterSnow = computed(
 	() => isSeasonalAppearanceTheme(active.value) && (winterSnowPreview.value ?? winterSnow.value),
 )
 
+let persistWinterSnowTimer: ReturnType<typeof setTimeout> | undefined
 watch(winterSnow, (enabled) => {
 	try {
 		window.localStorage.setItem(WINTER_SNOW_KEY, String(enabled))
 	} catch {
 		// The setting remains active for the current session.
 	}
+	// The settings file keeps the durable copy: local storage does not
+	// survive a webview reset.
+	clearTimeout(persistWinterSnowTimer)
+	persistWinterSnowTimer = setTimeout(() => {
+		void (async () => {
+			try {
+				await setSettings({ ...(await getSettings()), winter_snow: enabled })
+			} catch {
+				// The local copy stands in until the settings file answers.
+			}
+		})()
+	}, 400)
 })
+
+/**
+ * Adopts the settings file's choice (and migrates the local copy into it on
+ * first run), so the snow toggle outlives a webview reset.
+ */
+export async function initWinterSnow(): Promise<void> {
+	try {
+		const settings = await getSettings()
+		if (settings.winter_snow === null) {
+			await setSettings({ ...settings, winter_snow: winterSnow.value })
+			return
+		}
+		winterSnow.value = settings.winter_snow
+	} catch {
+		// The local copy stands in until the settings file answers.
+	}
+}
 
 nativeThemeQuery.addEventListener('change', (event) => {
 	native.value = event.matches ? 'dark' : 'light'

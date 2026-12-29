@@ -129,7 +129,7 @@ import { useError } from '@/composables/use-error.js'
 import { setInterfaceFont } from '@/composables/use-font.ts'
 import { useInstanceMetadataRefresh } from '@/composables/use-instance-metadata-refresh'
 import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts'
-import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
+import { initWinterSnow, isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { config } from '@/config'
 import { provideInstanceCreation } from '@/features/instances/instance-creation-context'
 import {
@@ -189,7 +189,7 @@ import {
 	setPluginNotificationHandler,
 } from '@/helpers/noctrinth-plugins'
 import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
-import { loadBackground } from '@/helpers/portalrinth-background'
+import { initBackgroundShades, loadBackground } from '@/helpers/portalrinth-background'
 import { startDesignWatcher } from '@/helpers/portalrinth-design'
 import { handleHotkeyKeyEvent, registerHotkeyHandler } from '@/helpers/portalrinth-hotkeys'
 import {
@@ -203,6 +203,7 @@ import { startProjectHoverPrefetch } from '@/helpers/portalrinth-prefetch'
 import { installSoundEffects } from '@/helpers/portalrinth-sfx'
 import { markSidebarMoving } from '@/helpers/portalrinth-sidebar-motion'
 import { cacheSplashCubeChoice } from '@/helpers/portalrinth-splash-cube'
+import { initSavedThemes } from '@/helpers/portalrinth-themes'
 import {
 	registerLauncherUpdater,
 	startupLauncherUpdate,
@@ -1134,6 +1135,18 @@ async function setupApp() {
 	loadBackground(background_blur, background_dim).catch((error) =>
 		console.warn('Failed to load the background picture:', error),
 	)
+
+	// The page and header shades, the seasonal snow toggle and the saved-theme
+	// plaques used to live only in the webview's local storage, which a webview
+	// reset wipes. The settings file carries their durable copies now.
+	await traceStartupStep('Load durable appearance choices', async () => {
+		// One after another: on the first run each migrates its local-storage
+		// copy into the settings file, and a concurrent read-write cycle
+		// would let the last writer drop the others' just-written values.
+		await initBackgroundShades()
+		await initSavedThemes()
+		await initWinterSnow()
+	})
 
 	// Initialize locale from saved settings
 	if (locale) {

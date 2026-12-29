@@ -466,6 +466,19 @@ function chooseFont(id: string): void {
 
 function setTheme(value: ColorTheme): void {
 	current.value.theme = value
+	// Frost and Holiday stay on this computer - they never go to the
+	// account - so the pick is written straight to the settings file
+	// instead of waiting for the floating Save bar to be found.
+	if (isSeasonalAppearanceTheme(value)) {
+		void (async () => {
+			try {
+				await set({ ...(await get()), theme: value })
+				theme.preferred = value
+			} catch {
+				// The preview stands in; the Save bar can still persist it.
+			}
+		})()
+	}
 }
 
 function setSyncAcrossDevices(enabled: boolean): void {

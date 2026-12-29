@@ -25,6 +25,7 @@ import {
 	saveHeaderShade,
 	savePageShade,
 } from '@/helpers/portalrinth-background'
+import { get as getSettings, set as setSettings } from '@/helpers/settings.ts'
 
 export const MAX_THEMES = 12
 
@@ -76,17 +77,52 @@ function read(): SavedTheme[] {
 }
 
 export const savedThemes = ref<SavedTheme[]>(read())
+
+let persistThemesTimer: ReturnType<typeof setTimeout> | undefined
 watch(
 	savedThemes,
 	() => {
+		const json = JSON.stringify(savedThemes.value)
 		try {
-			localStorage.setItem(THEMES_KEY, JSON.stringify(savedThemes.value))
+			localStorage.setItem(THEMES_KEY, json)
 		} catch {
 			// Not kept past this window.
 		}
+		// The plaques used to live only here, and a webview reset took them
+		// with it; the settings file survives it, so it carries them too.
+		clearTimeout(persistThemesTimer)
+		persistThemesTimer = setTimeout(() => {
+			void (async () => {
+				try {
+					await setSettings({ ...(await getSettings()), saved_themes_json: json })
+				} catch {
+					// The local copy stands in until the settings file answers.
+				}
+			})()
+		}, 400)
 	},
 	{ deep: true },
 )
+
+/**
+ * Adopts the settings file's plaques (and migrates the local copies into it
+ * on first run), so a webview reset cannot take the saved themes with it.
+ */
+export async function initSavedThemes(): Promise<void> {
+	try {
+		const settings = await getSettings()
+		if (settings.saved_themes_json === null) {
+			await setSettings({ ...settings, saved_themes_json: JSON.stringify(savedThemes.value) })
+			return
+		}
+		const stored = JSON.parse(settings.saved_themes_json) as SavedTheme[]
+		if (Array.isArray(stored) && stored.length > 0) {
+			savedThemes.value = stored.slice(0, MAX_THEMES)
+		}
+	} catch {
+		// The local copies stand in until the settings file answers.
+	}
+}
 
 function newId(): string {
 	return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`

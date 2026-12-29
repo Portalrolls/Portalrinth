@@ -118,6 +118,21 @@ function readPageShade(): number {
 
 export const pageShade = ref(readPageShade())
 
+/** Writes a shade to the settings file; the local copy stays the fast mirror. */
+async function persistShade(
+	key: 'background_page_shade' | 'background_header_shade',
+	value: number,
+): Promise<void> {
+	try {
+		await setSettings({ ...(await getSettings()), [key]: value })
+	} catch {
+		// Shown for the session; the mirror above is the fallback to migrate from.
+	}
+}
+
+let persistPageShadeTimer: ReturnType<typeof setTimeout> | undefined
+let persistHeaderShadeTimer: ReturnType<typeof setTimeout> | undefined
+
 export function savePageShade(shade: number): void {
 	pageShade.value = Math.min(100, Math.max(0, shade))
 	try {
@@ -125,6 +140,11 @@ export function savePageShade(shade: number): void {
 	} catch {
 		// Not kept, but still shown until the window is closed.
 	}
+	clearTimeout(persistPageShadeTimer)
+	persistPageShadeTimer = setTimeout(
+		() => void persistShade('background_page_shade', pageShade.value),
+		400,
+	)
 }
 
 /**
@@ -155,6 +175,38 @@ export function saveHeaderShade(shade: number): void {
 		localStorage.setItem(HEADER_SHADE_KEY, String(headerShade.value))
 	} catch {
 		// Not kept, but still shown until the window is closed.
+	}
+	clearTimeout(persistHeaderShadeTimer)
+	persistHeaderShadeTimer = setTimeout(
+		() => void persistShade('background_header_shade', headerShade.value),
+		400,
+	)
+}
+
+/**
+ * Adopts the settings file's shades (and migrates the local copies into it
+ * on first run), so a webview reset cannot take the darkening with it.
+ */
+export async function initBackgroundShades(): Promise<void> {
+	try {
+		const settings = await getSettings()
+		const next = { ...settings }
+		let changed = false
+		if (settings.background_page_shade === null) {
+			next.background_page_shade = pageShade.value
+			changed = true
+		} else {
+			savePageShade(settings.background_page_shade)
+		}
+		if (settings.background_header_shade === null) {
+			next.background_header_shade = headerShade.value
+			changed = true
+		} else {
+			saveHeaderShade(settings.background_header_shade)
+		}
+		if (changed) await setSettings(next)
+	} catch {
+		// The local copies stand in until the settings file answers.
 	}
 }
 
