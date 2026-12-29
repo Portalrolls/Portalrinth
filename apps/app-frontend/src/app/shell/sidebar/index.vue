@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRightIcon, GlobeIcon, SearchIcon, UserIcon, UserPlusIcon } from '@modrinth/assets'
+import { ChevronRightIcon, SearchIcon, UserIcon, UserPlusIcon } from '@modrinth/assets'
 import { defineMessages, IconButton, UserAvatar, useScrollIndicator, useVIntl } from '@modrinth/ui'
 import { OverlayScrollbars } from 'overlayscrollbars'
 import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
@@ -179,10 +179,6 @@ const messages = defineMessages({
 		id: 'app.sidebar.collapse',
 		defaultMessage: 'Collapse the sidebar',
 	},
-	hosting: {
-		id: 'app.sidebar.modrinth-hosting',
-		defaultMessage: 'Modrinth Hosting',
-	},
 })
 </script>
 
@@ -237,14 +233,6 @@ const messages = defineMessages({
 					<PrideFundraiserBanner
 						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
 					/>
-					<button
-						type="button"
-						class="mx-4 mt-3 flex items-center gap-2 rounded-xl border border-solid border-[--brand-gradient-border] bg-surface-2 px-3 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface-3"
-						@click="void router.push('/hosting/manage/')"
-					>
-						<GlobeIcon class="size-4 shrink-0 text-brand" />
-						<span>{{ formatMessage(messages.hosting) }}</span>
-					</button>
 				</div>
 			</div>
 			<div
