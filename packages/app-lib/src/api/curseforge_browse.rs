@@ -1137,10 +1137,14 @@ pub struct TreeProject {
 }
 
 /// One edge of the tree: what a project needs, as Modrinth names relations.
-#[derive(Serialize, Debug)]
+/// `version_id` names the exact file the edge points at, when the source of
+/// the edge pinned one - a pack manifest does for every mod it carries.
+#[derive(Serialize, Debug, Clone)]
 pub struct TreeDependency {
     pub project_id: String,
     pub dependency_type: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
 }
 
 /// One layer's answer for a project: the project itself, the file whose
@@ -1246,6 +1250,35 @@ pub async fn get_dependency_layer(
             .collect();
     }
 
+    // Per node: the file whose dependency list stands for the project's own,
+    // and what that file needs. Resolved in parallel, because a big layer is
+    // hundreds of nodes and every one wants a file read of its own.
+    let resolution_keys: Vec<(i64, Option<i64>)> = entries
+        .iter()
+        .filter_map(|(project, file)| {
+            let mod_id = parse_project_id(project).ok()?;
+            let file_id = file.as_deref().and_then(|id| id.parse::<i64>().ok());
+            Some((mod_id, file_id))
+        })
+        .collect::<HashSet<_>>()
+        .into_iter()
+        .collect();
+    let resolved: HashMap<
+        (i64, Option<i64>),
+        (Option<ApiFile>, Vec<TreeDependency>),
+    > = futures::stream::iter(resolution_keys)
+        .map(|(mod_id, file_id)| {
+            let state = state.clone();
+            async move {
+                let outcome =
+                    resolve_node(mod_id, file_id, &projects, &named_files, &state).await;
+                ((mod_id, file_id), outcome)
+            }
+        })
+        .buffer_unordered(8)
+        .collect()
+        .await;
+
     let mut results = Vec::with_capacity(entries.len());
     for (project_id, file_id) in entries {
         let mod_id = parse_project_id(&project_id)?;
@@ -1254,37 +1287,106 @@ pub async fn get_dependency_layer(
             // the tree draws what it can, which here is nothing at all.
             continue;
         };
-        let file = file_id
-            .as_deref()
-            .and_then(|id| id.parse::<i64>().ok())
-            .and_then(|id| named_files.get(&id))
-            .cloned()
-            .or_else(|| {
-                project
-                    .latest_files
-                    .iter()
-                    .filter(|file| file.is_installable())
-                    .max_by(|a, b| a.file_date.cmp(&b.file_date))
-                    .cloned()
-            });
-        // CurseForge's batch /mods response does not consistently include
-        // latestFiles for every project. Without this fallback, a project
-        // silently appears as a leaf in the dependency graph even though its
-        // file endpoint lists dependencies.
-        let file = match file {
-            Some(file) => Some(file),
-            None => pick_file(list_files(project.id, None, None, &state).await?),
-        };
-        // The batch endpoints are useful for resolving many projects at
-        // once, but their file records are not authoritative for dependency
-        // data. Read the selected file from its own endpoint for every node:
-        // otherwise a partially populated batch response can silently hide
-        // required/optional relations from the graph.
-        let mut file = file;
-        if let Some(chosen) = file.as_ref() {
-            let detail_url =
-                format!("{API}/mods/{}/files/{}", project.id, chosen.id);
-            match get::<Data<ApiFile>>(&detail_url, &state).await {
+        let key = (
+            mod_id,
+            file_id
+                .as_deref()
+                .and_then(|id| id.parse::<i64>().ok()),
+        );
+        let (file, dependencies) = resolved.get(&key).cloned().unwrap_or_default();
+        results.push(DependencyLayerEntry {
+            file_id: file.as_ref().map(|file| file.id.to_string()),
+            project: TreeProject {
+                project_id: project_id.clone(),
+                name: project.name.clone(),
+                slug: project.slug.clone(),
+                icon_url: project.icon_url(),
+                website_url: project.website_url(),
+                project_type: project_type_of(project.class_id),
+            },
+            project_id,
+            dependencies,
+        });
+    }
+    Ok(results)
+}
+
+/// One node of the graph: the file its relations are read from, and the
+/// projects that file needs.
+///
+/// A mod's relations come from CurseForge's own file endpoint - the batch
+/// endpoints resolve many projects at once, but their file records are not
+/// authoritative for dependency data, and a partially populated batch
+/// response can silently hide required or optional relations from the graph.
+/// A modpack's relations come from the pack's manifest, which the API does
+/// not serve at all: its file records list no dependencies for a pack, the
+/// content list lives only in the zip.
+async fn resolve_node(
+    mod_id: i64,
+    file_id: Option<i64>,
+    projects: &HashMap<i64, ApiMod>,
+    named_files: &HashMap<i64, ApiFile>,
+    state: &State,
+) -> (Option<ApiFile>, Vec<TreeDependency>) {
+    let Some(project) = projects.get(&mod_id) else {
+        return (None, Vec::new());
+    };
+    let self_id = format!("{ID_PREFIX}{mod_id}");
+    let file = file_id
+        .and_then(|id| named_files.get(&id))
+        .cloned()
+        .or_else(|| {
+            project
+                .latest_files
+                .iter()
+                .filter(|file| file.is_installable())
+                .max_by(|a, b| a.file_date.cmp(&b.file_date))
+                .cloned()
+        });
+    // CurseForge's batch /mods response does not consistently include
+    // latestFiles for every project. Without this fallback, a project
+    // silently appears as a leaf in the dependency graph even though its
+    // file endpoint lists dependencies.
+    let mut file = match file {
+        Some(file) => Some(file),
+        None => match list_files(project.id, None, None, state).await {
+            Ok(files) => pick_file(files),
+            Err(error) => {
+                tracing::warn!(
+                    project_id = project.id,
+                    %error,
+                    "Could not list CurseForge files for the dependency graph"
+                );
+                return (None, Vec::new());
+            }
+        },
+    };
+
+    let is_modpack = project_type_of(project.class_id) == "modpack";
+    if let Some(chosen) = file.as_ref() {
+        if is_modpack && chosen.dependencies.is_empty() {
+            // The manifest is the pack's own word on what it carries, down
+            // to the file id every mod is pinned to; the graph follows those
+            // pins instead of each mod's newest file.
+            let dependencies =
+                crate::api::curseforge_manifest::pack_manifest_dependencies(
+                    chosen.id,
+                    chosen.download_url.as_deref(),
+                    state,
+                )
+                .await
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|dependency| dependency.project_id != self_id)
+                .collect::<Vec<_>>();
+            if !dependencies.is_empty() {
+                return (file, dependencies);
+            }
+            // Without a manifest - no download URL, a host without ranges -
+            // the file's own record is the last word, empty as it is.
+        } else if !is_modpack {
+            let detail_url = format!("{API}/mods/{}/files/{}", project.id, chosen.id);
+            match get::<Data<ApiFile>>(&detail_url, state).await {
                 Ok(response)
                     if response.data.id == chosen.id
                         && response.data.mod_id == project.id =>
@@ -1308,41 +1410,25 @@ pub async fn get_dependency_layer(
                 }
             }
         }
-        let dependencies = file
-            .as_ref()
-            .map(|file| {
-                file.dependencies
-                    .iter()
-                    .filter_map(|dependency| {
-                        Some(TreeDependency {
-                            project_id: format!(
-                                "{ID_PREFIX}{}",
-                                dependency.mod_id
-                            ),
-                            dependency_type: dependency_type(
-                                dependency.relation_type,
-                            )?,
-                        })
-                    })
-                    .filter(|dependency| dependency.project_id != project_id)
-                    .collect()
-            })
-            .unwrap_or_default();
-        results.push(DependencyLayerEntry {
-            file_id: file.as_ref().map(|file| file.id.to_string()),
-            project: TreeProject {
-                project_id: project_id.clone(),
-                name: project.name.clone(),
-                slug: project.slug.clone(),
-                icon_url: project.icon_url(),
-                website_url: project.website_url(),
-                project_type: project_type_of(project.class_id),
-            },
-            project_id,
-            dependencies,
-        });
     }
-    Ok(results)
+
+    let dependencies = file
+        .as_ref()
+        .map(|file| {
+            file.dependencies
+                .iter()
+                .filter_map(|dependency| {
+                    Some(TreeDependency {
+                        project_id: format!("{ID_PREFIX}{}", dependency.mod_id),
+                        version_id: None,
+                        dependency_type: dependency_type(dependency.relation_type)?,
+                    })
+                })
+                .filter(|dependency| dependency.project_id != self_id)
+                .collect()
+        })
+        .unwrap_or_default();
+    (file, dependencies)
 }
 
 pub async fn get_version(

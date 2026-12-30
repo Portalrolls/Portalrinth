@@ -5120,6 +5120,24 @@
 	"servers.backups.admonition.migration-updating.description": {
 		"message": "Переустанавливается контент и настраиваются стороны его включения: сервер, игроки или обе стороны. Это может занять несколько минут."
 	},
+	"servers.backups.bulk-bar.aria-label": {
+		"message": "{count, plural, one {Действия для # выбранной резервной копии} few {Действия для # выбранных резервных копий} many {Действия для # выбранных резервных копий} other {Действия для # выбранных резервных копий}}"
+	},
+	"servers.backups.bulk-bar.deleting": {
+		"message": "Удаление {total, plural, one {# резервной копии} few {# резервных копий} many {# резервных копий} other {# резервной копии}}..."
+	},
+	"servers.backups.filtered-empty.clear-filters": {
+		"message": "Очистить фильтры"
+	},
+	"servers.backups.filtered-empty.description": {
+		"message": "Попробуйте другой фильтр или сбросьте фильтры, чтобы увидеть все резервные копии."
+	},
+	"servers.backups.filtered-empty.heading": {
+		"message": "Подходящих резервных копий нет"
+	},
+	"servers.backups.select-backup-aria": {
+		"message": "Выбрать резервную копию {name}"
+	},
 	"servers.backups.slots.auto.next-in": {
 		"message": "Следующая через {time}"
 	},
@@ -5129,8 +5147,20 @@
 	"servers.backups.slots.auto.replaces-oldest-soon": {
 		"message": "Скоро заменит самую старую копию"
 	},
+	"servers.backups.slots.limit": {
+		"message": "/ {limit, plural, one {# слот} few {# слота} many {# слотов} other {# слота}}"
+	},
 	"servers.backups.slots.manual.kept-until-deleted": {
 		"message": "Хранится до удаления вручную"
+	},
+	"servers.backups.toolbar.filter-auto": {
+		"message": "Авто"
+	},
+	"servers.backups.toolbar.filter-manual": {
+		"message": "Ручные"
+	},
+	"servers.backups.toolbar.select-all": {
+		"message": "Выбрать всё"
 	},
 	"servers.busy.migrating": {
 		"message": "Обновление контента сервера"
@@ -5230,6 +5260,21 @@
 	},
 	"servers.manage.header.server-settings": {
 		"message": "Настройки сервера"
+	},
+	"servers.manage.local.actions-label": {
+		"message": "Действия сервера"
+	},
+	"servers.manage.local.delete.button": {
+		"message": "Удалить сервер"
+	},
+	"servers.manage.local.delete.confirm": {
+		"message": "Точно удалить «{name}» без возможности восстановления вместе со всеми файлами и резервными копиями на этом компьютере?"
+	},
+	"servers.manage.local.delete.title": {
+		"message": "Удаление сервера"
+	},
+	"servers.manage.local.open-folder.button": {
+		"message": "Открыть папку"
 	},
 	"servers.manage.shared-servers-title": {
 		"message": "Совместные серверы"

@@ -405,9 +405,13 @@ const ctx = injectFileManager()
 const filePicker = injectFilePicker(null)
 
 const editorComponent = shallowRef<Component | null>(null)
-import('vue3-ace-editor').then(async (mod) => {
+// The shared AceEditor, not vue3-ace-editor's VAceEditor: that one takes its
+// value through a `value` prop (so a plain v-model leaves the editor blank
+// forever) and its own copy of ace-builds, which the modrinth theme is not
+// registered with — a white textmate editor on every dark theme.
+import('#ui/components/base/AceEditor.vue').then(async (mod) => {
 	await Promise.all([import('#ui/utils/ace-theme'), import('#ui/utils/ace-mode-log.ts')])
-	editorComponent.value = mod.VAceEditor
+	editorComponent.value = mod.default
 })
 
 const items = computed(() => ctx.items.value)

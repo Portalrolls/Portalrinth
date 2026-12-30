@@ -369,10 +369,13 @@ export interface CurseforgeDependencyNode {
 	project_type: string
 }
 
-/** One edge of the tree, as Modrinth names the relation between two projects. */
+/** One edge of the tree, as Modrinth names the relation between two projects.
+ * `version_id` names the exact file the edge points at, when the source of
+ * the edge pinned one - a pack manifest does for every mod it carries. */
 export interface CurseforgeTreeDependency {
 	project_id: string
 	dependency_type: 'required' | 'optional' | 'incompatible' | 'embedded'
+	version_id?: string | null
 }
 
 /** One layer's answer for a project: itself, the file that was read, its needs. */

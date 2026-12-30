@@ -9,6 +9,7 @@ pub mod crash_culprits;
 pub mod crash_win_events;
 pub mod curseforge_blocked;
 pub mod curseforge_browse;
+pub mod curseforge_manifest;
 pub mod curseforge_metadata;
 pub mod curseforge_search;
 pub mod debug_info;

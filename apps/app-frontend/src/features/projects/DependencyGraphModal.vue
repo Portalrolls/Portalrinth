@@ -359,6 +359,9 @@ const hiddenTypes = ref(new Set<DepType>())
 const activeVersionId = ref<string | undefined>(undefined)
 let initRunId = 0
 
+/** How far the walk chases dependencies before it stops expanding. */
+const MAX_GRAPH_NODES = 2000
+
 const {
 	nodes,
 	edges,
@@ -671,6 +674,16 @@ async function initGraph() {
 			const unexpandedDependencies = dependencyTargets.filter(
 				(dependency) => !expandedProjectIds.has(dependency.project_id),
 			)
+			// A big CurseForge pack carries hundreds of mods, and a
+			// modpack's own dependencies are every one of them; a
+			// runaway walk past that is seconds of fetching for a
+			// graph no one can read. The pack itself is always drawn
+			// in full - only its dependencies' own dependencies stop
+			// being chased beyond this.
+			if (nodes.value.length >= MAX_GRAPH_NODES) {
+				console.warn(`[Noctrinth] Dependency graph stopped expanding at ${MAX_GRAPH_NODES} nodes`)
+				break
+			}
 
 			const discovered = expandedProjectIds.size + unexpandedDependencies.length
 			loadingProgress.value = Math.max(

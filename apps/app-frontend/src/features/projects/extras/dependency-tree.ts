@@ -121,10 +121,17 @@ function curseforgeProjectOf(node: CurseforgeDependencyNode): Labrinth.Projects.
 }
 
 function curseforgeDepsOf(
-	dependencies: { project_id: string; dependency_type: RawDep['dependency_type'] }[],
+	dependencies: {
+		project_id: string
+		version_id?: string | null
+		dependency_type: RawDep['dependency_type']
+	}[],
 ): RawDep[] {
 	return dependencies.map((dependency) => ({
 		project_id: dependency.project_id,
+		// A pack manifest pins the exact file it carries a mod at;
+		// the tree resolves that pin instead of the newest file.
+		version_id: dependency.version_id ?? undefined,
 		dependency_type: dependency.dependency_type,
 	}))
 }

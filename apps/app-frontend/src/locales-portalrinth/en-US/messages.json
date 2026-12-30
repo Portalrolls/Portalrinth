@@ -5545,6 +5545,24 @@
 	"portalrinth.settings.accent-places.server": {
 		"message": "Server control buttons (restart and stop)"
 	},
+	"portalrinth.local-server.create": {
+		"message": "Create server"
+	},
+	"portalrinth.local-server.description": {
+		"message": "Run your own Minecraft Java server on this computer — no hosting subscription required."
+	},
+	"portalrinth.local-server.free": {
+		"message": "FREE"
+	},
+	"portalrinth.local-server.title": {
+		"message": "Free server on this PC"
+	},
+	"portalrinth.local-server.wip": {
+		"message": "This feature is still being improved. Some options are not available yet."
+	},
+	"portalrinth.local-server.wip-badge": {
+		"message": "WIP"
+	},
 	"app.server-hosting.content.tab-installed": {
 		"message": "Installed"
 	},

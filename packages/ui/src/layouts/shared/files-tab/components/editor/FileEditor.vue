@@ -1,7 +1,7 @@
 <template>
 	<div
 		ref="editorContainer"
-		class="relative flex flex-col overflow-hidden rounded-[20px] border border-surface-4 shadow-sm"
+		class="relative flex flex-col overflow-hidden border border-surface-4 shadow-sm"
 	>
 		<EditorFindReplace
 			ref="findReplaceRef"
@@ -24,13 +24,13 @@
 			:lang="editorLanguage"
 			:readonly="isEditorReadOnly"
 			:style="{ height: editorHeight, fontSize: '0.875rem' }"
-			class="ace-modrinth rounded-[20px]"
+			class="ace-modrinth"
 			@init="onEditorInit"
 		/>
 		<FileImageViewer v-else-if="isEditingImage && imagePreview" :image-blob="imagePreview" />
 		<div
 			v-else-if="isLoading || !props.editorComponent"
-			class="flex items-center justify-center rounded-[20px] bg-bg-raised"
+			class="flex items-center justify-center bg-bg-raised"
 			:style="{ height: editorHeight }"
 		>
 			<SpinnerIcon class="h-8 w-8 animate-spin text-secondary" />
