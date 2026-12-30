@@ -535,7 +535,8 @@ mod tests {
             put_u32(&mut out, name.len() as u32);
             put_u16(&mut out, name.len() as u16);
             put_u16(&mut out, 0); // extra length
-            out.extend_from_slice(name.as_bytes());
+            out.extend_from_slice(name.as_bytes()); // the name...
+            out.extend_from_slice(name.as_bytes()); // ...and the content behind it
         }
         let cd_offset = out.len() as u32;
         for (index, name) in [first, second].iter().enumerate() {
