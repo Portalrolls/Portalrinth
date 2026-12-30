@@ -325,13 +325,16 @@ impl<'a> RangeReader<'a> {
         let end = (offset + len).min(self.total) - 1;
         let expected = (end - offset + 1) as usize;
         let body = fetch_range(self.url, offset, end, self.state).await?;
-        if body.len() > expected {
-            // The server answered with the whole file instead of the window;
-            // offsets into it still hold, so nothing else needs fetching.
-            self.full = Some(body.clone());
-            return self.read_at(offset, len).await;
+        if body.len() <= expected {
+            return Ok(body);
         }
-        Ok(body)
+        // The server answered with the whole file instead of the window;
+        // offsets into it still hold, so nothing else needs fetching.
+        self.full = Some(body);
+        let full = self.full.as_ref().expect("the body was just stored");
+        let from = offset.min(full.len() as u64) as usize;
+        let until = (offset + len).min(full.len() as u64) as usize;
+        Ok(full.slice(from..until))
     }
 }
 

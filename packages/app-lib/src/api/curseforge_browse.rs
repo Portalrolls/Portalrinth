@@ -1269,9 +1269,14 @@ pub async fn get_dependency_layer(
     > = futures::stream::iter(resolution_keys)
         .map(|(mod_id, file_id)| {
             let state = state.clone();
+            // The maps are borrowed into the future rather than moved: an
+            // `async move` that named them directly would take the maps out
+            // of this function on the stream's first item.
+            let projects = &projects;
+            let named_files = &named_files;
             async move {
                 let outcome =
-                    resolve_node(mod_id, file_id, &projects, &named_files, &state).await;
+                    resolve_node(mod_id, file_id, projects, named_files, &state).await;
                 ((mod_id, file_id), outcome)
             }
         })
