@@ -275,7 +275,13 @@ html.pr-loop-anim
 	opacity: 0.72;
 }
 
-html.pr-loop-anim :is(a[href], button, [role='tab'], [role='menuitem']):not(:disabled):hover {
+/*
+ * Триггеры выпадающих списков (Combobox) помечены data-pr-static: рост кнопки
+ * двигает её текст (название выбранного ядра в создании сборки подпрыгивает),
+ * поэтому они исключены из увеличения при наведении.
+ */
+html.pr-loop-anim
+	:is(a[href], button, [role='tab'], [role='menuitem']):not([data-pr-static]):not(:disabled):hover {
 	scale: 1.06;
 }
 

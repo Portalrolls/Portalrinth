@@ -94,6 +94,11 @@ const messages = defineMessages({
 		id: 'servers.setup.onboarding.local.welcome.title',
 		defaultMessage: 'Set up your local server',
 	},
+	localWelcomeDescription: {
+		id: 'servers.setup.onboarding.local.welcome.description',
+		defaultMessage:
+			'Host a Minecraft server right on your PC. Follow these steps to pick your software and start playing.',
+	},
 	welcomeDescription: {
 		id: 'servers.setup.onboarding.welcome.description',
 		defaultMessage: "Your server is ready. Here's what you need to do to start playing!",
@@ -132,6 +137,15 @@ const messages = defineMessages({
 		id: 'servers.setup.onboarding.step.invite-friends.description',
 		defaultMessage:
 			'Invite friends to your server with a link and let them join in one click from the Modrinth App.',
+	},
+	localPlayTitle: {
+		id: 'servers.setup.onboarding.local.step.play.title',
+		defaultMessage: 'Play locally or with friends',
+	},
+	localPlayDescription: {
+		id: 'servers.setup.onboarding.local.step.play.description',
+		defaultMessage:
+			'Join directly from your library, share over your local network (LAN), or enable UPnP in Network settings.',
 	},
 })
 

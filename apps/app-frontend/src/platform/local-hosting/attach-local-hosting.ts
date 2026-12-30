@@ -148,6 +148,12 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 	s0.get = async (serverId: string) => {
 		if (!isLocalServerId(serverId)) return origS0Get(serverId)
 		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server status')
+		// A vanished server (missing on disk / plugin restarted with a cleared
+		// registry) must surface as a query error card, not as a TypeError from
+		// the mapper while the page shows an endless blank.
+		if (!status?.config) {
+			throw new Error(`[local-server] server ${serverId} does not exist on this PC`)
+		}
 		return toArchonServerV0(status)
 	}
 

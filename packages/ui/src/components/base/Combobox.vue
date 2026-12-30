@@ -68,6 +68,7 @@
 		<!-- Standard mode: button trigger -->
 		<ButtonFrame
 			v-else
+			data-pr-static
 			:id="triggerId"
 			ref="triggerRef"
 			as="button"

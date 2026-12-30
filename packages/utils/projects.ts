@@ -86,8 +86,10 @@ export function getVersionGroupsForDisplay(
 	gameVersions: string[],
 	allGameVersions: GameVersionTag[],
 ): VersionDisplayGroup[] {
-	const inputVersions = gameVersions.slice()
-	const allVersions = allGameVersions.slice()
+	// A caller that missed passing the tags (or a failed tags request) must not
+	// take the whole versions page down with a TypeError.
+	const inputVersions = Array.isArray(gameVersions) ? gameVersions.slice() : []
+	const allVersions = Array.isArray(allGameVersions) ? allGameVersions.slice() : []
 	const versionTags = new Map(allVersions.map((version) => [version.version, version]))
 
 	const allSnapshots = allVersions.filter((version) => version.version_type === 'snapshot')

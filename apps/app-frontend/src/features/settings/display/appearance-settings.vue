@@ -54,7 +54,6 @@ import {
 import { loopAnimation, setLoopAnimation } from '@/composables/use-loop-animation'
 import { type ColorTheme, isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { injectAppSettingsModal } from '@/features/settings/app-settings-modal/context'
-import LiquidGlassSettings from '@/features/settings/display/LiquidGlassSettings.vue'
 import PortalrinthBackgroundSettings from '@/features/settings/display/PortalrinthBackgroundSettings.vue'
 import PortalrinthComponentLayouts from '@/features/settings/display/PortalrinthComponentLayouts.vue'
 import type { ThemeAccent } from '@/helpers/portalrinth-themes'
@@ -798,7 +797,6 @@ provideAppearanceSettings({
 				/>
 			</div>
 		</div>
-		<LiquidGlassSettings />
 		<div class="mt-3 flex items-center justify-between gap-4">
 			<div class="min-w-0">
 				<h3 id="loop-animation-label" class="m-0 text-lg font-semibold text-contrast">

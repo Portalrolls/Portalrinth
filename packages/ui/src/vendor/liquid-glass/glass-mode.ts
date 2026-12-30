@@ -148,7 +148,10 @@ export const liquidGlassSupported = (() => {
 	}
 })()
 export const liquidGlassWebGLActive = ref(liquidGlassSupported)
-export const liquidGlassActive = computed(() => liquidGlassEnabled.value)
+// Liquid Glass has been removed from the settings UI; a value left in the
+// webview's localStorage from earlier builds must not keep the effect on
+// with no way to turn it off, so the active flag is pinned to false.
+export const liquidGlassActive = computed(() => false)
 export function initLiquidGlass(): void {
 	liquidGlassEnabled.value = readStored()
 	liquidGlassShape.value = readShape()

@@ -267,6 +267,8 @@
 					:installed="installed"
 					:installing="installing"
 					:installed-version="installedVersion"
+					:loader-tags="route.name === 'Versions' ? allLoaders : undefined"
+					:game-version-tags="route.name === 'Versions' ? allGameVersions : undefined"
 				/>
 			</template>
 			<template v-else>{{ formatMessage(messages.loadError) }}</template>

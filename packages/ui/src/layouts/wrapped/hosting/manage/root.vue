@@ -221,6 +221,13 @@
 				:site-url="siteUrl ?? 'https://modrinth.com'"
 			/>
 
+			<ServerOnboardingModal
+				v-if="hostingOnboardingFlow"
+				browse-path="/browse/modpack"
+				:navigate="(to) => router.push(to)"
+				:page-ready="onboardingPageReady"
+			/>
+
 			<template v-if="!isOnboarding">
 				<div
 					class="server-stagger-item transition-[margin] ease-in-out motion-reduce:transition-none"
@@ -401,7 +408,12 @@ import ServerPanelAdmonitions from '#ui/components/servers/admonitions/ServerPan
 import ServerIcon from '#ui/components/servers/icons/ServerIcon.vue'
 import LiftSuspensionModal from '#ui/components/servers/LiftSuspensionModal.vue'
 import MedalServerCountdown from '#ui/components/servers/marketing/MedalServerCountdown.vue'
-import { injectServerOnboardingFlow } from '#ui/components/servers/onboarding/context'
+import {
+	createServerOnboardingFlow,
+	injectServerOnboardingFlow,
+	provideServerOnboardingFlow,
+} from '#ui/components/servers/onboarding/context'
+import ServerOnboardingModal from '#ui/components/servers/onboarding/index.vue'
 import ServerPlayMigrationModal from '#ui/components/servers/play-migration/ServerPlayMigrationModal.vue'
 import {
 	PanelServerActionButton,
@@ -533,7 +545,22 @@ const browseHeading = computed(() =>
 const queryClient = useQueryClient()
 const route = useRoute()
 const router = useRouter()
-const onboardingFlow = injectServerOnboardingFlow(null)
+// The upstream Nuxt pages layer provides the server onboarding flow; the
+// Tauri app never did. Without a host, ANY server whose intro is still
+// pending — i.e. every freshly created local shell — crashed this whole
+// layout with "Injection serverOnboardingFlow not found" and the page
+// rendered nothing but the breadcrumb. Host the flow here when no ancestor
+// provided one, and mount the onboarding modal for it in the template.
+const injectedOnboardingFlow = injectServerOnboardingFlow(null)
+const hostingOnboardingFlow = injectedOnboardingFlow === null
+const onboardingFlow = injectedOnboardingFlow ?? createServerOnboardingFlow()
+if (hostingOnboardingFlow) {
+	provideServerOnboardingFlow(onboardingFlow)
+}
+// The panel's "Setup server" button navigates to the overview route and waits
+// for the page to be visible before resolving; the manage route path is the
+// page itself, so being on it means the page is ready.
+const onboardingPageReady = computed(() => route.path === `/hosting/manage/${props.serverId}`)
 const debug = useDebugLogger('ServerManage')
 
 const isReconnecting = ref(false)
