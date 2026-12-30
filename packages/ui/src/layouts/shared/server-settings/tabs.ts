@@ -1,6 +1,7 @@
 import type { Archon } from '@modrinth/api-client'
 import {
 	CardIcon,
+	DatabaseBackupIcon,
 	ListIcon,
 	ModrinthIcon,
 	SettingsIcon,

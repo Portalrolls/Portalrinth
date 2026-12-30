@@ -11,6 +11,7 @@
 		:closable="true"
 		:close-on-click-outside="closeOnClickOutside"
 		:width="resolvedMaxWidth"
+		:animate-resize="animateResize"
 		:fade="fade"
 		:hide-header="resolveCtxFn(currentStage.hideHeader, context)"
 		:merge-header="resolveCtxFn(currentStage.mergeHeader, context)"
@@ -190,11 +191,14 @@ const props = withDefaults(
 		closeOnClickOutside?: boolean
 		animateStages?: boolean
 		disableClose?: boolean
+		/** Whether to animate the panel height when the content size changes. */
+		animateResize?: boolean
 	}>(),
 	{
 		closeOnClickOutside: true,
 		animateStages: false,
 		disableClose: false,
+		animateResize: true,
 	},
 )
 

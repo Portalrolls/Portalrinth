@@ -5,6 +5,7 @@
 		:context="ctx"
 		:fade="fade"
 		:animate-stages="type === 'server-onboarding'"
+		:animate-resize="false"
 		:disable-close="ctx.loading.value"
 		disable-progress
 		@hide="handleHide"
