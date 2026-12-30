@@ -2,10 +2,14 @@
 	<div class="mx-auto flex w-fit max-w-[500px] shrink-0 flex-col items-start gap-4">
 		<div class="flex flex-col gap-2 w-full">
 			<h2 class="m-0 text-2xl font-semibold text-contrast">
-				{{ formatMessage(messages.welcomeTitle) }}
+				{{ formatMessage(isLocalServer ? messages.localWelcomeTitle : messages.welcomeTitle) }}
 			</h2>
 			<p class="m-0 text-base text-secondary">
-				{{ formatMessage(messages.welcomeDescription) }}
+				{{
+					formatMessage(
+						isLocalServer ? messages.localWelcomeDescription : messages.welcomeDescription,
+					)
+				}}
 			</p>
 		</div>
 
@@ -75,6 +79,7 @@ const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
 const { canSetup, permissionDeniedMessage } = useServerPermissions()
 const { serverId, worldId } = injectModrinthServerContext()
+const isLocalServer = computed(() => serverId.startsWith('local-'))
 const flow = injectServerOnboardingFlow()
 const route = useRoute()
 const router = useRouter()
@@ -84,6 +89,10 @@ const messages = defineMessages({
 	welcomeTitle: {
 		id: 'servers.setup.onboarding.welcome.title',
 		defaultMessage: 'Welcome to Modrinth Hosting',
+	},
+	localWelcomeTitle: {
+		id: 'servers.setup.onboarding.local.welcome.title',
+		defaultMessage: 'Set up your local server',
 	},
 	welcomeDescription: {
 		id: 'servers.setup.onboarding.welcome.description',
@@ -164,8 +173,12 @@ const steps = computed(() => [
 	},
 	{
 		icon: UsersIcon,
-		title: formatMessage(messages.inviteFriendsTitle),
-		description: formatMessage(messages.inviteFriendsDescription),
+		title: formatMessage(
+			isLocalServer.value ? messages.localPlayTitle : messages.inviteFriendsTitle,
+		),
+		description: formatMessage(
+			isLocalServer.value ? messages.localPlayDescription : messages.inviteFriendsDescription,
+		),
 	},
 ])
 </script>

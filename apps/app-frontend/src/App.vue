@@ -1,6 +1,5 @@
 <script setup>
 import '@/helpers/ai-launcher-tools'
-import '@/helpers/ai-messenger-tools'
 import '@/helpers/ai-image-edit'
 import '@/helpers/ai-portalus-tools'
 import '@/helpers/ai-super-tools'
@@ -17,17 +16,13 @@ import {
 	LibraryIcon,
 	LogInIcon,
 	LogOutIcon,
-	MessagesSquareIcon,
-	NewspaperIcon,
 	OrganizationIcon,
 	PlayIcon,
 	PlugIcon,
 	PlusIcon,
-	RadioTowerIcon,
 	RefreshCwIcon,
 	ReportIcon,
 	ServerIcon,
-	ServerStackIcon,
 	SettingsIcon,
 	ShirtIcon,
 	SparklesIcon,
@@ -46,11 +41,11 @@ import {
 	commonSettingsMessages,
 	ContentInstallModal,
 	ContentUpdaterModal,
-	ContextMenu,
 	CreationFlowModal,
 	defineMessages,
 	I18nDebugPanel,
 	IconButton,
+	isSeasonalAppearanceTheme,
 	LoadingBar,
 	NotificationPanel,
 	PopupNotificationPanel,
@@ -84,7 +79,6 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { type } from '@tauri-apps/plugin-os'
 import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
-import { useStorage } from '@vueuse/core'
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
@@ -101,7 +95,6 @@ import AddServerToInstanceModal from '@/components/ui/install_flow/AddServerToIn
 import UnknownPackWarningModal from '@/components/ui/install_flow/UnknownPackWarningModal.vue'
 import IconEditorModal from '@/components/ui/instance_settings/InstanceIconEditorModal.vue'
 import MediaViewerHost from '@/components/ui/media-viewer/MediaViewerHost.vue'
-import MessengerHost from '@/components/ui/messenger/MessengerHost.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftRequiredModal from '@/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue'
 import InstallToPlayModal from '@/components/ui/modal/InstallToPlayModal.vue'
@@ -188,7 +181,6 @@ import {
 	setPluginLaunchAccountProvider,
 	setPluginNotificationHandler,
 } from '@/helpers/noctrinth-plugins'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 import { initBackgroundShades, loadBackground } from '@/helpers/portalrinth-background'
 import { startDesignWatcher } from '@/helpers/portalrinth-design'
 import { handleHotkeyKeyEvent, registerHotkeyHandler } from '@/helpers/portalrinth-hotkeys'
@@ -295,14 +287,6 @@ const quickInstances = useQuickInstanceLimit()
 const router = useRouter()
 router.beforeEach((to) => {
 	if (to.path.startsWith('/ai') && !aiSettings.value.enabled) return '/'
-	const publicHosting = to.path.startsWith('/hosting/manage')
-	const adminOnly =
-		to.path === '/news' ||
-		to.path.startsWith('/messenger') ||
-		to.path === '/lan' ||
-		(to.path.startsWith('/hosting') && !publicHosting) ||
-		to.path.startsWith('/server-hosting')
-	if (adminOnly && !adminSectionsEnabled.value) return '/'
 	return true
 })
 watch(
@@ -909,33 +893,9 @@ const messages = defineMessages({
 		id: 'app.nav.ai',
 		defaultMessage: 'AI assistant',
 	},
-	lan: {
-		id: 'app.nav.lan',
-		defaultMessage: 'LAN',
-	},
-	lanFree: {
-		id: 'app.nav.lan-free',
-		defaultMessage: 'LAN',
-	},
-	hostingPaid: {
-		id: 'app.nav.hosting-paid',
-		defaultMessage: 'Modrinth Hosting',
-	},
-	news: {
-		id: 'app.nav.news',
-		defaultMessage: 'News',
-	},
-	messenger: {
-		id: 'app.nav.messenger',
-		defaultMessage: 'MC Messenger',
-	},
 	hostingTab: {
 		id: 'app.nav.modrinth-hosting',
 		defaultMessage: 'Modrinth Hosting',
-	},
-	serverHosting: {
-		id: 'app.nav.server-hosting',
-		defaultMessage: 'Server Hosting',
 	},
 	screenshots: {
 		id: 'app.nav.screenshots',
@@ -1127,7 +1087,15 @@ async function setupApp() {
 
 	// Before anything else that waits: the window opens once the splash is in
 	// these colours, rather than in whatever the last session left cached.
-	appTheme.preferred = theme
+	// Frost and Holiday are local-only picks: older builds previewed them
+	// without writing them, so the settings file can lag behind the webview's
+	// choice. A seasonal pick on this device wins and is written through,
+	// instead of the file silently reverting the theme seconds after boot.
+	if (isSeasonalAppearanceTheme(appTheme.preferred) && !isSeasonalAppearanceTheme(theme)) {
+		void setSettings({ ...(await getSettings()), theme: appTheme.preferred }).catch(() => {})
+	} else {
+		appTheme.preferred = theme
+	}
 	showAccent(accent_preset, accent_tint_background, accent_custom_color)
 	setInterfaceFont(interface_font)
 	markThemeSettled()
@@ -1465,14 +1433,24 @@ watch(
 				const behavior = preferences.behavior
 				let settingsChanged = false
 
-				if (appTheme.syncAcrossDevices && appTheme.preferred !== selectedTheme) {
+				// Seasonal themes never travel with the account: a Frost/Holiday pick
+				// stays until the player picks something else themselves.
+				if (
+					appTheme.syncAcrossDevices &&
+					!isSeasonalAppearanceTheme(appTheme.preferred) &&
+					appTheme.preferred !== selectedTheme
+				) {
 					appTheme.preferred = selectedTheme
 				}
 				if (i18n.global.locale.value !== locale) {
 					await setLocale(locale)
 				}
 
-				if (appTheme.syncAcrossDevices && settings.theme !== selectedTheme) {
+				if (
+					appTheme.syncAcrossDevices &&
+					settings.theme !== selectedTheme &&
+					!isSeasonalAppearanceTheme(settings.theme)
+				) {
 					settings.theme = selectedTheme
 					settingsChanged = true
 				}
@@ -1703,6 +1681,9 @@ const isSwitchingAccount = ref(false)
 async function persistAppearanceTheme(appearance) {
 	const selectedTheme = appearance.auto ? 'system' : appearance.theme
 	appTheme.applyAccountAppearance(appearance)
+	// Seasonal themes are local-only: the account's appearance must not
+	// overwrite a Frost/Holiday pick on this device.
+	if (isSeasonalAppearanceTheme(appTheme.preferred)) return
 	const settings = await getSettings()
 	if (settings.theme !== selectedTheme) {
 		settings.theme = selectedTheme
@@ -2877,54 +2858,6 @@ function handleContextMenu(event) {
 	event.preventDefault()
 }
 
-// Какая вкладка открывается кнопкой сети слева: LAN, Modrinth Hosting или
-// Server Hosting (свой сервер на этом ПК). Режим запоминается; правый клик
-// предлагает все варианты — вкладка, тултип и иконка следуют за выбранным.
-const netMode = useStorage('portalrinth-net-mode', 'lan')
-const NET_TARGETS = { lan: '/lan', hosting: '/hosting/manage/', server: '/server-hosting' }
-// Non-admin accounts get the existing network button as Modrinth Hosting,
-// regardless of the last admin-only LAN/server choice saved on this device.
-const visibleNetMode = computed(() => (adminSectionsEnabled.value ? netMode.value : 'hosting'))
-const netTarget = computed(() => NET_TARGETS[visibleNetMode.value] ?? NET_TARGETS.hosting)
-const netPrefix = computed(() =>
-	visibleNetMode.value === 'hosting'
-		? '/hosting'
-		: visibleNetMode.value === 'server'
-			? '/server-hosting'
-			: null,
-)
-function switchNetMode(mode) {
-	netMode.value = mode
-	void router.push(NET_TARGETS[mode] ?? '/lan')
-}
-const lanMenu = ref()
-
-function openLanMenu(event) {
-	lanMenu.value?.open(event, [
-		{
-			id: 'lan',
-			label: formatMessage(messages.lanFree),
-			icon: RadioTowerIcon,
-			tone: netMode.value === 'lan' ? 'brand' : 'default',
-			action: () => switchNetMode('lan'),
-		},
-		{
-			id: 'hosting',
-			label: formatMessage(messages.hostingPaid),
-			icon: ServerIcon,
-			tone: netMode.value === 'hosting' ? 'brand' : 'default',
-			action: () => switchNetMode('hosting'),
-		},
-		{
-			id: 'server-hosting',
-			label: formatMessage(messages.serverHosting),
-			icon: ServerStackIcon,
-			tone: netMode.value === 'server' ? 'brand' : 'default',
-			action: () => switchNetMode('server'),
-		},
-	])
-}
-
 provideAppUpdateDownloadProgress(appUpdateDownload)
 </script>
 
@@ -3056,43 +2989,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				<SparklesIcon />
 			</NavButton>
 			<NavButton
-				v-if="adminSectionsEnabled"
-				v-tooltip.right="formatMessage(messages.news)"
-				to="/news"
-				:is-primary="(r) => r.path === '/news'"
-				:is-subpage="(r) => r.path.startsWith('/news')"
+				v-tooltip.right="formatMessage(messages.hostingTab)"
+				to="/hosting/manage/"
+				:is-primary="(r) => r.path === '/hosting/manage/'"
+				:is-subpage="(r) => r.path.startsWith('/hosting')"
 			>
-				<NewspaperIcon />
+				<ServerIcon />
 			</NavButton>
-			<NavButton
-				v-if="adminSectionsEnabled"
-				v-tooltip.right="formatMessage(messages.messenger)"
-				to="/messenger"
-				:is-primary="(r) => r.path === '/messenger'"
-				:is-subpage="(r) => r.path.startsWith('/messenger')"
-			>
-				<MessagesSquareIcon />
-			</NavButton>
-			<NavButton
-				v-tooltip.right="
-					formatMessage(
-						visibleNetMode === 'hosting'
-							? messages.hostingTab
-							: visibleNetMode === 'server'
-								? messages.serverHosting
-								: messages.lan,
-					)
-				"
-				:to="netTarget"
-				:is-primary="(r) => r.path === netTarget"
-				:is-subpage="(r) => !!netPrefix && r.path.startsWith(netPrefix)"
-				@contextmenu.prevent.stop="adminSectionsEnabled ? openLanMenu($event) : undefined"
-			>
-				<ServerIcon v-if="visibleNetMode === 'hosting'" />
-				<ServerStackIcon v-else-if="visibleNetMode === 'server'" />
-				<RadioTowerIcon v-else />
-			</NavButton>
-			<ContextMenu v-if="adminSectionsEnabled" ref="lanMenu" :label="formatMessage(messages.lan)" />
 			<NavButton
 				v-for="entry in pluginNavPages"
 				:key="`${entry.pluginId}/${entry.pageId}`"
@@ -3287,7 +3190,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		/>
 	</div>
 	<I18nDebugPanel />
-	<MessengerHost />
 	<NotificationPanel :has-sidebar="sidebarVisible" :sidebar-width="sidebarOccupiedWidth" />
 	<PopupNotificationPanel :has-sidebar="sidebarVisible" />
 	<ErrorModal ref="errorModal" />

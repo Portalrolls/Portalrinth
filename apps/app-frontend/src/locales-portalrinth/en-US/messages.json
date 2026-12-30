@@ -707,9 +707,6 @@
 	"app.minecraft-auth-error.xsts-authorize.what": {
 		"message": "Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Portalrinth recognizes."
 	},
-	"app.nav.lan": {
-		"message": "LAN"
-	},
 	"app.notifications.accept": {
 		"message": "Accept"
 	},
@@ -2349,12 +2346,6 @@
 	"app.skin-browse.arm-slim": {
 		"message": "Slim"
 	},
-	"app.nav.hosting-paid": {
-		"message": "Modrinth Hosting"
-	},
-	"app.nav.lan-free": {
-		"message": "LAN"
-	},
 	"app.ai.effort": {
 		"message": "Reasoning effort"
 	},
@@ -3485,12 +3476,6 @@
 	},
 	"app.project.load-error.retry": {
 		"message": "Try again"
-	},
-	"app.nav.news": {
-		"message": "News"
-	},
-	"app.nav.messenger": {
-		"message": "MC Messenger"
 	},
 	"app.news.heading": {
 		"message": "News"
@@ -5168,9 +5153,6 @@
 	},
 	"app.news.whoToRead": {
 		"message": "Who to follow"
-	},
-	"app.ai.catalog.note.pixi": {
-		"message": "The Pixi agent from Undefined Client: Lite, Pro, Ultra and Flash. No key needed — sign-in uses the Microsoft or Ely.by account selected in the launcher."
 	},
 	"app.ai.picker.picked": {
 		"message": "Selected"

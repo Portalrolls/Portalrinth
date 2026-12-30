@@ -80,15 +80,6 @@ export const settingsFields = [
 		},
 		terms: 'хостинг панель скрыть убрать',
 	},
-	{
-		anchor: 'sidebar-news',
-		tabId: 'app.settings.tabs.features',
-		label: {
-			id: 'noctrinth.settings.appearance.show-sidebar-news',
-			defaultMessage: 'Show news in the sidebar',
-		},
-		terms: 'новости панель скрыть убрать',
-	},
 ] as const
 
 export type SettingsField = (typeof settingsFields)[number]

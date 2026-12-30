@@ -182,7 +182,7 @@ watch(
 )
 
 const serverIcon = useCachedServerIcon(() =>
-	auth.user.value && !isLocalServer.value ? breadcrumbServerId.value : '',
+	auth.user.value || isLocalServer.value ? breadcrumbServerId.value : '',
 )
 const hostingBreadcrumb = useRootBreadcrumb({
 	slot: 'root',

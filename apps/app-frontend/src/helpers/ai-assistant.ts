@@ -62,8 +62,6 @@ import {
 	install_project_with_dependencies,
 } from './instance'
 import { labySkinTags, labySkinVariant, searchLabySkins, vzgeBodyUrl } from './laby-skins'
-import { callPixi, PIXI_MODELS } from './pixi-agent'
-import { adminSectionsEnabled } from './portal-admin-activation'
 import { addMusicFromUrl } from './portalrinth-audio'
 import { setBackgroundFromPath } from './portalrinth-background'
 import { translateText } from './portalrinth-translate'
@@ -109,20 +107,6 @@ export interface AiProvider {
  * wire.
  */
 export const AI_PROVIDERS: AiProvider[] = [
-	{
-		id: 'pixi',
-		label: 'Pixi Agent',
-		baseUrl: 'https://uprojects.site/client/api/ai/chat/stream',
-		needsKey: false,
-		models: PIXI_MODELS.map((model) => ({
-			id: model.id,
-			label: `${model.family} ${model.tier}`,
-		})),
-		note: 'Агент Pixi из Undefined Client: Lite, Pro, Ultra и Flash. Ключ не нужен — вход через аккаунт Microsoft или Ely.by, выбранный в лаунчере.',
-		fromRussia: true,
-		visionModel: 'pixi-2.0-lite',
-		visionModels: PIXI_MODELS.filter((model) => model.vision).map((model) => model.id),
-	},
 	{
 		id: 'zai',
 		label: 'Z.AI (GLM)',
@@ -515,7 +499,6 @@ export function imageProviderById(id: string): AiImageProvider | undefined {
 }
 
 export function providerById(id: string): AiProvider | undefined {
-	if (id === 'pixi' && !adminSectionsEnabled.value) return undefined
 	return AI_PROVIDERS.find((provider) => provider.id === id)
 }
 
@@ -1458,7 +1441,7 @@ export const AI_LAUNCHER_HINT = [
 	'Живой клиент (игра уже запущена): текстуры и шейдеры меняются НА МЕСТЕ — распакуй пак (<<instance_unpack|сборка::путь>>), поправь/добавь файлы, собери (<<sandbox_pack|…>>) и поставь поверх (<<install_to_instance|файл::тип>>); затем скажи игроку ОДНОЙ строкой, что нажать: ресурс-пак — F3+T прямо в игре (без перезапуска), шейдер — заново выбрать пак в настройках шейдеров (Iris/Oculus), конфиги и моды — только после перезапуска игры. Горячей перезагрузки модов не существует — не обещай её',
 	'- <<open_settings|>> — открыть настройки лаунчера',
 	'Установка контента: launcher_install ставит ТОЛЬКО версию под Minecraft и ядро сборки, сама подтягивает зависимости (как кнопка «Установить» в лаунчере). Id с Modrinth — как есть, с CurseForge — cf:ID (их даёт launcher_search_mods). Если ответ «НЕ установлено» — мод не вышел под эту версию: честно скажи и предложи аналог; НИКОГДА не пиши «установил», если инструмент ответил ошибкой. После установки проверь <<instance_mods|сборка>> — файл должен быть в списке; ответ «пока НЕ появился» — повтори установку. Свежесозданная сборка готовится не мгновенно: create_instance ответил «ещё создаётся» — дождись готовности и только потом ставь контент, сразу после создания ставить бесполезно.',
-	'Сервер/LAN — думай логично, что к чему относится. «Открыть мир для сети», «игра по сети», «сервер мир», «лан», «друг заходит в мой мир» — это LAN (бесплатно): 1) <<launch_instance|сборка>>; 2) в игре Esc → «Открыть для сети» — ЭТО КЛИКАЕТ ИГРОК: ты не можешь нажимать внутри запущенной игры, честно скажи одной строкой, куда нажать, и подожди, пока игрок откроет мир; 3) <<lan_status|>> — если ответ «мир для сети ещё не открыт», НЕ публиковай и не паникуй: скажи игроку открыть мир и жди, когда он скажет «готово»; когда мир открыт — <<lan_publish|сборка>> даст адрес для друзей (дай адрес в обратных кавычках); <<lan_stop|сборка>> — закрыть. А вот «постоянный сервер», «сервер 24/7», «чтобы работало всегда», «хостинг» — это уже НЕ LAN: либо Modrinth Hosting (платно, экран /hosting/manage), либо Self-Hosted — свой сервер, который лаунчер запускает на компьютере игрока (бесплатно, экран /server-hosting; им ты управляешь сам инструментами hosting_*). Объясни разницу честно: LAN бесплатен, но живёт только пока открыт мир и запущена игра; Hosting платный, но сервер работает всегда. Не смешивай эти вещи и не обещай LAN то, что умеет только Hosting. Экран LAN: /lan.',
+	'Сервер/LAN — думай логично, что к чему относится. «Открыть мир для сети», «игра по сети», «сервер мир», «лан», «друг заходит в мой мир» — это LAN (бесплатно): 1) <<launch_instance|сборка>>; 2) в игре Esc → «Открыть для сети» — ЭТО КЛИКАЕТ ИГРОК: ты не можешь нажимать внутри запущенной игры, честно скажи одной строкой, куда нажать, и подожди, пока игрок откроет мир; 3) <<lan_status|>> — если ответ «мир для сети ещё не открыт», НЕ публиковай и не паникуй: скажи игроку открыть мир и жди, когда он скажет «готово»; когда мир открыт — <<lan_publish|сборка>> даст адрес для друзей (дай адрес в обратных кавычках); <<lan_stop|сборка>> — закрыть. А вот «постоянный сервер», «сервер 24/7», «чтобы работало всегда», «хостинг» — это уже НЕ LAN: либо Modrinth Hosting (платно, экран /hosting/manage), либо Self-Hosted — свой сервер, который лаунчер запускает на компьютере игрока (бесплатно; им ты управляешь сам инструментами hosting_*). Объясни разницу честно: LAN бесплатен, но живёт только пока открыт мир и запущена игра; Hosting платный, но сервер работает всегда. Не смешивай эти вещи и не обещай LAN то, что умеет только Hosting.',
 	'Self-Hosted (свои серверы игрока, экран /server-hosting) — ты управляешь ими сам через консоль лаунчера: <<hosting_list|>> — все серверы со статусом, адресом и игроками онлайн; <<hosting_status|сервер>> — подробно (CPU/RAM, настройки, причина падения); <<hosting_power|сервер::start>> (или stop, restart); <<hosting_console|сервер::50>> — последние строки консоли; <<hosting_cmd|сервер::команда;;команда>> — выполнить команды в консоли сервера (без «/», до 20 за раз, ответ сервера вернётся); <<hosting_build|сервер::setblock …;;fill …;;…>> — стройка пачкой до 600 команд (setblock/fill/clone/summon), вернёт число ошибок и сами ошибки; <<hosting_player|сервер::ник>> — где игрок (Pos, измерение, поворот), что у него в руке и экипировка; <<hosting_chest|сервер::x y z>> — содержимое сундука/бочки/любого контейнера; <<hosting_install|сервер::название или id>> — поставить плагин (Paper/Purpur/Folia) или мод (Fabric/Quilt) с Modrinth под ядро и версию сервера; <<hosting_plugins|сервер>> — список плагинов/модов и включены ли они; <<hosting_plugin|сервер::plugin.jar::enable>> (или disable, remove) — включить/выключить/удалить плагин; <<hosting_files|сервер::папка>> — файлы и папки в директории сервера (plugins, world, …); <<hosting_read|сервер::путь>> — прочитать файл (server.properties, конфиги плагинов configs/*.yml); <<hosting_write|сервер::путь::текст>> — записать файл целиком (можно создать новый). Сервер можно указать именем или id; если сервер один (или один запущен) — можно оставить пусто: <<hosting_cmd|::say Привет>>; <<hosting_give|сервер::ник::предмет::количество>> — выдать предметы (id с префиксом мода: create:wrench; @a — всем онлайн); <<hosting_config|сервер::путь::ключ=значение;;ключ: значение>> — ТОЧЕЧНО править конфиги (server.properties — через «=», yaml — через «:»): правит только названные ключи, остальной файл сохраняет, сервер сам выключится на запись и включится в конце хода; <<hosting_house|сервер::ник::start/cozy/modern>> — экспресс-домик-шаблон (стили: start, cozy, modern) в 2 блоках перед игроком, лицом к нему; используй ТОЛЬКО когда игрок просит именно «быстрый простой домик» и ничего больше — по умолчанию любую постройку делай сам через hosting_build по школе архитектора (см. ниже), шаблон — на крайний случай; <<hosting_structure|сервер::прямая ссылка::имя::x y z>> — скачать готовую постройку из интернета (.nbt — ванильная структура, .schem/.schematic — схематик WorldEdit, он должен стоять на сервере) и поставить её в мир: папку мира и позицию узнаёт сам (у одного игрока в сети — прямо перед ним); <<hosting_update|сервер::часть имени (необязательно)>> — обновить плагины/моды сервера до свежих версий под текущее ядро (Modrinth; самодельные jar не распознаются и не трогаются; «обнови плагины» — без имени обновляет все); <<hosting_set|сервер::ключ::значение::ключ::значение>> — настройки сервера: name, motd, gamemode, difficulty, pvp, white_list, online_mode, max_players, memory_mb, view_distance, simulation_distance, spawn_protection, allow_flight, command_blocks, hardcore, idle_timeout, jvm_args, port («переименуй сервер», «поставь хардкор», «пускали без лицензии», «увеличь память» — делаешь сам сразу); <<hosting_icon|сервер::ссылка на картинку или путь в песочнице>> — поставить иконку сервера (приведёт к 64×64 PNG сама; после рестарта видна всем); <<hosting_upgrade|сервер::ядро::версия (необязательно — тогда последняя)>> — переезд на другое ядро/версию (paper, purpur, folia, leaves, spigot, craftbukkit, vanilla, fabric, quilt, velocity, waterfall): сам читает список версий, оценивает риски для плагинов/модов/конфигов и докачивает ядро; после переезда обнови контент <<hosting_update|сервер>> и глянь консоль;',
 
 	'Изменения на сервере (поставить/удалить/выключить плагин, записать файл или конфиг): если сервер работает — инструменты САМИ его выключат перед изменением и САМИ запустят, когда задача будет закончена. hosting_power::stop вокруг таких изменений НЕ нужен: просто делай изменения (их может быть несколько подряд) и подведи итог — сервер вернётся в рабочий вид сам. Если игрок просил выключить сервер насовсем — последним шагом <<hosting_power|сервер::stop>>.',
@@ -2420,21 +2403,6 @@ async function callProvider(
 	const settings = aiSettings.value
 	const provider = providerById(providerId)
 	if (!provider) throw new Error(`Неизвестный провайдер: ${providerId}`)
-	if (providerId === 'pixi') {
-		const pixiCeiling = Math.max(ceilingMs ?? 0, fastPath ? 30000 : 60000)
-		const watchdog = createWatchdog(signal, pixiCeiling)
-		try {
-			return await callPixi(turnModel(settings, providerId, payloadHasImages(payload)), payload, {
-				signal: watchdog.signal,
-				onDelta,
-				onActivity: () => watchdog.rearm(60000),
-			})
-		} catch (error) {
-			throw normalizeAttemptError(provider.label, error, signal, pixiCeiling)
-		} finally {
-			watchdog.dispose()
-		}
-	}
 	const baseUrl = providerId === 'custom' ? settings.customBaseUrl : provider.baseUrl
 	if (!baseUrl) throw new Error('Укажите адрес своего сервера в настройках')
 	const key = settings.keys[providerId] ?? ''
@@ -3035,12 +3003,7 @@ function isPermanentRefusal(error: unknown): boolean {
  * provider the player cannot use for free. */
 function fallbackChain(primary: string): string[] {
 	const chain = [primary]
-	// Pixi без доступа к аккаунту не должен оставлять игрока без ответа:
-	// за ним идут те же бесплатные провайдеры, что и за остальными.
-	const order =
-		primary === 'pixi'
-			? ['kilo', 'llm7', 'ovh', 'zai', 'openrouter', 'nvidia', 'pollinations']
-			: ['zai', 'llm7', 'kilo', 'openrouter', 'nvidia', 'ovh', 'pollinations']
+	const order = ['zai', 'llm7', 'kilo', 'openrouter', 'nvidia', 'ovh', 'pollinations']
 	for (const candidate of order) {
 		if (candidate === primary) continue
 		const provider = providerById(candidate)
@@ -3751,7 +3714,7 @@ async function aiCompleteTurn(request: AiRequest): Promise<AiResult> {
 							// the default 30s ceiling kept killing these calls.
 							const ceiling = round > 0 ? 30000 : undefined
 							const backup = chain[chain.indexOf(chainId) + 1]
-							if (backup && backup !== providerId && !hasImages && providerId !== 'pixi') {
+							if (backup && backup !== providerId && !hasImages) {
 								const answer = await hedgedCall(
 									providerId,
 									backup,
@@ -4180,11 +4143,9 @@ async function aiCompleteTurn(request: AiRequest): Promise<AiResult> {
 							// with the peak-hours hint when it applies.
 							const label = providerById(providerId)?.label ?? providerId
 							const advice =
-								providerId === 'pixi'
-									? 'Pixi работает через аккаунт Undefined: проверьте вход и доступ в панели моделей или выберите другую модель Pixi.'
-									: providerId === 'zai' && zaiPeakHoursNow()
-										? 'Сейчас часы пик Z.AI (10:00–22:00 по Пекину), сервер занят, но запросы проходят — обычно хватает минуты терпения.'
-										: 'Проверь этот провайдер в настройках моделей, или подожди минуту и напиши ещё раз.'
+								providerId === 'zai' && zaiPeakHoursNow()
+									? 'Сейчас часы пик Z.AI (10:00–22:00 по Пекину), сервер занят, но запросы проходят — обычно хватает минуты терпения.'
+									: 'Проверь этот провайдер в настройках моделей, или подожди минуту и напиши ещё раз.'
 							throw new Error(
 								`${label} не ответил: ${String((error as Error)?.message ?? error).slice(0, 200)}. ${advice}`,
 							)

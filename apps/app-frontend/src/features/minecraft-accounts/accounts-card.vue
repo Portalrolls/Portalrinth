@@ -148,7 +148,6 @@ import {
 	type ElyCredentials,
 } from '@/helpers/ely_auth'
 import { clearElySkinCache, getElyHeadUrl } from '@/helpers/ely_skins'
-import { refreshPortalrinthAdminAccess } from '@/helpers/portal-admin-activation'
 import {
 	mojang_player_skin,
 	offline_get_default_user,
@@ -310,9 +309,6 @@ async function refreshValues() {
 
 	// And the ones that are only a name, which nothing can fail to load.
 	await loadOfflineAccounts()
-
-	// Admin eligibility is tied to every saved Microsoft account, not the selected profile.
-	await refreshPortalrinthAdminAccess()
 
 	// Pick a provider only when the current choice has no valid default account
 	// (e.g. initial load or after the selected account was removed). An explicit

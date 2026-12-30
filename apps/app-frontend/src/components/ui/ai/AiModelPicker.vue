@@ -37,7 +37,6 @@ import {
 	zaiPeakHoursNow,
 } from '@/helpers/ai-assistant'
 import { useAiCatalogText } from '@/helpers/ai-catalog-text'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 
 const emit = defineEmits<{ picked: [] }>()
 
@@ -82,9 +81,7 @@ const messages = {
 	peakFree: { id: 'app.ai.picker.peak-free', defaultMessage: 'Z.AI: свободно' },
 }
 
-const availableProviders = computed(() =>
-	AI_PROVIDERS.filter((provider) => provider.id !== 'pixi' || adminSectionsEnabled.value),
-)
+const availableProviders = computed(() => AI_PROVIDERS)
 const viewedId = ref(aiSettings.value.provider)
 const query = ref('')
 const managing = ref(false)

@@ -66,7 +66,7 @@ function describe(server: HostedServerView) {
 async function resolveServer(raw: string): Promise<HostedServerView | string> {
 	const servers = await hosting_list().catch(() => [] as HostedServerView[])
 	if (servers.length === 0)
-		return 'У игрока нет своих серверов. Создать: экран Self-Hosted — [Self-Hosted](/server-hosting).'
+		return 'У игрока нет своих серверов: экран Self-Hosted убран, новые не создаются. Инструменты работают с серверами, созданными раньше.'
 	const wanted = raw.trim().toLowerCase()
 	if (!wanted) {
 		const running = servers.filter((server) => isHostedActive(server.status))
@@ -617,7 +617,7 @@ registerAiToolHandler(async (tool, args) => {
 		case 'hosting_list': {
 			const servers = await hosting_list().catch(() => [] as HostedServerView[])
 			if (servers.length === 0)
-				return 'Своих серверов нет. Создать можно на экране [Self-Hosted](/server-hosting).'
+				return 'Своих серверов нет: экран Self-Hosted убран, новые не создаются.'
 			return `Серверы игрока (Self-Hosted):\n${servers.map(describe).join('\n')}`
 		}
 		case 'hosting_status': {

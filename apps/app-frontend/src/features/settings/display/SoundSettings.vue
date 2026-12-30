@@ -92,8 +92,6 @@
 			</div>
 		</section>
 
-		<VoiceSettings />
-
 		<section class="flex flex-col gap-4 border-0 border-t border-solid border-divider pt-6">
 			<div class="flex flex-wrap items-start justify-between gap-4">
 				<div class="min-w-0">
@@ -278,7 +276,6 @@ import {
 } from '@modrinth/ui'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-import VoiceSettings from '@/features/settings/display/VoiceSettings.vue'
 import {
 	addMusicFiles,
 	addMusicFromUrl,

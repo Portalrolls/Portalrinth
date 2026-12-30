@@ -19,7 +19,6 @@ import {
 	DownloadIcon,
 	ExternalIcon,
 	MoreVerticalIcon,
-	ShareIcon,
 	SpinnerIcon,
 	StarIcon,
 	TrashIcon,
@@ -52,7 +51,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 import InstallProgressPopover from '@/components/ui/InstallProgressPopover.vue'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
-import { openResourceShare } from '@/components/ui/messenger/ui-bus'
 import ProjectExtrasDependencies from '@/features/projects/extras/ProjectExtrasDependencies.vue'
 import { dependencyGraphOpenerKey } from '@/features/projects/graph-opener'
 import {
@@ -73,7 +71,6 @@ import {
 	getInstanceIconUrl,
 	remove_project,
 } from '@/helpers/instance'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 import { get_game_versions, get_loaders } from '@/helpers/tags'
 import type { GameInstance } from '@/helpers/types'
 import { injectContentInstall } from '@/providers/content-install'
@@ -464,21 +461,6 @@ async function copyProjectLink() {
 
 /** The header's ⋮ menu, as a Modrinth project's page has it. */
 const moreActions = computed(() => [
-	...(adminSectionsEnabled.value
-		? [
-				{
-					id: 'share-in-messenger',
-					label: 'Поделиться в MC',
-					icon: ShareIcon,
-					action: () => {
-						if (!adminSectionsEnabled.value || !project.value) return
-						const url = `https://www.curseforge.com/projects/${encodeURIComponent(props.id)}`
-						const title = project.value.name
-						void router.push('/messenger').then(() => openResourceShare(url, title))
-					},
-				},
-			]
-		: []),
 	{
 		id: 'copy-link',
 		label: formatMessage(commonMessages.copyLinkButton),

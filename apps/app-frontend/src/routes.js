@@ -22,31 +22,6 @@ export default new createRouter({
 			component: () => import('@/pages/Ai.vue'),
 		},
 		{
-			path: '/news',
-			name: 'News',
-			component: () => import('@/pages/News.vue'),
-		},
-		{
-			path: '/messenger',
-			name: 'MC Messenger',
-			component: () => import('@/pages/Messenger.vue'),
-		},
-		{
-			path: '/lan',
-			name: 'LAN',
-			component: () => import('@/pages/Lan.vue'),
-		},
-		{
-			path: '/server-hosting',
-			name: 'ServerHosting',
-			component: () => import('@/pages/ServerHosting.vue'),
-		},
-		{
-			path: '/server-hosting/:id',
-			name: 'ServerHostingServer',
-			component: () => import('@/pages/ServerHostingServer.vue'),
-		},
-		{
 			path: '/hosting/manage/',
 			name: 'Servers',
 			component: () => import('@/platform/adapters/hosting/servers-page.vue'),

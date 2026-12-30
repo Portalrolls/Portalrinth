@@ -332,7 +332,6 @@ import {
 	PlayIcon,
 	PlusIcon,
 	ReportIcon,
-	ShareIcon,
 	SpinnerIcon,
 	StopCircleIcon,
 	TrashIcon,
@@ -372,7 +371,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { SwapIcon } from '@/assets/icons/index.js'
 import InstallProgressPopover from '@/components/ui/InstallProgressPopover.vue'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
-import { openResourceShare } from '@/components/ui/messenger/ui-bus'
 import ProjectMoreFromCreator from '@/components/ui/ProjectMoreFromCreator.vue'
 import SaveToCollectionButton from '@/components/ui/SaveToCollectionButton.vue'
 import {
@@ -404,7 +402,6 @@ import {
 import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata'
 import { followProject, isFollowingProject, unfollowProject } from '@/helpers/modrinth-api'
 import { get as getCreds } from '@/helpers/mr_auth.ts'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 import { get_by_instance_id } from '@/helpers/process'
 import { get_categories, get_game_versions, get_loaders } from '@/helpers/tags'
 import { getServerAddress } from '@/helpers/worlds'
@@ -842,21 +839,6 @@ const projectHeaderMoreActions = computed(() => [
 					label: formatMessage(messages.dependencyGraph),
 					icon: ListTreeIcon,
 					action: (event) => openDependencyGraph(event),
-				},
-			]
-		: []),
-	...(adminSectionsEnabled.value
-		? [
-				{
-					id: 'share-in-messenger',
-					label: 'Поделиться в MC',
-					icon: ShareIcon,
-					action: () => {
-						if (!adminSectionsEnabled.value || !projectPageUrl.value || !data.value) return
-						const url = projectPageUrl.value
-						const title = data.value.title
-						void router.push('/messenger').then(() => openResourceShare(url, title))
-					},
 				},
 			]
 		: []),

@@ -269,9 +269,6 @@
   "app.ai.catalog.note.ovh": {
     "message": "Без ключа — анонимно, но с лимитом запросов в минуту; бесплатный токен OVH снимает лимит (необязательно)."
   },
-  "app.ai.catalog.note.pixi": {
-    "message": "Агент Pixi из Undefined Client: Lite, Pro, Ultra и Flash. Ключ не нужен — вход через аккаунт Microsoft или Ely.by, выбранный в лаунчере."
-  },
   "app.ai.catalog.note.pollinations": {
     "message": "Ключ не нужен — работает сразу. Анонимный лимит: 1 ответ в 30 секунд на IP, так что это запасной вариант, а не основной."
   },
@@ -4253,20 +4250,8 @@
   "app.nav.home": {
     "message": "Home"
   },
-  "app.nav.hosting-paid": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.lan": {
-    "message": "LAN"
-  },
-  "app.nav.lan-free": {
-    "message": "LAN"
-  },
   "app.nav.loading-profile": {
     "message": "Loading profile..."
-  },
-  "app.nav.messenger": {
-    "message": "MC Messenger"
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth account"
@@ -4274,17 +4259,11 @@
   "app.nav.modrinth-hosting": {
     "message": "Modrinth Hosting"
   },
-  "app.nav.news": {
-    "message": "News"
-  },
   "app.nav.remove-account": {
     "message": "Remove account"
   },
   "app.nav.screenshots": {
     "message": "Screenshots"
-  },
-  "app.nav.server-hosting": {
-    "message": "Server Hosting"
   },
   "app.nav.sign-in-to-modrinth-account": {
     "message": "Sign into Modrinth"

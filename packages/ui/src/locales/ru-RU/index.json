@@ -8995,5 +8995,26 @@
   },
   "version.supplementary-resources.type": {
     "defaultMessage": "Тип"
+  },
+  "servers.setup.onboarding.local.welcome.title": {
+    "message": "Настройте локальный сервер"
+  },
+  "servers.setup.onboarding.local.welcome.description": {
+    "message": "Сервер Minecraft работает прямо на вашем компьютере. Выберите ядро и начинайте играть."
+  },
+  "servers.setup.onboarding.local.step.play.title": {
+    "message": "Играйте локально или с друзьями"
+  },
+  "servers.setup.onboarding.local.step.play.description": {
+    "message": "Подключайтесь прямо из библиотеки, открывайте мир в локальной сети (LAN) или включите UPnP в настройках сети."
+  },
+  "servers.manage.local.start.button": {
+    "message": "Запустить сервер"
+  },
+  "servers.manage.local.stop.button": {
+    "message": "Остановить сервер"
+  },
+  "servers.manage.local.restart.button": {
+    "message": "Перезапустить сервер"
   }
 }

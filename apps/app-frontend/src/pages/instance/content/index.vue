@@ -139,7 +139,6 @@ import {
 	FolderOpenIcon,
 	LockIcon,
 	LockOpenIcon,
-	ShareIcon,
 } from '@modrinth/assets'
 import {
 	Admonition,
@@ -179,7 +178,6 @@ import { useRoute, useRouter } from 'vue-router'
 import CurseforgePendingFilesModal from '@/components/ui/curseforge/CurseforgePendingFilesModal.vue'
 import ExportModal from '@/components/ui/ExportModal.vue'
 import SyncedContentModal from '@/components/ui/instance/SyncedContentModal.vue'
-import { openResourceShare } from '@/components/ui/messenger/ui-bus'
 import ShareModalWrapper from '@/components/ui/modal/ShareModalWrapper.vue'
 import { useManagedContentPolicy } from '@/composables/instances/use-managed-content-policy'
 import { useSyncedPackActions } from '@/composables/instances/use-synced-pack-actions'
@@ -214,7 +212,6 @@ import {
 	update_managed_modrinth_version,
 } from '@/helpers/instance'
 import { type InstanceContentData, loadInstanceContentData } from '@/helpers/instance-content'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 import { backupInstance } from '@/helpers/portalrinth-mods'
 import { get as getSettings, set as setSettings } from '@/helpers/settings'
 import { set_synced_pack_enabled, syncedPackKeys } from '@/helpers/synced-packs'
@@ -1672,24 +1669,6 @@ const packActions = useSyncedPackActions(instance, syncedContentModal, canMutate
 
 function getOverflowOptions(item: ContentItem): ButtonMenuOption[] {
 	const options: ButtonMenuOption[] = packActions.overflowOptions(item)
-	if (adminSectionsEnabled.value && item.project?.id) {
-		const isCf = isCurseforgeContent(item)
-		const url = isCf
-			? `https://www.curseforge.com/projects/${encodeURIComponent(curseforgeIdOf(item.project.id))}`
-			: `https://modrinth.com/${encodeURIComponent(item.project_type)}/${encodeURIComponent(item.project.slug ?? item.project.id)}`
-		options.unshift({
-			id: 'share-in-messenger',
-			label: 'Поделиться в MC',
-			icon: ShareIcon,
-			action: () => {
-				if (adminSectionsEnabled.value)
-					void router
-						.push('/messenger')
-						.then(() => openResourceShare(url, item.project?.title ?? item.file_name))
-			},
-		})
-	}
-
 	options.push({
 		id: 'show-file',
 		label: formatMessage(commonMessages.showFileButton),

@@ -10072,5 +10072,26 @@
   },
   "version.uploaded-by": {
     "defaultMessage": "Uploaded by"
+  },
+  "servers.setup.onboarding.local.welcome.title": {
+    "message": "Set up your local server"
+  },
+  "servers.setup.onboarding.local.welcome.description": {
+    "message": "Host a Minecraft server right on your PC. Follow these steps to pick your software and start playing."
+  },
+  "servers.setup.onboarding.local.step.play.title": {
+    "message": "Play locally or with friends"
+  },
+  "servers.setup.onboarding.local.step.play.description": {
+    "message": "Join directly from your library, share over your local network (LAN), or enable UPnP in Network settings."
+  },
+  "servers.manage.local.start.button": {
+    "message": "Start server"
+  },
+  "servers.manage.local.stop.button": {
+    "message": "Stop server"
+  },
+  "servers.manage.local.restart.button": {
+    "message": "Restart server"
   }
 }

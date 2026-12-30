@@ -30,8 +30,8 @@ import { get as getSettings, set as setSettings } from '@/helpers/settings.ts'
 import { search_user } from '@/helpers/users.ts'
 
 import { useFriends } from '../use-friends'
-import FriendsSection from './section.vue'
 import { setupFriendProfileCard } from './profile-card-context'
+import FriendsSection from './section.vue'
 
 // The profile card and every friends section share this provider.
 setupFriendProfileCard()

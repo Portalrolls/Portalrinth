@@ -31,7 +31,6 @@ import {
 	testProvider,
 } from '@/helpers/ai-assistant'
 import { useAiCatalogText } from '@/helpers/ai-catalog-text'
-import { adminSectionsEnabled } from '@/helpers/portal-admin-activation'
 
 defineProps<{
 	/** Inside the chat's model popover: only the talking essentials, so
@@ -142,9 +141,7 @@ const provider = computed<AiProvider>(
 	() => AI_PROVIDERS.find((p) => p.id === aiSettings.value.provider) ?? AI_PROVIDERS[0],
 )
 
-const availableProviders = computed(() =>
-	AI_PROVIDERS.filter((entry) => entry.id !== 'pixi' || adminSectionsEnabled.value),
-)
+const availableProviders = computed(() => AI_PROVIDERS)
 
 const imageProvider = computed(
 	() => imageProviderById(aiSettings.value.imageProvider) ?? AI_IMAGE_PROVIDERS[0],

@@ -143,14 +143,6 @@ const messages = defineMessages({
 		id: 'onboarding-checklist.title',
 		defaultMessage: 'Getting started',
 	},
-	showSidebarNews: {
-		id: 'noctrinth.settings.appearance.show-sidebar-news',
-		defaultMessage: 'Show news in the sidebar',
-	},
-	showSidebarNewsDescription: {
-		id: 'noctrinth.settings.appearance.show-sidebar-news.description',
-		defaultMessage: 'Show the latest Noctrinth and Modrinth news in the right sidebar.',
-	},
 	showHosting: {
 		id: 'noctrinth.settings.appearance.show-hosting',
 		defaultMessage: 'Show Modrinth Hosting in the sidebar',
@@ -231,7 +223,6 @@ type FeaturesSettingsState = {
 	showAllScreenshots: boolean
 	showSkinSelector: boolean
 	showModrinthHosting: boolean
-	showSidebarNews: boolean
 	quickInstanceCount: number
 	showJumpIn: boolean
 }
@@ -252,7 +243,6 @@ function getFeaturesSettingsState(
 		showAllScreenshots: globalSyncedOptions.screenshots,
 		showSkinSelector: settings.show_skin_selector_in_sidebar,
 		showModrinthHosting: appSettings.showModrinthHosting,
-		showSidebarNews: appSettings.showSidebarNews,
 		quickInstanceCount: quickInstances.limit.value ?? QUICK_INSTANCE_LIMIT_MAX,
 		showJumpIn: settings.show_jump_in,
 	}
@@ -332,7 +322,7 @@ const settingsMutation = useMutation({
 
 const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
 	() => getFeaturesSettingsState(settingsQuery.data.value!, globalOptionsQuery.data.value!),
-	async ({ showModrinthHosting, showSidebarNews, ...otherChanges }) => {
+	async ({ showModrinthHosting, ...otherChanges }) => {
 		if (Object.keys(otherChanges).length > 0) {
 			await settingsMutation.mutateAsync({
 				value: { ...current.value },
@@ -341,7 +331,6 @@ const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
 		}
 
 		if (showModrinthHosting !== undefined) appSettings.showModrinthHosting = showModrinthHosting
-		if (showSidebarNews !== undefined) appSettings.showSidebarNews = showSidebarNews
 	},
 )
 
@@ -506,20 +495,6 @@ watch(
 					id="show-modrinth-hosting"
 					v-model="current.showModrinthHosting"
 					:aria-label="formatMessage(messages.showHosting)"
-				/>
-			</div>
-
-			<div class="flex items-center justify-between gap-4">
-				<div>
-					<h3 data-settings-search="sidebar-news" class="m-0 text-lg font-semibold text-contrast">
-						{{ formatMessage(messages.showSidebarNews) }}
-					</h3>
-					<p class="m-0 mt-1">{{ formatMessage(messages.showSidebarNewsDescription) }}</p>
-				</div>
-				<Toggle
-					id="show-sidebar-news"
-					v-model="current.showSidebarNews"
-					:aria-label="formatMessage(messages.showSidebarNews)"
 				/>
 			</div>
 
