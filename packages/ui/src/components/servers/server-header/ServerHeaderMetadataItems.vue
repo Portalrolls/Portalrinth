@@ -72,9 +72,14 @@ const { data: server } = useQuery(computed(() => serverDetailQueryOptions(client
 const serverPreferences = useServerPreferences(props.serverId)
 const { data: serverProject } = useServerProject(computed(() => server.value?.upstream ?? null))
 
-const serverAddress = computed(() =>
-	server.value?.net?.domain ? `${server.value.net.domain}.modrinth.gg` : null,
-)
+const serverAddress = computed(() => {
+	const domain = server.value?.net?.domain
+	if (!domain) return null
+	// Local servers are reached by their literal host (localhost / LAN IP),
+	// not by a Modrinth-managed subdomain — appending .modrinth.gg produced
+	// addresses like "localhost.modrinth.gg" that can never resolve.
+	return props.serverId.startsWith('local-') ? domain : `${domain}.modrinth.gg`
+})
 const serverProjectLink = computed(() => {
 	if (!serverProject.value) return ''
 	return `/project/${serverProject.value.slug ?? serverProject.value.id}`

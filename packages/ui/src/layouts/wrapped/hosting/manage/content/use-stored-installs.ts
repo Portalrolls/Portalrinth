@@ -103,7 +103,13 @@ export function useStoredInstalls(
 				install: async (plans) => {
 					const addons = await resolvePlans(plans)
 					if (addons.length > 0) {
-						await client.archon.content_v1.addAddons(serverId, wid, addons)
+						// Plans carry their content kind so the local backend
+						// can place datapacks/packs into the right folders.
+						await client.archon.content_v1.addAddons(
+							serverId,
+							wid,
+							addons as Archon.Content.v1.AddAddonRequest[],
+						)
 					}
 				},
 			})

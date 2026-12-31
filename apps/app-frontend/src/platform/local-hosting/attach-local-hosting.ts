@@ -653,10 +653,18 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 		request: { filename?: string; kind?: string },
 	): Promise<string> {
 		const filename = request.filename ?? ''
-		const folder = await workspaceV2<string>(serverId, {
-			type: 'content_path',
-			datapacks: request.kind === 'datapack',
-		})
+		const folder =
+			request.kind === 'datapack'
+				? await workspaceV2<string>(serverId, {
+						type: 'content_path',
+						datapacks: true,
+					})
+				: request.kind === 'resourcepack' || request.kind === 'shader'
+					? `/${request.kind}s`
+					: await workspaceV2<string>(serverId, {
+							type: 'content_path',
+							datapacks: false,
+						})
 		return `${folder}/${filename}`
 	}
 
@@ -705,11 +713,15 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 	contentV1.addAddon = async (serverId: string, worldId: string, request) => {
 		if (!isLocalServerId(serverId)) return origAddAddon(serverId, worldId, request)
 		const status = await withLocalTimeout(getLocalServer(serverId), 'reading the server details')
+		const kind = (request as { kind?: string }).kind
+		const wantsServerLoader = kind !== 'datapack' && kind !== 'resourcepack' && kind !== 'shader'
 		const version = request.version_id
 			? await client.labrinth.versions_v2.getVersion(request.version_id)
 			: (
 					await client.labrinth.versions_v2.getProjectVersions(request.project_id, {
-						loaders: [status.config.loader],
+						// Loaderless content (datapacks, packs for the client) must not be
+						// filtered by the server's loader or the lookup always returns nothing.
+						loaders: wantsServerLoader ? [status.config.loader] : undefined,
 						game_versions: [status.config.version],
 					})
 				)[0]
@@ -718,7 +730,8 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 		if (!primary) throw new Error('Selected Modrinth version has no downloadable files')
 		await workspaceV2<void>(serverId, {
 			type: 'install',
-			datapacks: request.kind === 'datapack',
+			datapacks: kind === 'datapack',
+			parentDirectory: kind === 'resourcepack' || kind === 'shader' ? `${kind}s` : undefined,
 			files: [{ name: primary.filename, url: primary.url, sha1: primary.hashes.sha1 ?? '' }],
 		})
 	}
@@ -1261,13 +1274,26 @@ export function attachLocalHostingSupport(client: TauriModrinthClient): TauriMod
 		uploadSessions.uploadFiles = (scope, worldId, uploadId, files, options) => {
 			const localId = activeLocalServerIdFromNodeAuth()
 			if (!localId) return origUploadSessionFiles(scope, worldId, uploadId, files, options)
+			const contentPath = (datapacks: boolean) =>
+				workspaceV2<string>(localId, { type: 'content_path', datapacks })
 			const promise = (async () => {
-				const folder =
-					scope === 'addons'
-						? await workspaceV2<string>(localId, { type: 'content_path', datapacks: false })
-						: ''
+				// 'content' uploads arrive as bare file names from the content tab:
+				// route each file into the folder that matches its kind (or, without a
+				// hint, its extension). 'files' uploads already carry server-relative
+				// paths and are written as sent.
+				const isContentScope = scope === 'content'
+				const kindHint = options?.localContentKind
 				let completed = 0
 				for (const item of files) {
+					let folder = ''
+					if (isContentScope) {
+						const lower = item.filename.toLowerCase()
+						if (kindHint === 'datapack') folder = await contentPath(true)
+						else if (kindHint === 'resourcepack' || kindHint === 'shader') folder = `/${kindHint}s`
+						else if (kindHint === 'mod' || kindHint === 'plugin' || lower.endsWith('.jar'))
+							folder = await contentPath(false)
+						else if (lower.endsWith('.zip')) folder = await contentPath(true)
+					}
 					const targetPath = folder ? `${folder}/${item.filename}` : item.filename
 					await writeLocalServerFileV2(localId, targetPath, item.file)
 					completed += 1

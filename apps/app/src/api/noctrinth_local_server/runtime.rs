@@ -580,6 +580,12 @@ fn spawn_stats_poller<R: tauri::Runtime>(
     tokio::spawn(async move {
         let mut system = System::new();
         let ram_total_bytes = u64::from(memory_mib) * 1024 * 1024;
+        // sysinfo reports a process' cpu_usage() as a share of ONE core, so a
+        // multithreaded Java server easily reads 145% while the machine sits idle.
+        // Scale it to the whole machine (task-manager style 0..100) instead.
+        let core_count =
+            f64::from(u32::try_from(std::thread::available_parallelism().map_or(1, |n| n.get())).unwrap_or(1))
+                .max(1.0);
         loop {
             tokio::time::sleep(Duration::from_secs(2)).await;
             let (pid, running, uptime) = {
@@ -605,7 +611,10 @@ fn spawn_stats_poller<R: tauri::Runtime>(
                     ProcessRefreshKind::nothing().with_cpu().with_memory(),
                 );
                 system.process(sys_pid).map_or((0.0, 0), |proc_info| {
-                    (f64::from(proc_info.cpu_usage()), proc_info.memory())
+                    (
+                        (f64::from(proc_info.cpu_usage()) / core_count).min(100.0),
+                        proc_info.memory(),
+                    )
                 })
             } else {
                 (0.0, 0)

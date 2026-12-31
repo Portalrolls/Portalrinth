@@ -96,6 +96,12 @@ export interface ContentManagerContext {
 
 	browse: (type?: ContentType) => void
 	upload: (type: ContentType) => void
+	/**
+	 * Opens the picker for all supported content types at once (the page's
+	 * «Upload files» button). When absent the layout falls back to
+	 * `upload(firstType)`.
+	 */
+	uploadFiles?: () => void
 
 	managed: Readonly<Ref<ManagedContent | null>>
 

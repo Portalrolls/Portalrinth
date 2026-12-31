@@ -71,6 +71,13 @@ export interface ResolveServerAddonInstallPlansOptions<TProject extends BrowseIn
 	) => Promise<BrowseResolvedInstallContent[]>
 }
 
+/** The resolved dependency of an install inherits the root install's content kind. */
+export type ServerAddonInstallRequest = {
+	project_id: string
+	version_id: string
+	kind?: BrowseInstallContentType
+}
+
 export async function resolveInstallPlan<TProject extends BrowseInstallProject>(
 	options: ResolveInstallPlanOptions<TProject>,
 ): Promise<BrowseInstallPlan<TProject>> {
@@ -176,18 +183,21 @@ export async function resolveServerAddonInstallPlans<TProject extends BrowseInst
 		),
 	)
 	const explicitProjectIds = new Set(plans.map((plan) => plan.projectId))
-	const addons = new Map<string, { project_id: string; version_id: string }>()
+	const addons = new Map<string, ServerAddonInstallRequest>()
 
 	for (const plan of plans) {
 		if (installedProjectIds.has(plan.projectId)) continue
 		addons.set(plan.projectId, {
 			project_id: plan.projectId,
 			version_id: plan.versionId,
+			// Carry the content kind so backends (e.g. locally hosted
+			// servers) know where the file belongs — datapacks are not mods.
+			kind: plan.contentType,
 		})
 	}
 
-	for (const content of resolvedPlans) {
-		for (const item of content) {
+	for (const [index, plan] of plans.entries()) {
+		for (const item of resolvedPlans[index] ?? []) {
 			if (
 				installedProjectIds.has(item.projectId) ||
 				explicitProjectIds.has(item.projectId) ||
@@ -198,6 +208,7 @@ export async function resolveServerAddonInstallPlans<TProject extends BrowseInst
 			addons.set(item.projectId, {
 				project_id: item.projectId,
 				version_id: item.versionId,
+				kind: plan.contentType,
 			})
 		}
 	}

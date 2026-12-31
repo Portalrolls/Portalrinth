@@ -141,6 +141,7 @@ export function useServerContentManager() {
 		applyUpdates: mutations.applyUpdates,
 		browse,
 		upload: upload.upload,
+		uploadFiles: upload.uploadFiles,
 		managed: modpack.managedContent,
 		links: {
 			project: (item) => (hasModrinthProject(item) ? projectPath(item) : undefined),

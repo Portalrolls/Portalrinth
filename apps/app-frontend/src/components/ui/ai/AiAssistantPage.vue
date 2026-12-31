@@ -101,7 +101,11 @@ import {
 	sandboxAbsolutePath,
 	type SessionMeta,
 } from '@/helpers/ai-sandbox'
-import { getInstanceIconUrl, list as listInstances } from '@/helpers/instance'
+import {
+	add_project_from_path,
+	getInstanceIconUrl,
+	list as listInstances,
+} from '@/helpers/instance'
 import { labySkinPreview, labySkinTexture, remotePreviewDataUrl } from '@/helpers/laby-skins'
 import { autosaveDraft, deleteDraft, loadDraft } from '@/helpers/portalrinth-drafts'
 import { proxiedFetch } from '@/helpers/proxy-fetch'

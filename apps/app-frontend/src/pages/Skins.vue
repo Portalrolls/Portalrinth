@@ -1140,7 +1140,6 @@ async function loadCapes() {
 	// The Mojang skin/cape API only works for an active Microsoft account.
 	if (!currentUser.value) {
 		capes.value = []
-		defaultCape.value = undefined
 		return
 	}
 	try {

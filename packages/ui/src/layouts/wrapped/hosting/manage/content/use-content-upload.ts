@@ -83,7 +83,7 @@ export function useContentUpload(options: { actionDisabled: Readonly<Ref<boolean
 		resolveUnknownFileWarning(true)
 	}
 
-	async function uploadFiles(files: File[]) {
+	async function uploadFiles(files: File[], type?: ContentType) {
 		try {
 			const recognized = await Promise.all(files.map(isFileOnModrinth))
 			const confirmedFiles: File[] = []
@@ -92,7 +92,12 @@ export function useContentUpload(options: { actionDisabled: Readonly<Ref<boolean
 			}
 			if (confirmedFiles.length === 0) return
 
-			await uploadSession.uploadFiles(confirmedFiles.map((file) => ({ file, filename: file.name })))
+			// The kind hint lets locally hosted servers place the files into the
+			// folder that matches the content type (mods/plugins/datapacks/…).
+			await uploadSession.uploadFiles(
+				confirmedFiles.map((file) => ({ file, filename: file.name })),
+				{ localContentKind: type },
+			)
 		} catch (err) {
 			addNotification({
 				type: 'error',
@@ -102,21 +107,34 @@ export function useContentUpload(options: { actionDisabled: Readonly<Ref<boolean
 		}
 	}
 
-	function upload(type: ContentType) {
+	function pickFiles(accept: string, onPicked: (files: File[]) => void) {
 		if (options.actionDisabled.value) return
 		const input = document.createElement('input')
 		input.type = 'file'
 		input.multiple = true
-		input.accept = UPLOAD_EXTENSIONS[type]
+		input.accept = accept
 		input.onchange = () => {
 			if (!input.files || !worldId.value) return
-			void uploadFiles(Array.from(input.files))
+			onPicked(Array.from(input.files))
 		}
 		input.click()
 	}
 
+	function upload(type: ContentType) {
+		pickFiles(UPLOAD_EXTENSIONS[type], (files) => void uploadFiles(files, type))
+	}
+
+	/** The page-level «Upload files» button: any supported content type. */
+	function openUploadPicker() {
+		pickFiles(
+			[...new Set(Object.values(UPLOAD_EXTENSIONS))].join(','),
+			(files) => void uploadFiles(files),
+		)
+	}
+
 	return {
 		upload,
+		uploadFiles: openUploadPicker,
 		unknownFileWarningModal,
 		unknownFileName,
 		resolveUnknownFileWarning,

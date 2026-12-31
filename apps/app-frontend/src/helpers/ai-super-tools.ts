@@ -14,6 +14,7 @@ import { readSelectedBuild, registerAiToolHandler } from './ai-assistant'
 import { describeBuild } from './ai-build-info'
 import { errorText } from './ai-error-text'
 import { get_content_items, get_full_path, list } from './instance'
+import { list_installed_runtimes } from './jre'
 import { get_game_versions, get_loader_versions } from './metadata'
 import type { LooseRecord } from './uprojects-service'
 

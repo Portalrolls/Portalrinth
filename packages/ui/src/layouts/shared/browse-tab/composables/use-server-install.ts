@@ -273,7 +273,14 @@ export function useServerInstall(options: UseServerInstallOptions) {
 						resolvePlan: resolveAddonPlan,
 					})
 					if (addons.length > 0) {
-						await client.archon.content_v1.addAddons(serverId, worldId, addons)
+						// The plans carry their content kind ('mod', 'datapack', …)
+						// so backends can place files correctly; modpack installs
+						// never reach this queue (they run through the setup flow).
+						await client.archon.content_v1.addAddons(
+							serverId,
+							worldId,
+							addons as Archon.Content.v1.AddAddonRequest[],
+						)
 					}
 				},
 				onQueueChange: (next) => storePlans(serverId, worldId, next),

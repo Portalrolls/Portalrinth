@@ -500,7 +500,7 @@ import {
 	XCircleIcon,
 } from '@modrinth/assets'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 import { ConfirmModal, CopyCode, Input, NewModal, Table, TagItem } from '#ui/components'
 import type { TableColumn } from '#ui/components/base'
@@ -713,6 +713,23 @@ async function runLocalNetworkCheck() {
 		checkingLocalNetwork.value = false
 	}
 }
+
+// Best-effort passive discovery when the page opens, so the public (UPnP)
+// address friends can join is visible without pressing the check button.
+// Never maps ports here — mapping stays an explicit save/check action.
+onMounted(() => {
+	if (!isLocalServer.value || !localNetHelper.checkLocalNetwork) return
+	void (async () => {
+		checkingLocalNetwork.value = true
+		try {
+			localNetworkCheck.value = await localNetHelper.checkLocalNetwork(serverId, false)
+		} catch {
+			// Passive check is informational only; failures stay silent.
+		} finally {
+			checkingLocalNetwork.value = false
+		}
+	})()
+})
 
 async function saveLocalNetwork() {
 	if (savingLocalNetwork.value || localPortInvalid.value || localPort.value === undefined) return

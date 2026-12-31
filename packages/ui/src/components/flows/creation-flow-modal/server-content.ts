@@ -192,6 +192,7 @@ export async function installServerContent(
 			[resolved.primary, ...resolved.dependencies].map((item) => ({
 				project_id: item.project_id,
 				version_id: item.version_id,
+				kind: selection.contentType,
 			})),
 		)
 	} finally {

@@ -15,6 +15,13 @@ export type UploadSessionUploadFile = {
 
 export type UploadSessionUploadResult = 'completed' | 'cancelled'
 
+export type UploadSessionUploadOptions = {
+	onProgress?: (progress: UploadProgress) => void
+	retry?: boolean | number
+	/** Fork-only hint for locally hosted servers; see Kyros uploadFiles options. */
+	localContentKind?: string
+}
+
 export function useUploadSessionUpload(options: {
 	client: AbstractModrinthClient
 	scope: Kyros.UploadSessions.v1.Scope
@@ -103,7 +110,10 @@ export function useUploadSessionUpload(options: {
 		await activeUploadCancel?.()
 	}
 
-	async function uploadFiles(files: UploadSessionUploadFile[]): Promise<UploadSessionUploadResult> {
+	async function uploadFiles(
+		files: UploadSessionUploadFile[],
+		callOptions?: UploadSessionUploadOptions,
+	): Promise<UploadSessionUploadResult> {
 		if (files.length === 0) return 'cancelled'
 		if (options.uploadState.value.isUploading) return 'cancelled'
 		const worldId = options.worldId.value
@@ -168,6 +178,8 @@ export function useUploadSessionUpload(options: {
 				files,
 				{
 					onProgress: (progress) => setUploadProgressFromXhr(sourceFiles, progress),
+					retry: callOptions?.retry,
+					localContentKind: callOptions?.localContentKind,
 				},
 			)
 

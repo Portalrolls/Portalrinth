@@ -54,6 +54,14 @@ export class KyrosUploadSessionsV1Module extends AbstractModule {
 		options?: {
 			onProgress?: (progress: UploadProgress) => void
 			retry?: boolean | number
+			/**
+			 * Fork-only hint for locally hosted servers: the content kind the
+			 * uploaded files belong to ('mod' | 'plugin' | 'datapack' |
+			 * 'resourcepack' | 'shader'). Lets the local backend choose the
+			 * right folder (mods/plugins/datapacks/resourcepacks/shaderpacks).
+			 * The cloud API ignores unknown option fields.
+			 */
+			localContentKind?: string
 		},
 	): UploadHandle<Kyros.UploadSessions.v1.UploadSessionResponse> {
 		const formData = new FormData()

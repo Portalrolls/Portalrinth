@@ -32,7 +32,14 @@ pub enum Workspace {
     Extract { path: String, target: Option<String>, r#override: bool },
     CreateZip { paths: Vec<String>, target: String },
     ContentPath { datapacks: bool },
-    Install { files: Vec<Download>, datapacks: bool },
+    Install {
+        files: Vec<Download>,
+        datapacks: bool,
+        /// Optional explicit destination folder ("mods" | "plugins" | "datapacks" |
+        /// "resourcepacks" | "shaderpacks"). Falls back to the loader-aware content
+        /// path when absent.
+        parent_directory: Option<String>,
+    },
     ScanAddons,
     ToggleAddon { path: String, enabled: bool },
     ReadProperties,
@@ -321,6 +328,8 @@ fn scan_addons(root: &Path) -> anyhow::Result<Vec<ScannedAddon>> {
         ("mod", "/mods".to_string()),
         ("plugin", "/plugins".to_string()),
         ("datapack", format!("/{world}/datapacks")),
+        ("resourcepack", "/resourcepacks".to_string()),
+        ("shader", "/shaderpacks".to_string()),
     ];
     let mut addons = Vec::new();
     for (kind, folder_vpath) in folders {
@@ -846,17 +855,30 @@ async fn install(
     root: &Path,
     files: Vec<Download>,
     datapacks: bool,
+    parent_directory: Option<String>,
 ) -> anyhow::Result<()> {
     let config = super::read_config(root)
         .await?
         .context("no local server has been created")?;
+    let folder_vpath = match parent_directory.as_deref() {
+        Some("datapacks" | "resourcepacks" | "shaderpacks" | "mods" | "plugins") => {
+            format!("/{}", parent_directory.as_deref().unwrap())
+        }
+        Some(other) => anyhow::bail!("unsupported content folder: {other}"),
+        None => content_path(root, datapacks)?,
+    };
+    // Zip archives (packs) can live on any server; jars are real server-side
+    // code and need a modded or plugin loader.
+    let accepts_zip = matches!(
+        folder_vpath.as_str(),
+        "/datapacks" | "/resourcepacks" | "/shaderpacks"
+    );
     ensure!(
-        datapacks || config.loader.supports_mods() || config.loader.supports_plugins(),
+        accepts_zip || config.loader.supports_mods() || config.loader.supports_plugins(),
         "select a modded or plugin loader (Fabric, Quilt, Forge, NeoForge, Paper, Purpur) before installing content"
     );
     ensure!(files.len() <= 200, "too many files in one install");
-    let folder = content_path(root, datapacks)?;
-    let folder = resolve(root, &folder, false)?;
+    let folder = resolve(root, &folder_vpath, false)?;
     fs::create_dir_all(&folder)?;
     let staged = tempfile::tempdir_in(root)?;
     let http = client()?;
@@ -871,7 +893,7 @@ async fn install(
             entry
                 .name
                 .to_lowercase()
-                .ends_with(if datapacks { ".zip" } else { ".jar" }),
+                .ends_with(if accepts_zip { ".zip" } else { ".jar" }),
             "unexpected content file extension"
         );
         let target = folder.join(&entry.name);
@@ -943,8 +965,12 @@ pub async fn run_workspace(
         );
     }
     match operation {
-        Workspace::Install { files, datapacks } => {
-            Box::pin(install(&root, files, datapacks)).await?;
+        Workspace::Install {
+            files,
+            datapacks,
+            parent_directory,
+        } => {
+            Box::pin(install(&root, files, datapacks, parent_directory)).await?;
             Ok(Value::Null)
         }
         Workspace::Backup { name } => {

@@ -198,6 +198,15 @@ const messages = defineMessages({
 })
 
 const ctx = injectContentManager()
+
+/** «Upload files» picks any supported content type when the owner allows it. */
+function handleUploadFiles() {
+	if (ctx.uploadFiles) {
+		ctx.uploadFiles()
+		return
+	}
+	ctx.upload(ctx.types.value[0] ?? 'mod')
+}
 const skipNonEssentialWarnings = computed(() => ctx.skipNonEssentialWarnings?.value ?? false)
 
 function getItemId(item: ContentItem) {
@@ -1229,7 +1238,7 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 									type="outlined"
 									size="lg"
 									:disabled="ctx.isBusy.value || ctx.disableAddContent?.value"
-									@click="ctx.uploadFiles"
+									@click="handleUploadFiles"
 								>
 									<FolderOpenIcon class="size-5" />
 									{{ formatMessage(messages.uploadFiles) }}
@@ -1523,7 +1532,7 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 							type="outlined"
 							size="lg"
 							:disabled="ctx.isBusy.value || ctx.disableAddContent?.value"
-							@click="ctx.uploadFiles"
+							@click="handleUploadFiles"
 						>
 							<FolderOpenIcon class="size-5" />
 							{{ formatMessage(messages.uploadFiles) }}

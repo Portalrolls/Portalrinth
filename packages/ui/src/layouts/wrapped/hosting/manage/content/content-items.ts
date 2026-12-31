@@ -67,7 +67,9 @@ export function primaryContentType(loader: string | undefined): ContentType {
 export function contentTypesForLoader(loader: string | undefined): ContentType[] {
 	const normalized = loader?.toLowerCase()
 	if (normalized === 'paper' || normalized === 'purpur') return ['plugin', 'datapack']
-	if (normalized === 'vanilla') return ['datapack']
+	// Vanilla servers carry no server-side mods: resource and data packs are
+	// the only content that makes sense for them.
+	if (normalized === 'vanilla') return ['datapack', 'resourcepack']
 	return ['mod', 'resourcepack', 'datapack', 'shader']
 }
 
