@@ -8,11 +8,16 @@
 //! walks its state machine, so the UI only has to ask and render.
 //!
 //! Integration contract (HTTP API guide, v0.4.2):
-//! - the process is started as `terracotta --hmcl <file>`; once the HTTP
-//!   service is up, the file holds `{"port": <port>}`;
+//! - the process is started as `terracotta --hmcl <file>`; on Windows as
+//!   `terracotta --hmcl2 <file>`, the in-process form the `--hmcl` stub
+//!   delegates to; once the HTTP service is up, the file holds
+//!   `{"port": <port>}`;
 //! - an already running instance advertises itself with a two-byte big-endian
 //!   port in `terracotta.lock` inside its data directory, so a second caller
 //!   attaches instead of spawning a rival process;
+//! - release builds send the helper's own output into
+//!   `<temp>/terracotta/<timestamp>-<pid>/application.log` and print nothing
+//!   on the console, so a failed start explains itself in that file;
 //! - every endpoint is a GET on `http://127.0.0.1:{port}`: `/meta`, `/state`
 //!   (the state machine), `/state/scanning` (host a room), `/state/guesting`
 //!   (join one), `/state/ide` (back to idle) and `/panic?peaceful=true`
@@ -23,8 +28,8 @@ use serde_json::Value;
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
-use std::time::Duration;
+use std::sync::{Arc, LazyLock};
+use std::time::{Duration, SystemTime};
 use tokio::fs;
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::{Child, Command};
@@ -103,8 +108,32 @@ pub struct TerracottaState {
     pub extra: Value,
 }
 
+/// The HTTP client for talking to the helper on the loopback interface. It
+/// has to be its own client, not the download client: that one is https-only
+/// (it fetches GitHub releases) and refuses plain `http://` URLs outright,
+/// and it may route requests through a proxy — the Windows system proxy,
+/// which VPN clients switch on and off — where `127.0.0.1` can never be
+/// reached. Loopback traffic always goes direct, over plain HTTP.
+static LOOPBACK_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
+    reqwest::Client::builder()
+        .no_proxy()
+        .connect_timeout(Duration::from_secs(3))
+        .build()
+        .expect("loopback client configuration should be valid")
+});
+
+/// The addresses the helper's HTTP API may answer on, tried in order. The
+/// documented contract is `127.0.0.1`; `::1` is the fallback for the setups
+/// that resolve `localhost` to IPv6 first.
+const LOOPBACK_HOSTS: [&str; 2] = ["127.0.0.1", "[::1]"];
+
+/// The loopback host the helper was last seen answering on, so the calls
+/// below go the same way. `None` means "not probed yet", which reads as
+/// `127.0.0.1`.
+static KNOWN_HOST: Mutex<Option<String>> = Mutex::const_new(None);
+
 fn http() -> &'static reqwest::Client {
-    &DOWNLOAD_REQWEST_CLIENT
+    &LOOPBACK_CLIENT
 }
 
 /// Where the launcher keeps the helper binary. The store directory is part of
@@ -160,7 +189,12 @@ async fn read_lock_port() -> Option<u16> {
 }
 
 async fn get(port: u16, path: &str) -> Result<Value, String> {
-    let url = format!("http://127.0.0.1:{port}{path}");
+    let host = KNOWN_HOST
+        .lock()
+        .await
+        .clone()
+        .unwrap_or_else(|| LOOPBACK_HOSTS[0].to_string());
+    let url = format!("http://{host}:{port}{path}");
     let response = http()
         .get(&url)
         .timeout(Duration::from_secs(5))
@@ -178,10 +212,27 @@ async fn get(port: u16, path: &str) -> Result<Value, String> {
     serde_json::from_str(&text).map_err(|error| format!("Terracotta {path} sent bad JSON: {error}"))
 }
 
-/// Whether a helper answers on this port, and which version it runs.
+/// Whether a helper answers on this port, and which version it runs. Each
+/// loopback host is tried in turn, and the one that answered is remembered
+/// for the calls that follow. A `/meta` that answers without a version
+/// counts as no helper; the caller's error text carries the raw details.
 async fn probe(port: u16) -> Option<String> {
-    let meta = get(port, "/meta").await.ok()?;
-    meta.get("version").and_then(Value::as_str).map(String::from)
+    for host in LOOPBACK_HOSTS {
+        let url = format!("http://{host}:{port}/meta");
+        let response = match http().get(&url).timeout(Duration::from_secs(3)).send().await
+        {
+            Ok(response) if response.status().is_success() => response,
+            _ => continue,
+        };
+        let text = response.text().await.unwrap_or_default();
+        if let Ok(meta) = serde_json::from_str::<Value>(&text)
+            && let Some(version) = meta.get("version").and_then(Value::as_str)
+        {
+            *KNOWN_HOST.lock().await = Some(host.to_string());
+            return Some(version.to_string());
+        }
+    }
+    None
 }
 
 /// Whether the helper binary is in place.
@@ -245,7 +296,10 @@ async fn download_binary_inner() -> Result<PathBuf, String> {
         .await
         .map_err(|error| format!("could not create {dir:?}: {error}"))?;
 
-    let response = http()
+    // Releases come over the download client: GitHub is https and may need
+    // the system proxy; the loopback client above is the opposite on
+    // purpose.
+    let response = DOWNLOAD_REQWEST_CLIENT
         .get(&url)
         .timeout(Duration::from_secs(120))
         .send()
@@ -351,98 +405,203 @@ pub async fn ensure_running() -> Result<u16, String> {
     }
 
     let handshake = dir.join("portalrinth.handshake.json");
-    let _ = fs::remove_file(&handshake).await;
 
-    let mut command = Command::new(&binary);
-    command.arg("--hmcl").arg(&handshake);
-    command.current_dir(&dir);
-    // A helper abandoned on an error path must not outlive this function.
-    command.kill_on_drop(true);
-    command.stdout(Stdio::piped());
-    command.stderr(Stdio::piped());
+    // The direct form first. On Windows `--hmcl` is a stub: it starts a
+    // detached copy of itself (`--hmcl2`) and exits the moment the handshake
+    // file exists, which would leave the real helper outside the launcher's
+    // control — kill_on_drop, stop_owned and the exit-time shutdown would all
+    // hold a process that is about to be gone. `--hmcl2` is that same server,
+    // run in the process we hold; unix builds only know `--hmcl`, which
+    // already runs the server in-process. If the direct form is ever
+    // rejected (a future release dropping the internal flag), the documented
+    // `--hmcl` contract is tried once more before giving up.
     #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        // Keep the helper's console out of the player's face (CREATE_NO_WINDOW).
-        command.creation_flags(0x0800_0000);
-    }
-    let mut child = command
-        .spawn()
-        .map_err(|error| format!("could not start {binary:?}: {error}"))?;
+    let forms: [&str; 2] = ["--hmcl2", "--hmcl"];
+    #[cfg(not(windows))]
+    let forms: [&str; 1] = ["--hmcl"];
 
-    // Whatever the helper prints while coming up is the only clue it gives
-    // when it does not come up (a missing DLL, an antivirus bite, a blocked
-    // port), so the last lines are kept for the error message below.
-    let stderr_lines = Arc::new(Mutex::new(Vec::<String>::new()));
-    if let Some(stderr) = child.stderr.take() {
-        let kept = stderr_lines.clone();
-        tokio::spawn(async move {
-            let mut reader = BufReader::new(stderr).lines();
-            loop {
-                match reader.next_line().await {
-                    Ok(Some(line)) => {
-                        let mut lines = kept.lock().await;
-                        lines.push(line);
-                        if lines.len() > 20 {
-                            lines.remove(0);
-                        }
-                    }
-                    _ => break,
-                }
+    let mut last_error = "the helper could not be started".to_string();
+    for form in forms {
+        let _ = fs::remove_file(&handshake).await;
+
+        let mut command = Command::new(&binary);
+        command.arg(form).arg(&handshake);
+        command.current_dir(&dir);
+        // A helper abandoned on an error path must not outlive this function.
+        command.kill_on_drop(true);
+        command.stdout(Stdio::piped());
+        command.stderr(Stdio::piped());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            // Keep the helper's console out of the player's face
+            // (CREATE_NO_WINDOW).
+            command.creation_flags(0x0800_0000);
+        }
+        let mut child = match command.spawn() {
+            Ok(child) => child,
+            Err(error) => {
+                last_error = format!("could not start {binary:?} as `terracotta {form}`: {error}");
+                continue;
             }
-        });
-    }
+        };
 
-    // The handshake file appears once the HTTP service is up (written via a
-    // tmp file and renamed, so a reader always sees complete content). A
-    // helper started from outside, visible through the lock file, counts too.
-    let mut port = None;
-    for _ in 0..40 {
-        tokio::time::sleep(Duration::from_millis(500)).await;
-        if let Ok(text) = fs::read_to_string(&handshake).await
-            && let Ok(value) = serde_json::from_str::<Value>(&text)
-            && let Some(found) = value.get("port").and_then(Value::as_u64)
-            && found > 0
-            && found <= u64::from(u16::MAX)
-        {
-            port = Some(found as u16);
-            break;
+        // Whatever the helper prints while coming up is one of the clues it
+        // gives when it does not come up (a missing DLL, an antivirus bite, a
+        // rejected argument), so the last lines are kept for the error
+        // message below. Release builds send this into the helper's own log
+        // file instead, which the error reads as well.
+        let stderr_lines = Arc::new(Mutex::new(Vec::<String>::new()));
+        if let Some(stderr) = child.stderr.take() {
+            let kept = stderr_lines.clone();
+            tokio::spawn(async move {
+                let mut reader = BufReader::new(stderr).lines();
+                loop {
+                    match reader.next_line().await {
+                        Ok(Some(line)) => {
+                            let mut lines = kept.lock().await;
+                            lines.push(line);
+                            if lines.len() > 20 {
+                                lines.remove(0);
+                            }
+                        }
+                        _ => break,
+                    }
+                }
+            });
         }
-        if let Some(found) = read_lock_port().await
-            && probe(found).await.is_some()
-        {
-            port = Some(found);
-            break;
+
+        // The handshake file appears once the HTTP service is up: the port
+        // is sent after Rocket lifts off, written through a tmp file and
+        // renamed, so a reader always sees complete content. A helper
+        // started from outside, visible through the lock file, counts too.
+        let mut reported: Option<u16> = None;
+        for _ in 0..60 {
+            tokio::time::sleep(Duration::from_millis(500)).await;
+            if let Some(found) = handshake_port(&handshake).await {
+                reported = Some(found);
+                break;
+            }
+            if let Some(found) = read_lock_port().await
+                && probe(found).await.is_some()
+            {
+                reported = Some(found);
+                break;
+            }
+            if let Ok(Some(_)) = child.try_wait() {
+                // One last look: the delegated `--hmcl` form writes the
+                // handshake file and exits back to back.
+                reported = handshake_port(&handshake).await;
+                break;
+            }
         }
-    }
-    let Some(port) = port else {
-        // Say why, with everything the helper left as a clue: whether the
-        // process still lives, and what it printed on the way.
+        let Some(port) = reported else {
+            // Say why, with everything the helper left as a clue: whether
+            // the process still lives, what it printed, and what its own log
+            // file says.
+            let exited = child.try_wait().ok().flatten();
+            let _ = child.kill().await;
+            let mut detail = match exited {
+                Some(status) => format!("; the process exited with {status}"),
+                None => "; the process is alive but never wrote its port".to_string(),
+            };
+            detail.push_str(&stderr_suffix(&stderr_lines).await);
+            detail.push_str(&log_suffix().await);
+            last_error = format!(
+                "Terracotta did not report its port in time (binary: {binary:?}, started as `terracotta {form}`{detail})"
+            );
+            continue;
+        };
+
+        // The port is sent only after the server actually listens, so the
+        // first probe normally answers at once; the retries cover a slow
+        // first launch, when an antivirus holds the fresh exe while the port
+        // is already open.
+        for _ in 0..12 {
+            if probe(port).await.is_some() {
+                *KNOWN_PORT.lock().await = Some(port);
+                *OWNED_PROCESS.lock().await = Some(OwnedProcess { child, handshake });
+                return Ok(port);
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
         let exited = child.try_wait().ok().flatten();
         let _ = child.kill().await;
         let mut detail = match exited {
-            Some(status) => format!(", the process exited with {status}"),
-            None => ", the process is alive but never wrote its port".to_string(),
+            Some(status) => format!("; the process exited with {status}"),
+            None => String::new(),
         };
-        let lines = stderr_lines.lock().await;
-        if !lines.is_empty() {
-            detail.push_str("; the helper printed: ");
-            detail.push_str(&lines.join(" | "));
-        }
-        return Err(format!(
-            "Terracotta did not report its port in time (binary: {binary:?}{detail})"
-        ));
-    };
-    if probe(port).await.is_none() {
-        let _ = child.kill().await;
-        return Err(format!(
-            "Terracotta wrote port {port} but its /meta does not answer on it"
-        ));
+        detail.push_str(&stderr_suffix(&stderr_lines).await);
+        detail.push_str(&log_suffix().await);
+        last_error = format!(
+            "Terracotta wrote port {port} but its /meta does not answer on it (binary: {binary:?}{detail})"
+        );
     }
+    Err(last_error)
+}
 
-    *KNOWN_PORT.lock().await = Some(port);
-    *OWNED_PROCESS.lock().await = Some(OwnedProcess { child, handshake });
-    Ok(port)
+/// The port the handshake file holds, when it holds one.
+async fn handshake_port(handshake: &std::path::Path) -> Option<u16> {
+    let text = fs::read_to_string(handshake).await.ok()?;
+    let value = serde_json::from_str::<Value>(&text).ok()?;
+    let found = value.get("port").and_then(Value::as_u64)?;
+    (found > 0 && found <= u64::from(u16::MAX)).then_some(found as u16)
+}
+
+/// The lines the helper printed on stderr, as an error suffix. Empty when it
+/// said nothing — release builds send this into the log file below instead.
+async fn stderr_suffix(stderr_lines: &Arc<Mutex<Vec<String>>>) -> String {
+    let lines = stderr_lines.lock().await;
+    if lines.is_empty() {
+        return String::new();
+    }
+    format!("; the helper printed: {}", lines.join(" | "))
+}
+
+/// The tail of the helper's own log file, as an error suffix. Terracotta
+/// redirects its console into
+/// `<temp>/terracotta/<timestamp>-<pid>/application.log` in release builds
+/// and prints nothing itself, so this is where a failed start explains
+/// itself; the freshest log of the last five minutes is the one this start
+/// wrote.
+async fn log_suffix() -> String {
+    let Some((path, tail)) = helper_log_tail().await else {
+        return String::new();
+    };
+    format!("; the helper's log {} says: {tail}", path.display())
+}
+
+async fn helper_log_tail() -> Option<(PathBuf, String)> {
+    let root = std::env::temp_dir().join("terracotta");
+    let mut best: Option<(SystemTime, PathBuf)> = None;
+    let mut dirs = fs::read_dir(&root).await.ok()?;
+    while let Ok(Some(entry)) = dirs.next_entry().await {
+        let log = entry.path().join("application.log");
+        let Ok(meta) = fs::metadata(&log).await else {
+            continue;
+        };
+        let Ok(modified) = meta.modified() else {
+            continue;
+        };
+        let Ok(age) = modified.elapsed() else {
+            continue;
+        };
+        if age.as_secs() > 300 {
+            continue;
+        }
+        if best.as_ref().is_none_or(|(time, _)| modified >= *time) {
+            best = Some((modified, log));
+        }
+    }
+    let (_, log) = best?;
+    let text = fs::read_to_string(&log).await.ok()?;
+    let mut lines: Vec<String> = Vec::new();
+    for line in text.lines().rev().take(8) {
+        lines.push(line.chars().take(160).collect());
+    }
+    lines.reverse();
+    let tail = lines.join(" | ");
+    (!tail.is_empty()).then_some((log, tail))
 }
 
 /// Stops a helper this launcher started. A helper of foreign origin keeps
