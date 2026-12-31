@@ -739,6 +739,25 @@ fn main() {
                     ),
             )
             .plugin(
+                "terracotta",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "terracotta_status",
+                        "terracotta_ensure",
+                        "terracotta_download",
+                        "terracotta_state",
+                        "terracotta_host",
+                        "terracotta_join",
+                        "terracotta_reset",
+                        "terracotta_quit",
+                        "terracotta_stop",
+                        "terracotta_binary_location",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "portalrinth-hosting",
                 InlinedPlugin::new()
                     .commands(&[
