@@ -19,7 +19,12 @@ import { Button, defineMessages, Input, NewModal, useVIntl } from '@modrinth/ui'
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 
 import { errorText as toErrorText } from '@/helpers/ai-error-text'
-import { terracottaExceptionOf, type TerracottaState, terracottaState } from '@/helpers/terracotta'
+import {
+	normalizeRoomCode,
+	terracottaExceptionOf,
+	type TerracottaState,
+	terracottaState,
+} from '@/helpers/terracotta'
 
 const props = defineProps<{
 	/** Joins a room by code, under the given display name. */
@@ -123,6 +128,7 @@ const failedIndex = ref<number | null>(null)
 const errorText = ref<string | null>(null)
 const address = ref<string | null>(null)
 const finished = ref(false)
+const invalidCode = ref(false)
 
 let pollTimer: ReturnType<typeof setInterval> | null = null
 let stepTimer: ReturnType<typeof setInterval> | null = null
@@ -249,8 +255,14 @@ async function tick(thisAttempt: number) {
 }
 
 async function run() {
-	const code = roomCode.value.trim()
-	if (!code) return
+	invalidCode.value = false
+	const code = normalizeRoomCode(roomCode.value)
+	if (!code) {
+		// A typo is caught before the helper is involved at all, with the
+		// field right above to fix it in.
+		invalidCode.value = true
+		return
+	}
 	stopTimers()
 	attempt += 1
 	started.value = true
@@ -280,14 +292,22 @@ async function run() {
 		await tick(thisAttempt)
 	} catch (error) {
 		if (thisAttempt !== attempt) return
-		failedIndex.value = actualIndex.value === 0 ? 0 : Math.max(1, actualIndex.value)
-		errorText.value = toErrorText(error)
+		const text = toErrorText(error)
+		// A code the helper refused is a room problem, not a helper one: the
+		// request reached the helper, so the helper is up and answering.
+		if (text.includes('room code') && actualIndex.value === 0) {
+			failedIndex.value = 1
+		} else {
+			failedIndex.value = actualIndex.value === 0 ? 0 : Math.max(1, actualIndex.value)
+		}
+		errorText.value = text
 	}
 	pollTimer = setInterval(() => void tick(thisAttempt), POLL_MS)
 }
 
 function open() {
 	roomCode.value = ''
+	invalidCode.value = false
 	playerName.value = ''
 	attempt += 1
 	stopTimers()
@@ -317,6 +337,9 @@ defineExpose({ open })
 					:label="formatMessage(messages.codeLabel)"
 					wrapper-class="w-full"
 				/>
+				<p v-if="invalidCode" class="m-0 text-sm" style="color: var(--color-red)">
+					{{ formatMessage(messages.invalid) }}
+				</p>
 				<Input
 					v-model="playerName"
 					:placeholder="formatMessage(messages.nameLabel)"

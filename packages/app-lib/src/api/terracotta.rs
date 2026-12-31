@@ -637,20 +637,156 @@ pub async fn host(player: Option<String>) -> Result<(), String> {
     Ok(())
 }
 
+/// The 34-character alphabet Terracotta's room codes are built from; `I` and
+/// `O` are deliberately absent, read as `1` and `0` instead.
+const CODE_ALPHABET: &[u8] = b"0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+/// The number a code body encodes, or `None` when a character is foreign to
+/// Terracotta's alphabet.
+fn code_value(body: &str) -> Option<u128> {
+    let mut value: u128 = 0;
+    for raw in body.chars() {
+        let index = match raw {
+            'I' => CODE_ALPHABET.iter().position(|c| *c == b'1')?,
+            'O' => CODE_ALPHABET.iter().position(|c| *c == b'0')?,
+            other if other.is_ascii() => CODE_ALPHABET.iter().position(|c| *c == other as u8)?,
+            _ => return None,
+        };
+        value = value * 34 + index as u128;
+    }
+    Some(value)
+}
+
+/// The canonical code for a body of sixteen alphabet characters.
+fn dashed_code(body: &str) -> String {
+    format!(
+        "U/{}-{}-{}-{}",
+        &body[0..4],
+        &body[4..8],
+        &body[8..12],
+        &body[12..]
+    )
+}
+
+/// Parses one strict `U/XXXX-XXXX-XXXX-XXXX` window, the way Terracotta's
+/// own parser does: dashes exactly in their slots, checksum included.
+fn window_code(window: &[char]) -> Option<String> {
+    if window[0] != 'U' || window[1] != '/' {
+        return None;
+    }
+    let body: String = window[2..].iter().collect();
+    let bytes = body.as_bytes();
+    if bytes.len() != 19
+        || !bytes
+            .iter()
+            .enumerate()
+            .all(|(i, b)| (i == 4 || i == 9 || i == 14) == (*b == b'-'))
+    {
+        return None;
+    }
+    let compact: String = body.chars().filter(|c| *c != '-').collect();
+    let value = code_value(&compact)?;
+    (value % 7 == 0).then(|| dashed_code(&compact))
+}
+
+/// Brings a room code to the one shape Terracotta's parser accepts
+/// (`U/XXXX-XXXX-XXXX-XXXX`), and the checksum (the encoded number must be a
+/// multiple of 7) is verified, so a typo is reported here instead of a bare
+/// HTTP 400 from the helper. A code standing inside copied text is picked
+/// out the way Terracotta picks it out; a code with lost or misplaced dashes
+/// is repaired, since that is what a hand-typed code usually suffers.
+fn normalize_room_code(code: &str) -> Option<String> {
+    let cleaned: String = code
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| match c {
+            '\u{2010}'..='\u{2015}' | '\u{2212}' | '\u{FE63}' | '\u{FF0D}' => '-',
+            other => other,
+        })
+        .collect::<String>()
+        .to_ascii_uppercase();
+
+    let chars: Vec<char> = cleaned.chars().collect();
+    let window = "U/XXXX-XXXX-XXXX-XXXX".len();
+    if chars.len() >= window {
+        for start in 0..=chars.len() - window {
+            if let Some(found) = window_code(&chars[start..start + window]) {
+                return Some(found);
+            }
+        }
+    }
+
+    let body: String = cleaned
+        .strip_prefix("U/")
+        .unwrap_or(&cleaned)
+        .chars()
+        .filter(|c| *c != '-')
+        .collect();
+    if body.len() == 16 && body.bytes().all(|b| b.is_ascii_alphanumeric()) {
+        let value = code_value(&body)?;
+        if value % 7 == 0 {
+            return Some(dashed_code(&body));
+        }
+    }
+    None
+}
+
 /// Joins a room by its invite code.
 pub async fn join(room: &str, player: Option<String>) -> Result<(), String> {
     let port = ensure_running().await?;
-    let code = room.trim().to_string();
-    if code.is_empty() {
-        return Err("the room code is empty".to_string());
+    let code = normalize_room_code(room).ok_or_else(|| {
+        format!(
+            "the room code {room:?} does not look like U/XXXX-XXXX-XXXX-XXXX — a single wrong \
+             character breaks it; check it against the code the host sent"
+        )
+    })?;
+
+    // A helper left in another state (an earlier attempt that never made it,
+    // or a session joined from outside) answers 400 to /state/guesting;
+    // bring it back to waiting first, the same way the page's "back" does.
+    // A helper that is hosting right now is left alone: closing somebody's
+    // room to join another is not this call's decision to make.
+    let entry = get(port, "/state").await?;
+    let state_name = entry
+        .get("state")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_string();
+    if state_name != "waiting" {
+        if state_name.starts_with("host-") {
+            return Err(
+                "the helper on this machine is hosting a room — close it on the LAN page before \
+                 joining another"
+                    .to_string(),
+            );
+        }
+        let _ = get(port, "/state/ide").await;
+        for _ in 0..10 {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            let Ok(entry) = get(port, "/state").await else {
+                break;
+            };
+            if entry.get("state").and_then(Value::as_str) == Some("waiting") {
+                break;
+            }
+        }
     }
+
     let mut path = format!("/state/guesting?room={}", urlencoding_lite(&code));
     if let Some(player) = player.as_deref()
         && !player.is_empty()
     {
         path.push_str(&format!("&player={}", urlencoding_lite(player)));
     }
-    let _ = get(port, &path).await?;
+    if let Err(error) = get(port, &path).await {
+        if error.contains("HTTP 400") {
+            return Err(format!(
+                "Terracotta rejected the room code {code} (HTTP 400): double-check it with the \
+                 host — a single wrong character breaks it"
+            ));
+        }
+        return Err(error);
+    }
     Ok(())
 }
 
@@ -712,4 +848,73 @@ pub async fn helper_directory() -> PathBuf {
 /// Whether a helper is answering right now, without touching the state.
 pub async fn is_running() -> bool {
     find_running().await.is_some()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Rebuilds Terracotta's own `from_value`: digits are read least
+    /// significant first, with the dashes pushed at 4, 8 and 12.
+    fn code_of(value: u128) -> String {
+        let mut code = String::from("U/");
+        let mut value = value;
+        for i in 0..16 {
+            let v = CODE_ALPHABET[(value % 34) as usize] as char;
+            value /= 34;
+            if i == 4 || i == 8 || i == 12 {
+                code.push('-');
+            }
+            code.push(v);
+        }
+        code
+    }
+
+    #[test]
+    fn accepts_codes_terracotta_creates() {
+        for value in [0u128, 7, 1234567 * 7, 34u128.pow(16) - 8] {
+            let code = code_of(value);
+            assert_eq!(
+                normalize_room_code(&code).as_deref(),
+                Some(code.as_str()),
+                "the canonical code must pass"
+            );
+        }
+    }
+
+    #[test]
+    fn repairs_sloppy_but_correct_codes() {
+        let code = code_of(34u128.pow(16) - 8);
+        let bare = code[2..].replace('-', "");
+        // Lowercase, dashes lost, spaces sprinkled, `U/` missing.
+        let sloppy = format!(" {} ", bare.to_lowercase());
+        assert_eq!(normalize_room_code(&sloppy).as_deref(), Some(code.as_str()));
+        // `I` and `O` are read as `1` and `0`.
+        let aliased = bare.replacen('1', "I", 1).replacen('0', "O", 1);
+        assert_eq!(
+            normalize_room_code(&aliased).as_deref(),
+            Some(code.as_str()),
+            "the aliases must map back onto the canonical code"
+        );
+        // A code standing in copied text is picked out.
+        assert_eq!(
+            normalize_room_code(&format!("код: {code} заходи!")).as_deref(),
+            Some(code.as_str())
+        );
+    }
+
+    #[test]
+    fn rejects_broken_codes() {
+        // A wrong character breaks the checksum.
+        let mut typo = code_of(0);
+        typo.replace_range(20..21, "A");
+        assert_eq!(normalize_room_code(&typo), None);
+        // A wrong shape (this is the code from the bug report screenshot).
+        assert_eq!(normalize_room_code("U/VMQU-HJ61T2XX-XXXX"), None);
+        // Cyrillic look-alikes are foreign, not aliases.
+        let mut cyrillic = code_of(7);
+        cyrillic.replace_range(2..3, "А");
+        assert_eq!(normalize_room_code(&cyrillic), None);
+        assert_eq!(normalize_room_code(""), None);
+    }
 }

@@ -103,6 +103,52 @@ export async function terracottaBinaryLocation(): Promise<string> {
 	return await invoke('plugin:terracotta|terracotta_binary_location')
 }
 
+/** The 34-character alphabet Terracotta's room codes are built from. */
+const CODE_ALPHABET = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+
+/** The number a code body encodes, or `null` when a char is foreign. */
+function codeValue(body: string): bigint | null {
+	let value = 0n
+	for (const char of body) {
+		const index = CODE_ALPHABET.indexOf(char === 'I' ? '1' : char === 'O' ? '0' : char)
+		if (index < 0) return null
+		value = value * 34n + BigInt(index)
+	}
+	return value
+}
+
+/**
+ * Brings a room code to the one shape Terracotta's parser accepts,
+ * `U/XXXX-XXXX-XXXX-XXXX`, and verifies its checksum, so a typo is caught
+ * before the helper is even asked. A code standing inside copied text is
+ * picked out the way Terracotta picks it out; a code with lost or misplaced
+ * dashes is repaired, since that is what a hand-typed code usually suffers.
+ * A single wrong character still breaks the checksum — the caller shows the
+ * "check the code" message then, instead of a bare HTTP 400 from the helper.
+ * Returns the normalised code, or `null` when the code cannot be correct.
+ */
+export function normalizeRoomCode(raw: string): string | null {
+	const cleaned = raw
+		.replace(/\s+/g, '')
+		.replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, '-')
+		.toUpperCase()
+	for (let start = cleaned.indexOf('U/'); start !== -1; start = cleaned.indexOf('U/', start + 1)) {
+		const body = cleaned.slice(start + 2, start + 21)
+		if (/^[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(body)) {
+			const value = codeValue(body.replace(/-/g, ''))
+			if (value !== null && value % 7n === 0n) return `U/${body}`
+		}
+	}
+	const body = (cleaned.startsWith('U/') ? cleaned.slice(2) : cleaned).replace(/-/g, '')
+	if (/^[0-9A-Z]{16}$/.test(body)) {
+		const value = codeValue(body)
+		if (value !== null && value % 7n === 0n) {
+			return `U/${body.slice(0, 4)}-${body.slice(4, 8)}-${body.slice(8, 12)}-${body.slice(12)}`
+		}
+	}
+	return null
+}
+
 /** Why the helper says it is in the `exception` state. */
 export type TerracottaException =
 	| 'cannot-reach-host'
