@@ -37,50 +37,50 @@ pub async fn terracotta_status() -> Result<TerracottaStatus> {
 /// downloading the release first when the binary is missing.
 #[tauri::command]
 pub async fn terracotta_ensure() -> Result<u16> {
-    Ok(terracotta::ensure_running().await?)
+    Ok(terracotta::ensure_running().await.map_err(anyhow::Error::msg)?)
 }
 
 /// Downloads the pinned release into the launcher's data directory and
 /// returns where the helper binary ended up.
 #[tauri::command]
 pub async fn terracotta_download() -> Result<PathBuf> {
-    Ok(terracotta::download_binary().await?)
+    Ok(terracotta::download_binary().await.map_err(anyhow::Error::msg)?)
 }
 
 /// The helper's current state machine position.
 #[tauri::command]
 pub async fn terracotta_state() -> Result<TerracottaState> {
-    Ok(terracotta::state().await?)
+    Ok(terracotta::state().await.map_err(anyhow::Error::msg)?)
 }
 
 /// Hosts a room for an open LAN world, under the given display name.
 #[tauri::command]
 pub async fn terracotta_host(player: Option<String>) -> Result<()> {
-    Ok(terracotta::host(player).await?)
+    Ok(terracotta::host(player).await.map_err(anyhow::Error::msg)?)
 }
 
 /// Joins a room by its invite code.
 #[tauri::command]
 pub async fn terracotta_join(room: String, player: Option<String>) -> Result<()> {
-    Ok(terracotta::join(&room, player).await?)
+    Ok(terracotta::join(&room, player).await.map_err(anyhow::Error::msg)?)
 }
 
 /// Back to idle — "close the room" and "back".
 #[tauri::command]
 pub async fn terracotta_reset() -> Result<()> {
-    Ok(terracotta::reset().await?)
+    Ok(terracotta::reset().await.map_err(anyhow::Error::msg)?)
 }
 
 /// Asks the helper to exit gracefully.
 #[tauri::command]
 pub async fn terracotta_quit() -> Result<()> {
-    Ok(terracotta::quit().await?)
+    Ok(terracotta::quit().await.map_err(anyhow::Error::msg)?)
 }
 
 /// Stops a helper this launcher started, if one is ours to stop.
 #[tauri::command]
 pub async fn terracotta_stop() -> Result<()> {
-    Ok(terracotta::stop_owned().await?)
+    Ok(terracotta::stop_owned().await.map_err(anyhow::Error::msg)?)
 }
 
 /// Where the helper binary is expected on this machine.
