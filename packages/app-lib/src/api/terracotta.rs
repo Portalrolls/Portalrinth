@@ -280,11 +280,11 @@ async fn download_binary_inner() -> Result<PathBuf, String> {
     };
     let target = binary_path();
     if found != target {
-        fs::rename(&found, &target)
-            .await
-            .or_else(|_| async { fs::copy(&found, &target).await.map(|_| ()) })
-            .await
-            .map_err(|error| format!("could not move {found:?} into place: {error}"))?;
+        if fs::rename(&found, &target).await.is_err() {
+            fs::copy(&found, &target)
+                .await
+                .map_err(|error| format!("could not move {found:?} into place: {error}"))?;
+        }
     }
     #[cfg(unix)]
     {
