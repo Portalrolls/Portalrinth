@@ -293,6 +293,10 @@ const messages = defineMessages({
 		id: 'portalrinth.settings.accent-places.updateall',
 		defaultMessage: '"Update all" button',
 	},
+	placeShared: {
+		id: 'portalrinth.settings.accent-places.shared',
+		defaultMessage: 'Shared instance badge',
+	},
 	placeClock: {
 		id: 'portalrinth.settings.accent-places.clock',
 		defaultMessage: 'Clock time icon',
@@ -324,6 +328,7 @@ const placeMessages: Record<IconsAccentPlace, { id: string; defaultMessage: stri
 	shortcuts: messages.placeShortcuts,
 	running: messages.placeRunning,
 	server: messages.placeServer,
+	shared: messages.placeShared,
 }
 
 type AppearanceSettingsState = {

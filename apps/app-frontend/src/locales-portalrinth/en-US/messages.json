@@ -398,30 +398,16 @@
 	"app.library.search.type.shader": {
 		"message": "Has shader packs"
 	},
-	"app.lan.action.publish": {
-		"message": "Open LAN"
-	},
+	"app.lan.action.publish": "Open to friends",
 	"app.lan.action.unpublish": {
 		"message": "Stop"
 	},
-	"app.lan.copied": {
-		"message": "Address copied"
-	},
-	"app.lan.description": {
-		"message": "Open a world to LAN in Minecraft, then publish it from here."
-	},
-	"app.lan.empty-description": {
-		"message": "Start an instance and it will show up here."
-	},
-	"app.lan.empty-heading": {
-		"message": "Nothing is running"
-	},
-	"app.lan.error-heading": {
-		"message": "Failed to read running instances"
-	},
-	"app.lan.heading": {
-		"message": "LAN"
-	},
+	"app.lan.copied": "Copied",
+	"app.lan.description": "Play together over the internet: open the world to LAN in Minecraft, and share it with friends from here.",
+	"app.lan.empty-description": "Start an instance and it will show up here.",
+	"app.lan.empty-heading": "Nothing is running",
+	"app.lan.error-heading": "Failed to read running instances",
+	"app.lan.heading": "LAN",
 	"app.lan.published": {
 		"message": "Published at {address}"
 	},
@@ -1503,12 +1489,8 @@
 	"app.sidebar.add-friend": {
 		"message": "Add a friend"
 	},
-	"app.lan.players": {
-		"message": "In the world"
-	},
-	"app.lan.players.none": {
-		"message": "Nobody is in the world yet"
-	},
+	"app.lan.players": "In the world",
+	"app.lan.players.none": "Nobody is in the world yet",
 	"app.lan.action.copy": {
 		"message": "Copy the address"
 	},
@@ -5531,7 +5513,7 @@
 		"message": "Platform badge on a project page"
 	},
 	"portalrinth.settings.accent-places.updateall": {
-		"message": "\"Update all\" button"
+		"message": "Update button and icons"
 	},
 	"portalrinth.settings.accent-places.clock": {
 		"message": "Clock time icon"
@@ -6231,5 +6213,89 @@
 	},
 	"app.settings.connections.ms": {
 		"message": "{n} ms"
-	}
+	},
+	"portalrinth.settings.accent-places.shared": {
+		"message": "Shared instance badge"
+	},
+	"app.nav.lan": "LAN",
+	"app.lan.join-button": "Join by code",
+	"app.lan.join.description": "Got a code from a friend? Enter it and the world appears in your multiplayer list.",
+	"app.lan.room.title": "The room is open",
+	"app.lan.room.host-hint": "Friends join with the code above, or by double-clicking \"Terracotta Lobby\" in Minecraft.",
+	"app.lan.room.guest-hint": "Connected. The world also shows up in your multiplayer list.",
+	"app.lan.room.waiting-scan": "Waiting for a world opened to LAN in Minecraft…",
+	"app.lan.room.starting": "The room is coming up…",
+	"app.lan.room.connecting": "Connecting to the room…",
+	"app.lan.room.reaching": "Reaching the host's world…",
+	"app.lan.room.close": "Close the room",
+	"app.lan.room.leaving": "Leave the room",
+	"app.lan.room.exception": "The connection broke",
+	"app.lan.room.exception.cannot-reach-host": "The host's room is closed or the network is unstable.",
+	"app.lan.room.exception.host-connection-lost": "The connection to the host was lost.",
+	"app.lan.room.exception.guest-crashed": "Your Terracotta helper crashed.",
+	"app.lan.room.exception.host-crashed": "The host's Terracotta helper crashed.",
+	"app.lan.room.exception.host-world-gone": "The host left the world, so the room closed.",
+	"app.lan.room.exception.protocol-error": "Something went wrong on the way here.",
+	"app.lan.room.players": "In the room",
+	"app.lan.room.copy-code": "Copy the code",
+	"app.lan.room.host-tag": "Host",
+	"app.lan.room.host-again": "Open to friends again",
+	"app.lan.room-closed": "The room is closed",
+	"app.lan.card.closed": "Waiting for a world",
+	"app.lan.card.closed-hint": "In Minecraft, press Esc, then \"Open to LAN\" and \"Start LAN World\". The card notices it by itself.",
+	"app.lan.card.ready": "World is open",
+	"app.lan.card.ready-hint": "The world is open on port {port}. Open it to friends and they can join from anywhere.",
+	"app.lan.card.lost": "Connection lost",
+	"app.lan.mode.survival": "Survival",
+	"app.lan.mode.creative": "Creative",
+	"app.lan.mode.adventure": "Adventure",
+	"app.lan.mode.spectator": "Spectator",
+	"app.lan.mode.hardcore": "Hardcore",
+	"app.lan.flow.header": "Opening the world to friends",
+	"app.lan.flow.node.build": "Your instance",
+	"app.lan.flow.node.relay": "Terracotta",
+	"app.lan.flow.node.friends": "Friends",
+	"app.lan.flow.explain": "Your world stays on this computer. Terracotta links your friends to it over its own network, so they can join from anywhere without opening ports.",
+	"app.lan.flow.service.title": "Starting Terracotta",
+	"app.lan.flow.service.description": "The local helper that carries the connections",
+	"app.lan.flow.world.title": "Finding the world",
+	"app.lan.flow.world.description": "Waiting for a world opened to LAN in Minecraft",
+	"app.lan.flow.room.title": "Opening the room",
+	"app.lan.flow.room.description": "The mesh your friends are invited into",
+	"app.lan.flow.tunnel.title": "Connecting the network",
+	"app.lan.flow.tunnel.description": "A tunnel players will come through",
+	"app.lan.flow.done.title": "The world is open",
+	"app.lan.flow.done.description": "Send this code to your friends: they press \"Join by code\" on this page, or double-click the \"Terracotta Lobby\" server in Minecraft.",
+	"app.lan.flow.failed.title": "Stopped at \"{step}\"",
+	"app.lan.flow.failed.service": "Terracotta did not start. The first start downloads it, which needs internet; try again in a minute.",
+	"app.lan.flow.failed.world": "No world open to LAN was found. In Minecraft press Esc, then \"Open to LAN\" and \"Start LAN World\", and try again.",
+	"app.lan.flow.failed.room": "The room could not be opened. Check the internet connection and retry.",
+	"app.lan.flow.failed.tunnel": "The network could not come up. Check the internet connection and retry.",
+	"app.lan.flow.details": "Details",
+	"app.lan.flow.retry": "Try again",
+	"app.lan.flow.close": "Close",
+	"app.lan.flow.done": "Done",
+	"app.lan.flow.copy": "Copy",
+	"app.lan.join.header": "Join by code",
+	"app.lan.join.code.label": "Room code",
+	"app.lan.join.code.placeholder": "U/XXXX-XXXX-XXXX-XXXX",
+	"app.lan.join.name.label": "Your name (optional)",
+	"app.lan.join.start": "Join the room",
+	"app.lan.join.invalid": "Enter the code the host sent, e.g. U/ABCD-EF12-GH34-IK56.",
+	"app.lan.join.node.me": "You",
+	"app.lan.join.node.relay": "Terracotta",
+	"app.lan.join.node.host": "Host's world",
+	"app.lan.join.explain": "Once you are in, the world also appears in the multiplayer list as \"Terracotta Lobby\" — double-click it to play.",
+	"app.lan.join.service.title": "Starting Terracotta",
+	"app.lan.join.service.description": "The local helper that carries the connections",
+	"app.lan.join.network.title": "Connecting to the room",
+	"app.lan.join.network.description": "Building the tunnel to the host",
+	"app.lan.join.starting.title": "Reaching the world",
+	"app.lan.join.starting.description": "The host's world is being brought to you",
+	"app.lan.join.done.title": "You are in the room",
+	"app.lan.join.done.description": "The world answers on this address. Add it as a server in Minecraft, or find \"Terracotta Lobby\" in the multiplayer list.",
+	"app.lan.join.failed.title": "Stopped at \"{step}\"",
+	"app.lan.join.failed.service": "Terracotta did not start. The first start downloads it, which needs internet; try again in a minute.",
+	"app.lan.join.failed.network": "The room could not be joined. Check the code and the internet connection, then try again.",
+	"app.lan.join.failed.starting": "The host's world did not answer. It may have closed; ask the host for a fresh code."
 }

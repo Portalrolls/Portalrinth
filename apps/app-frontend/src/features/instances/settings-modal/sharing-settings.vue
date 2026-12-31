@@ -67,11 +67,13 @@
 			</Table>
 		</section>
 
+		<!-- The controls component listens for can-unlink/unlink/unlinking:
+			passing can-unpublish hid the "stop sharing" button for good. -->
 		<SharedInstanceInstallationSettingsControls
-			can-unpublish
+			can-unlink
 			:busy="isBusy"
-			:unpublishing="unpublishing"
-			:unpublish="unpublishSharedInstance"
+			:unlinking="unpublishing"
+			:unlink="unpublishSharedInstance"
 		/>
 
 		<ConfirmRevokeSharedInstanceInviteModal ref="revokeInviteModal" @revoke="revokeInvite" />

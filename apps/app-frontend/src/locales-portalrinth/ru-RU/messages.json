@@ -2598,36 +2598,20 @@
 	"app.lan.action.open-in-game.hint": {
 		"message": "В Minecraft откройте мир для сети: E, затем «Открыть для сети». Страница найдёт его сама."
 	},
-	"app.lan.action.publish": {
-		"message": "Открыть LAN"
-	},
+	"app.lan.action.publish": "Открыть друзьям",
 	"app.lan.action.unpublish": {
 		"message": "Остановить"
 	},
-	"app.lan.card.closed": {
-		"message": "Ждём мир"
-	},
-	"app.lan.card.closed-hint": {
-		"message": "В Minecraft нажмите Esc, затем «Открыть для сети» и «Начать». Карточка заметит это сама."
-	},
+	"app.lan.card.closed": "Ждём мир",
+	"app.lan.card.closed-hint": "В Minecraft нажмите Esc, затем «Открыть для сети» и «Начать мир LAN». Карточка заметит это сама.",
 	"app.lan.card.live-hint": {
 		"message": "Друзья добавляют этот адрес как сервер в Minecraft."
 	},
-	"app.lan.card.lost": {
-		"message": "Связь потеряна"
-	},
-	"app.lan.card.ready": {
-		"message": "Мир открыт"
-	},
-	"app.lan.card.ready-hint": {
-		"message": "Мир открыт на порту {port}. Откройте его друзьям — и они смогут зайти откуда угодно."
-	},
-	"app.lan.copied": {
-		"message": "Адрес скопирован"
-	},
-	"app.lan.description": {
-		"message": "Играйте вместе через интернет: откройте мир для сети в Minecraft и поделитесь им с друзьями отсюда."
-	},
+	"app.lan.card.lost": "Соединение потеряно",
+	"app.lan.card.ready": "Мир открыт",
+	"app.lan.card.ready-hint": "Мир открыт на порту {port}. Откройте его друзьям — они смогут зайти откуда угодно.",
+	"app.lan.copied": "Скопировано",
+	"app.lan.description": "Играйте по интернету: откройте мир в Minecraft «Для сети» и расшарьте его друзьям отсюда.",
 	"app.lan.details.data-packs": {
 		"message": "Наборы данных"
 	},
@@ -2673,117 +2657,57 @@
 	"app.lan.details.world-closed": {
 		"message": "пока не открыт для сети"
 	},
-	"app.lan.empty-description": {
-		"message": "Запустите сборку — она появится здесь."
-	},
-	"app.lan.empty-heading": {
-		"message": "Ничего не запущено"
-	},
-	"app.lan.error-heading": {
-		"message": "Не удалось прочитать запущенные сборки"
-	},
+	"app.lan.empty-description": "Запустите сборку — и она появится здесь.",
+	"app.lan.empty-heading": "Ничего не запущено",
+	"app.lan.error-heading": "Не удалось прочитать запущенные сборки",
 	"app.lan.flow.account.description": {
 		"message": "Ретранслятор узнаёт, кто открывает мир, и выдаёт токен"
 	},
 	"app.lan.flow.account.title": {
 		"message": "Проверяем аккаунт"
 	},
-	"app.lan.flow.close": {
-		"message": "Закрыть"
-	},
-	"app.lan.flow.copy": {
-		"message": "Копировать"
-	},
-	"app.lan.flow.details": {
-		"message": "Подробности"
-	},
-	"app.lan.flow.done": {
-		"message": "Готово"
-	},
-	"app.lan.flow.done.description": {
-		"message": "Отправьте этот адрес друзьям: в Minecraft они добавляют его как сервер."
-	},
-	"app.lan.flow.done.title": {
-		"message": "Мир открыт"
-	},
-	"app.lan.flow.explain": {
-		"message": "Мир остаётся на вашем компьютере. Ретранслятор только передаёт соединение, поэтому друзья заходят откуда угодно, а открывать порты не нужно."
-	},
+	"app.lan.flow.close": "Закрыть",
+	"app.lan.flow.copy": "Копировать",
+	"app.lan.flow.details": "Подробности",
+	"app.lan.flow.done": "Готово",
+	"app.lan.flow.done.description": "Отправьте код друзьям: они нажмут «Войти по коду» на этой странице или дважды щёлкнут сервер «Terracotta Lobby» в Minecraft.",
+	"app.lan.flow.done.title": "Мир открыт",
+	"app.lan.flow.explain": "Мир остаётся на вашем компьютере. Terracotta связывает друзей с ним через свою сеть — заходить можно откуда угодно, без проброса портов.",
 	"app.lan.flow.failed.account": {
 		"message": "Ретранслятор не принял аккаунт. Нужен аккаунт Microsoft или Ely.by; обычно помогает войти в него заново."
 	},
 	"app.lan.flow.failed.session": {
 		"message": "Ретранслятор не выдал адрес. Возможно, он сейчас занят — попробуйте через минуту."
 	},
-	"app.lan.flow.failed.title": {
-		"message": "Остановились на шаге «{step}»"
-	},
-	"app.lan.flow.failed.tunnel": {
-		"message": "Не удалось открыть туннель. Проверьте интернет и что брандмауэр выпускает лаунчер в сеть."
-	},
-	"app.lan.flow.failed.world": {
-		"message": "Мир больше не открыт для сети. Откройте его в игре снова и повторите."
-	},
-	"app.lan.flow.header": {
-		"message": "Открываем мир друзьям"
-	},
-	"app.lan.flow.node.build": {
-		"message": "Ваша сборка"
-	},
-	"app.lan.flow.node.friends": {
-		"message": "Активация"
-	},
-	"app.lan.flow.node.relay": {
-		"message": "Ретранслятор"
-	},
-	"app.lan.flow.retry": {
-		"message": "Повторить"
-	},
+	"app.lan.flow.failed.title": "Остановилось на «{step}»",
+	"app.lan.flow.failed.tunnel": "Сеть не поднялась. Проверьте интернет и попробуйте снова.",
+	"app.lan.flow.failed.world": "Открытый для сети мир не найден. В Minecraft нажмите Esc, затем «Открыть для сети» и «Начать мир LAN», и попробуйте снова.",
+	"app.lan.flow.header": "Открываем мир друзьям",
+	"app.lan.flow.node.build": "Ваша сборка",
+	"app.lan.flow.node.friends": "Друзья",
+	"app.lan.flow.node.relay": "Terracotta",
+	"app.lan.flow.retry": "Попробовать снова",
 	"app.lan.flow.session.description": {
 		"message": "Ретранслятор резервирует для мира публичный адрес"
 	},
 	"app.lan.flow.session.title": {
 		"message": "Получаем адрес"
 	},
-	"app.lan.flow.tunnel.description": {
-		"message": "Соединение, через которое придут игроки"
-	},
-	"app.lan.flow.tunnel.title": {
-		"message": "Открываем туннель"
-	},
-	"app.lan.flow.world.description": {
-		"message": "Мир, открытый для сети в Minecraft"
-	},
-	"app.lan.flow.world.title": {
-		"message": "Ищем мир"
-	},
-	"app.lan.heading": {
-		"message": "LAN"
-	},
+	"app.lan.flow.tunnel.description": "Туннель, через который придут игроки",
+	"app.lan.flow.tunnel.title": "Соединяем сеть",
+	"app.lan.flow.world.description": "Ждём мир, открытый в Minecraft «Для сети»",
+	"app.lan.flow.world.title": "Ищем мир",
+	"app.lan.heading": "LAN",
 	"app.lan.hint": {
 		"message": "Открыть LAN"
 	},
-	"app.lan.mode.adventure": {
-		"message": "Приключение"
-	},
-	"app.lan.mode.creative": {
-		"message": "Творческий"
-	},
-	"app.lan.mode.hardcore": {
-		"message": "Хардкор"
-	},
-	"app.lan.mode.spectator": {
-		"message": "Наблюдатель"
-	},
-	"app.lan.mode.survival": {
-		"message": "Выживание"
-	},
-	"app.lan.players": {
-		"message": "В мире"
-	},
-	"app.lan.players.none": {
-		"message": "В мире пока никого нет"
-	},
+	"app.lan.mode.adventure": "Приключение",
+	"app.lan.mode.creative": "Творческий",
+	"app.lan.mode.hardcore": "Хардкор",
+	"app.lan.mode.spectator": "Наблюдатель",
+	"app.lan.mode.survival": "Выживание",
+	"app.lan.players": "В мире",
+	"app.lan.players.none": "В мире пока никого нет",
 	"app.lan.published": {
 		"message": "Опубликовано по адресу {address}"
 	},
@@ -8092,7 +8016,7 @@
 		"message": "Иконка горячих клавиш"
 	},
 	"portalrinth.settings.accent-places.updateall": {
-		"message": "Кнопка «Обновить всё»"
+		"message": "Кнопка и иконки обновления"
 	},
 	"portalrinth.settings.background.blur.description": {
 		"message": "Смягчает её, чтобы она не спорила с тем, что поверх."
@@ -9077,5 +9001,60 @@
 	},
 	"app.plugins.permissions.scope": {
 		"message": "Отчёт построен только по манифесту плагина."
-	}
+	},
+	"portalrinth.settings.accent-places.shared": {
+		"message": "Бейдж «Общая» у сборки"
+	},
+	"app.nav.lan": "LAN",
+	"app.lan.join-button": "Войти по коду",
+	"app.lan.join.description": "Друг прислал код? Введите его — и мир появится в вашем списке серверов.",
+	"app.lan.room.title": "Комната открыта",
+	"app.lan.room.host-hint": "Друзья заходят по коду выше или двойным щелчком по серверу «Terracotta Lobby» в Minecraft.",
+	"app.lan.room.guest-hint": "Вы подключились. Мир также появится в вашем списке серверов.",
+	"app.lan.room.waiting-scan": "Ждём мир, открытый в Minecraft «Для сети»…",
+	"app.lan.room.starting": "Комната создаётся…",
+	"app.lan.room.connecting": "Подключаемся к комнате…",
+	"app.lan.room.reaching": "Добираемся до мира хоста…",
+	"app.lan.room.close": "Закрыть комнату",
+	"app.lan.room.leaving": "Выйти из комнаты",
+	"app.lan.room.exception": "Соединение прервалось",
+	"app.lan.room.exception.cannot-reach-host": "Комната хоста закрыта или сеть нестабильна.",
+	"app.lan.room.exception.host-connection-lost": "Соединение с хостом потеряно.",
+	"app.lan.room.exception.guest-crashed": "Помощник Terracotta на вашей стороне упал.",
+	"app.lan.room.exception.host-crashed": "Помощник Terracotta на стороне хоста упал.",
+	"app.lan.room.exception.host-world-gone": "Хост вышел из мира, и комната закрылась.",
+	"app.lan.room.exception.protocol-error": "Что-то пошло не так по дороге сюда.",
+	"app.lan.room.players": "В комнате",
+	"app.lan.room.copy-code": "Скопировать код",
+	"app.lan.room.host-tag": "Хост",
+	"app.lan.room.host-again": "Открыть друзьям снова",
+	"app.lan.room-closed": "Комната закрыта",
+	"app.lan.flow.service.title": "Запускаем Terracotta",
+	"app.lan.flow.service.description": "Локальный помощник, через который идут подключения",
+	"app.lan.flow.room.title": "Открываем комнату",
+	"app.lan.flow.room.description": "Сеть, в которую приглашаются друзья",
+	"app.lan.flow.failed.service": "Terracotta не запустился. Первый запуск скачивает его — нужен интернет; попробуйте через минуту.",
+	"app.lan.flow.failed.room": "Комнату открыть не удалось. Проверьте интернет и попробуйте снова.",
+	"app.lan.join.header": "Вход по коду",
+	"app.lan.join.code.label": "Код комнаты",
+	"app.lan.join.code.placeholder": "U/XXXX-XXXX-XXXX-XXXX",
+	"app.lan.join.name.label": "Ваше имя (необязательно)",
+	"app.lan.join.start": "Войти в комнату",
+	"app.lan.join.invalid": "Введите код, который прислал хост, например U/ABCD-EF12-GH34-IK56.",
+	"app.lan.join.node.me": "Вы",
+	"app.lan.join.node.relay": "Terracotta",
+	"app.lan.join.node.host": "Мир хоста",
+	"app.lan.join.explain": "После входа мир также появится в списке серверов как «Terracotta Lobby» — дважды щёлкните по нему, чтобы играть.",
+	"app.lan.join.service.title": "Запускаем Terracotta",
+	"app.lan.join.service.description": "Локальный помощник, через который идут подключения",
+	"app.lan.join.network.title": "Подключаемся к комнате",
+	"app.lan.join.network.description": "Строим туннель к хосту",
+	"app.lan.join.starting.title": "Добираемся до мира",
+	"app.lan.join.starting.description": "Мир хоста подтягивается к вам",
+	"app.lan.join.done.title": "Вы в комнате",
+	"app.lan.join.done.description": "Мир отвечает по этому адресу. Добавьте его сервером в Minecraft или найдите «Terracotta Lobby» в списке серверов.",
+	"app.lan.join.failed.title": "Остановилось на «{step}»",
+	"app.lan.join.failed.service": "Terracotta не запустился. Первый запуск скачивает его — нужен интернет; попробуйте через минуту.",
+	"app.lan.join.failed.network": "Комнату не удалось открыть. Проверьте код и интернет, затем попробуйте снова.",
+	"app.lan.join.failed.starting": "Мир хоста не ответил. Возможно, он закрылся — попросите у хоста свежий код."
 }

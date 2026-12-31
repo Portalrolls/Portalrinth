@@ -23,7 +23,7 @@
 				v-else
 				:tooltip="sharedInstanceTooltip"
 				:aria-label="formatMessage(messages.sharedBadgeLabel)"
-				class="!border-blue !bg-highlight-blue !text-blue"
+				class="portalrinth-accent-shared-badge !border-blue !bg-highlight-blue !text-blue"
 			>
 				{{ formatMessage(messages.sharedBadge) }}
 				<UnknownIcon class="block size-4 shrink-0 text-current" aria-hidden="true" />

@@ -22,6 +22,11 @@ export default new createRouter({
 			component: () => import('@/pages/Ai.vue'),
 		},
 		{
+			path: '/lan',
+			name: 'Lan',
+			component: () => import('@/pages/Lan.vue'),
+		},
+		{
 			path: '/hosting/manage/',
 			name: 'Servers',
 			component: () => import('@/platform/adapters/hosting/servers-page.vue'),

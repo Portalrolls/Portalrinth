@@ -70,6 +70,7 @@ pub mod portalrinth_fonts;
 pub mod portalrinth_bedrock;
 pub mod portalrinth_hosting;
 pub mod portalrinth_lan;
+pub mod terracotta;
 pub mod portalrinth_music;
 pub mod portalrinth_offline_auth;
 pub mod portalrinth_archive;

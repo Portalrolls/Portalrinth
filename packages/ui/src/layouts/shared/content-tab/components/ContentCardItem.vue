@@ -414,7 +414,7 @@ const installTooltip = computed(() => {
 							: formatMessage(commonMessages.updateAvailableLabel)
 					"
 					:disabled="isDisabled"
-					class="hover:!bg-green focus-visible:!bg-green hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
+					class="portalrinth-accent-download"
 					@click="emit('update')"
 				>
 					<DownloadIcon class="size-5" />

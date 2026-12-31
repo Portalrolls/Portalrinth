@@ -1605,7 +1605,7 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 					type="quiet"
 					color="green"
 					:disabled="loadingUpdateAll"
-					class="hover:!bg-green focus-visible:!bg-green hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
+					class="portalrinth-accent-download"
 					@click="promptUpdateSelected"
 				>
 					<DownloadIcon />

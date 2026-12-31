@@ -22,6 +22,7 @@ import {
 	PlusIcon,
 	RefreshCwIcon,
 	ReportIcon,
+	RadioTowerIcon,
 	ServerIcon,
 	SettingsIcon,
 	ShirtIcon,
@@ -896,6 +897,10 @@ const messages = defineMessages({
 	hostingTab: {
 		id: 'app.nav.modrinth-hosting',
 		defaultMessage: 'Modrinth Hosting',
+	},
+	lan: {
+		id: 'app.nav.lan',
+		defaultMessage: 'LAN',
 	},
 	screenshots: {
 		id: 'app.nav.screenshots',
@@ -2995,6 +3000,14 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				:is-subpage="(r) => r.path.startsWith('/hosting')"
 			>
 				<ServerIcon />
+			</NavButton>
+			<NavButton
+				v-tooltip.right="formatMessage(messages.lan)"
+				to="/lan"
+				:is-primary="(r) => r.path === '/lan'"
+				:is-subpage="(r) => r.path.startsWith('/lan')"
+			>
+				<RadioTowerIcon />
 			</NavButton>
 			<NavButton
 				v-for="entry in pluginNavPages"

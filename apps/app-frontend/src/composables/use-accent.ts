@@ -627,6 +627,7 @@ export type IconsAccentPlace =
 	| 'shortcuts'
 	| 'running'
 	| 'server'
+	| 'shared'
 
 export const ICONS_ACCENT_PLACES: IconsAccentPlace[] = [
 	'brand',
@@ -636,6 +637,7 @@ export const ICONS_ACCENT_PLACES: IconsAccentPlace[] = [
 	'shortcuts',
 	'running',
 	'server',
+	'shared',
 ]
 
 const PLACES_KEY = 'portalrinth-icons-accent-places'
@@ -656,8 +658,11 @@ html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}platform .portalrinth-accent-platform {
         color: ${ACCENT_COLOR} !important;
 }
 
-/* The green "update all" button wears the accent instead of green. */
-html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}updateall .portalrinth-accent-update-all {
+/* Every green update control - the "Update all" button, the update
+   icon on a content row, the selection bar's update button - wears
+   the accent instead of green. */
+html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}updateall .portalrinth-accent-update-all,
+html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}updateall .portalrinth-accent-download {
         --button-color: ${ACCENT_COLOR} !important;
 }
 
@@ -691,6 +696,14 @@ html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}running .portalrinth-accent-running-pil
 /* The server page's restart and stop buttons. */
 html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}server .portalrinth-accent-server {
         --button-color: ${ACCENT_COLOR} !important;
+}
+
+/* The blue "Shared" badge on a shared instance's header follows the
+   accent the same way the running pill does. */
+html.${ICONS_CLASS}.${PLACE_CLASS_PREFIX}shared .portalrinth-accent-shared-badge {
+		border-color: color-mix(in srgb, ${ACCENT_COLOR} 45%, transparent) !important;
+		background-color: color-mix(in srgb, ${ACCENT_COLOR} 16%, transparent) !important;
+		color: ${ACCENT_COLOR} !important;
 }
 
 /* The account provider marks in the messenger (the profile card and the

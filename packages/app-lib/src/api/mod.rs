@@ -23,6 +23,7 @@ pub mod instance_recovery;
 pub mod java_providers;
 pub mod jre;
 pub mod lan;
+pub mod terracotta;
 pub mod launcher_search;
 pub mod logs;
 pub mod metadata;

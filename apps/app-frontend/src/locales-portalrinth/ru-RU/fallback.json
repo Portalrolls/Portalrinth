@@ -5716,5 +5716,4337 @@
 	},
 	"version.uploaded-by": {
 		"message": "Загрузил"
+	},
+	"servers.hosting.accept": {
+		"message": "Чтобы продолжить, примите лицензионное соглашение Minecraft (EULA)."
+	},
+	"servers.hosting.access": {
+		"message": "Доступ"
+	},
+	"servers.hosting.account": {
+		"message": "Чтобы указать платёжные данные, нужен аккаунт Modrinth."
+	},
+	"servers.hosting.actions": {
+		"message": "Действия"
+	},
+	"servers.hosting.address": {
+		"message": "Скопировать адрес сервера"
+	},
+	"servers.hosting.advanced": {
+		"message": "Дополнительные свойства"
+	},
+	"servers.hosting.agree": {
+		"message": "Я подтверждаю, что прочитал и согласен с"
+	},
+	"servers.hosting.agreeFull": {
+		"message": "Я подтверждаю, что прочитал и согласен с лицензионным соглашением Minecraft (EULA)"
+	},
+	"servers.hosting.all": {
+		"message": "Все серверы"
+	},
+	"servers.hosting.allocationExample": {
+		"message": "Например: Дополнительный порт"
+	},
+	"servers.hosting.back": {
+		"message": "Вернуться ко всем серверам"
+	},
+	"servers.hosting.backup": {
+		"message": "Бэкап"
+	},
+	"servers.hosting.backupError": {
+		"message": "Ошибка при создании бэкапа"
+	},
+	"servers.hosting.backupExists": {
+		"message": "Бэкап с именем {name} уже существует."
+	},
+	"servers.hosting.backupWarning": {
+		"message": "Сначала стоит сделать <backup>бэкап</backup>. Операция необратима и может навсегда изменить мир или файлы сервера."
+	},
+	"servers.hosting.backups": {
+		"message": "Бэкапы"
+	},
+	"servers.hosting.billing": {
+		"message": "Перейти к настройкам оплаты"
+	},
+	"servers.hosting.broken": {
+		"message": "Повреждённые сборки"
+	},
+	"servers.hosting.cancel": {
+		"message": "Отмена"
+	},
+	"servers.hosting.change": {
+		"message": "Изменить"
+	},
+	"servers.hosting.cheats": {
+		"message": "Разрешить читы"
+	},
+	"servers.hosting.check": {
+		"message": "Проверить"
+	},
+	"servers.hosting.checking": {
+		"message": "Проверяем доступность..."
+	},
+	"servers.hosting.close": {
+		"message": "Закрыть окно входа"
+	},
+	"servers.hosting.command": {
+		"message": "Команда запуска"
+	},
+	"servers.hosting.commandDescription": {
+		"message": "Команда, которая выполняется при запуске сервера."
+	},
+	"servers.hosting.configuring": {
+		"message": "Настраиваем сервер..."
+	},
+	"servers.hosting.confirm": {
+		"message": "Подтвердить изменение"
+	},
+	"servers.hosting.connect": {
+		"message": "Друзья могут подключаться к серверу по этому адресу."
+	},
+	"servers.hosting.connection": {
+		"message": "Не удалось подключиться к серверу."
+	},
+	"servers.hosting.console": {
+		"message": "Консоль"
+	},
+	"servers.hosting.contact": {
+		"message": "Обратитесь в поддержку Modrinth."
+	},
+	"servers.hosting.content": {
+		"message": "Контент"
+	},
+	"servers.hosting.copied": {
+		"message": "Адрес сервера скопирован"
+	},
+	"servers.hosting.copiedText": {
+		"message": "Адрес сервера скопирован в буфер обмена."
+	},
+	"servers.hosting.copy": {
+		"message": "Копировать ID"
+	},
+	"servers.hosting.copyValue": {
+		"message": "Копировать"
+	},
+	"servers.hosting.createBackup": {
+		"message": "Создать бэкап"
+	},
+	"servers.hosting.createPort": {
+		"message": "Создать порт"
+	},
+	"servers.hosting.custom": {
+		"message": "Свой выбор"
+	},
+	"servers.hosting.data": {
+		"message": "Данные сервера"
+	},
+	"servers.hosting.debug": {
+		"message": "Скачать WS-отладку (JSON)"
+	},
+	"servers.hosting.defaultValue": {
+		"message": "По умолчанию"
+	},
+	"servers.hosting.deletePort": {
+		"message": "Удаляем порт"
+	},
+	"servers.hosting.deleted": {
+		"message": "Файл удалён"
+	},
+	"servers.hosting.different": {
+		"message": "Этот тариф уже активен на сервере — выберите другой."
+	},
+	"servers.hosting.difficulty": {
+		"message": "Сложность"
+	},
+	"servers.hosting.discount": {
+		"message": "Выгода 16%"
+	},
+	"servers.hosting.dismiss": {
+		"message": "Не удалось скрыть уведомление"
+	},
+	"servers.hosting.dns": {
+		"message": "DNS-записи"
+	},
+	"servers.hosting.domain": {
+		"message": "Подключите свой домен к серверу через собственные DNS-записи."
+	},
+	"servers.hosting.domainError": {
+		"message": "Ошибка при проверке доступности"
+	},
+	"servers.hosting.domainUsed": {
+		"message": "Этот поддомен уже занят."
+	},
+	"servers.hosting.downgrade": {
+		"message": "Платить сейчас не нужно. Понижение вступит в силу в конце текущего периода оплаты."
+	},
+	"servers.hosting.drop": {
+		"message": "Убирать клиентские моды"
+	},
+	"servers.hosting.dropDescription": {
+		"message": "Удалять файлы только для клиента при установке сборок вместо отключения их на сервере. Применяется со следующей установки."
+	},
+	"servers.hosting.dropError": {
+		"message": "Не удалось изменить настройку клиентских модов"
+	},
+	"servers.hosting.emptyName": {
+		"message": "Имя сервера не может быть пустым."
+	},
+	"servers.hosting.error": {
+		"message": "Произошла ошибка."
+	},
+	"servers.hosting.errorMessage": {
+		"message": "Текст ошибки"
+	},
+	"servers.hosting.errorName": {
+		"message": "Название ошибки"
+	},
+	"servers.hosting.errors": {
+		"message": "Ошибки"
+	},
+	"servers.hosting.eula": {
+		"message": "Лицензия Minecraft (EULA)"
+	},
+	"servers.hosting.example": {
+		"message": "Мой сервер Minecraft"
+	},
+	"servers.hosting.exportDns": {
+		"message": "Экспортировать"
+	},
+	"servers.hosting.extraPorts": {
+		"message": "Дополнительные порты для функций, доступных из интернета: карты мира, голосовые чаты и т. п."
+	},
+	"servers.hosting.failure": {
+		"message": "Что-то пошло не так"
+	},
+	"servers.hosting.failureShort": {
+		"message": "Что-то пошло не так..."
+	},
+	"servers.hosting.fileDeleted": {
+		"message": "Файл удалён."
+	},
+	"servers.hosting.files": {
+		"message": "Файлы"
+	},
+	"servers.hosting.flight": {
+		"message": "Разрешить полёты"
+	},
+	"servers.hosting.folder": {
+		"message": "Открыть папку"
+	},
+	"servers.hosting.free": {
+		"message": "Поддомен свободен."
+	},
+	"servers.hosting.gamemode": {
+		"message": "Режим игры"
+	},
+	"servers.hosting.hideExtra": {
+		"message": "Скрыть лишние версии"
+	},
+	"servers.hosting.hidePassword": {
+		"message": "Скрыть пароль"
+	},
+	"servers.hosting.hostname": {
+		"message": "Имя хоста"
+	},
+	"servers.hosting.icon": {
+		"message": "Иконка"
+	},
+	"servers.hosting.id": {
+		"message": "ID сервера"
+	},
+	"servers.hosting.info": {
+		"message": "Сведения"
+	},
+	"servers.hosting.installing": {
+		"message": "Установка..."
+	},
+	"servers.hosting.java": {
+		"message": "Версия Java"
+	},
+	"servers.hosting.javaDescription": {
+		"message": "Версия Java, на которой работает сервер."
+	},
+	"servers.hosting.large": {
+		"message": "Большой"
+	},
+	"servers.hosting.launchSftp": {
+		"message": "Открыть SFTP"
+	},
+	"servers.hosting.linked": {
+		"message": "Связан с"
+	},
+	"servers.hosting.loading": {
+		"message": "Загрузка..."
+	},
+	"servers.hosting.maxPlayers": {
+		"message": "Максимум игроков"
+	},
+	"servers.hosting.medalExpiry": {
+		"message": "Сервер Modrinth на мощностях Medal перестанет работать через {days}д {hours}ч {minutes}м {seconds}с."
+	},
+	"servers.hosting.medium": {
+		"message": "Средний"
+	},
+	"servers.hosting.memory": {
+		"message": "Память"
+	},
+	"servers.hosting.message": {
+		"message": "Текст ошибки"
+	},
+	"servers.hosting.missing": {
+		"message": "Ошибки отсутствующих сборок"
+	},
+	"servers.hosting.missingProperties": {
+		"message": "Части ожидаемых свойств нет в server.properties — обычно это значит, что сервер ещё не завершал первый запуск."
+	},
+	"servers.hosting.mode": {
+		"message": "{value, select, survival {Выживание} creative {Творческий} hardcore {Хардкор} peaceful {Мирный} easy {Легко} normal {Нормально} hard {Сложно} other {{value}}}"
+	},
+	"servers.hosting.month": {
+		"message": "месяц"
+	},
+	"servers.hosting.monthly": {
+		"message": "Ежемесячно"
+	},
+	"servers.hosting.more": {
+		"message": "Другие настройки сервера"
+	},
+	"servers.hosting.motd": {
+		"message": "MOTD"
+	},
+	"servers.hosting.moved": {
+		"message": "Перемещено"
+	},
+	"servers.hosting.movedTo": {
+		"message": "Перемещено в {path}"
+	},
+	"servers.hosting.name": {
+		"message": "Имя"
+	},
+	"servers.hosting.nameScope": {
+		"message": "Это имя видно только внутри Modrinth."
+	},
+	"servers.hosting.networkDetails": {
+		"message": "Не удалось загрузить сетевые настройки сервера. Вот что известно:"
+	},
+	"servers.hosting.networkError": {
+		"message": "Не удалось загрузить сетевые настройки"
+	},
+	"servers.hosting.newMethod": {
+		"message": "Используется новый способ оплаты"
+	},
+	"servers.hosting.noBackup": {
+		"message": "Текущий бэкап отсутствует"
+	},
+	"servers.hosting.noMethod": {
+		"message": "Способ оплаты не выбран"
+	},
+	"servers.hosting.noProperties": {
+		"message": "Свойства не найдены"
+	},
+	"servers.hosting.noRam": {
+		"message": "В этом регионе нет тарифов с {ram} ГБ памяти."
+	},
+	"servers.hosting.noRepo": {
+		"message": "У этого сервера нет репозиториев бэкапов."
+	},
+	"servers.hosting.node": {
+		"message": "Узел"
+	},
+	"servers.hosting.nodeIssue": {
+		"message": "Узел, на котором работает сервер, временно недоступен. Мы уже чиним проблему."
+	},
+	"servers.hosting.original": {
+		"message": "Исходная ошибка"
+	},
+	"servers.hosting.otherProperties": {
+		"message": "Остальные свойства правятся в server.properties на вкладке <files>Файлы</files>."
+	},
+	"servers.hosting.overview": {
+		"message": "Обзор"
+	},
+	"servers.hosting.packs": {
+		"message": "Читать все данные сборок (очень медленно)"
+	},
+	"servers.hosting.password": {
+		"message": "Пароль"
+	},
+	"servers.hosting.payMonthly": {
+		"message": "Платить ежемесячно"
+	},
+	"servers.hosting.payQuarterly": {
+		"message": "Платить раз в квартал"
+	},
+	"servers.hosting.payment": {
+		"message": "Способ оплаты"
+	},
+	"servers.hosting.perMonth": {
+		"message": "/ мес"
+	},
+	"servers.hosting.performance": {
+		"message": "Производительность"
+	},
+	"servers.hosting.plan": {
+		"message": "Тариф"
+	},
+	"servers.hosting.plans": {
+		"message": "Посмотреть тарифы"
+	},
+	"servers.hosting.platform": {
+		"message": "Платформа"
+	},
+	"servers.hosting.play": {
+		"message": "Играть"
+	},
+	"servers.hosting.players": {
+		"message": "Игроки"
+	},
+	"servers.hosting.port": {
+		"message": "Порт"
+	},
+	"servers.hosting.ports": {
+		"message": "Порты"
+	},
+	"servers.hosting.prepareDesc": {
+		"message": "Оборудование сервера готовится и скоро будет доступно!"
+	},
+	"servers.hosting.preparing": {
+		"message": "Мы готовим ваш сервер"
+	},
+	"servers.hosting.primary": {
+		"message": "Основной"
+	},
+	"servers.hosting.promo": {
+		"message": "Хотите играть с <friends>друзьями?</friends>"
+	},
+	"servers.hosting.promoDesc": {
+		"message": "Создайте сервер на Modrinth за пару кликов."
+	},
+	"servers.hosting.propertiesFailed": {
+		"message": "Не удалось сохранить свойства сервера"
+	},
+	"servers.hosting.propertiesHelp": {
+		"message": "Здесь правятся настройки сервера. Полный файл — на вкладке <files>Файлы</files>. Подробнее в <wiki>Minecraft Wiki</wiki>."
+	},
+	"servers.hosting.propertiesSaved": {
+		"message": "Свойства сервера успешно изменены."
+	},
+	"servers.hosting.propertiesUpdated": {
+		"message": "Свойства сервера обновлены"
+	},
+	"servers.hosting.prorated": {
+		"message": "Modrinth Hosting ({plan}) — пропорционально за {days, plural, one {# день} few {# дня} many {# дней} other {# дней}}"
+	},
+	"servers.hosting.quarter": {
+		"message": "3 месяца"
+	},
+	"servers.hosting.quarterly": {
+		"message": "Раз в квартал"
+	},
+	"servers.hosting.queue": {
+		"message": "Другие операции начнутся после её завершения. Страница обновится автоматически."
+	},
+	"servers.hosting.radius": {
+		"message": "Радиус защиты"
+	},
+	"servers.hosting.raw": {
+		"message": "Подробные результаты"
+	},
+	"servers.hosting.recommendation": {
+		"message": "Рекомендуемое действие"
+	},
+	"servers.hosting.reconnect": {
+		"message": "Минуту, переподключаемся к серверу."
+	},
+	"servers.hosting.recurring": {
+		"message": "Нажимая «Подписаться», вы оформляете регулярную подписку."
+	},
+	"servers.hosting.region": {
+		"message": "Регион"
+	},
+	"servers.hosting.register": {
+		"message": "Войдите или создайте аккаунт"
+	},
+	"servers.hosting.reload": {
+		"message": "Обновить"
+	},
+	"servers.hosting.remove": {
+		"message": "Порт удалён"
+	},
+	"servers.hosting.removed": {
+		"message": "Порт удалён с сервера."
+	},
+	"servers.hosting.renameError": {
+		"message": "Ошибка при переименовании бэкапа"
+	},
+	"servers.hosting.renamed": {
+		"message": "Переименовано"
+	},
+	"servers.hosting.renamedTo": {
+		"message": "Переименовано в {name}"
+	},
+	"servers.hosting.renaming": {
+		"message": "Переименовываем..."
+	},
+	"servers.hosting.renew": {
+		"message": "Начиная с сегодняшнего дня с вас будет списываться {price} каждые {period}, пока вы не отмените подписку. Отменить можно в настройках в любой момент."
+	},
+	"servers.hosting.repairs": {
+		"message": "Восстановление"
+	},
+	"servers.hosting.repoCheck": {
+		"message": "Проверить репозиторий бэкапов на повреждения и восстановить его. Бэкапы репозитория приостанавливаются на время операции."
+	},
+	"servers.hosting.repoLoading": {
+		"message": "Загружаем репозитории бэкапов…"
+	},
+	"servers.hosting.repository": {
+		"message": "Восстановление репозитория бэкапов"
+	},
+	"servers.hosting.reserve": {
+		"message": "Порт зарезервирован"
+	},
+	"servers.hosting.reserved": {
+		"message": "Порт зарезервирован на сервере."
+	},
+	"servers.hosting.reset": {
+		"message": "Сбросить"
+	},
+	"servers.hosting.resetIcon": {
+		"message": "Сбросить иконку"
+	},
+	"servers.hosting.resourcePack": {
+		"message": "Ресурс-пак"
+	},
+	"servers.hosting.resources": {
+		"message": "Объём хранения и число общих ядер CPU зависят от выбранной памяти и отдельно не настраиваются."
+	},
+	"servers.hosting.restoreError": {
+		"message": "Не удалось восстановить бэкап"
+	},
+	"servers.hosting.restoreWarning": {
+		"message": "Восстановление заменит текущий мир и файлы сервера. Изменения после этого бэкапа будут потеряны навсегда."
+	},
+	"servers.hosting.results": {
+		"message": "Результаты проверки"
+	},
+	"servers.hosting.retry": {
+		"message": "Повторить"
+	},
+	"servers.hosting.review": {
+		"message": "Проверить"
+	},
+	"servers.hosting.run": {
+		"message": "Запустить"
+	},
+	"servers.hosting.runtime": {
+		"message": "Среда Java"
+	},
+	"servers.hosting.runtimeDescription": {
+		"message": "Среда Java, которую будет использовать сервер."
+	},
+	"servers.hosting.safe": {
+		"message": "Ваши данные в безопасности. Сервер вернётся в строй, как только проблема будет решена."
+	},
+	"servers.hosting.save": {
+		"message": "Сохранить изменения"
+	},
+	"servers.hosting.search": {
+		"message": "Поиск по свойствам сервера"
+	},
+	"servers.hosting.searchEmpty": {
+		"message": "Нет свойств, подходящих под «{query}»."
+	},
+	"servers.hosting.searchHint": {
+		"message": "Искать свойства сервера..."
+	},
+	"servers.hosting.selectPayment": {
+		"message": "Выберите способ оплаты"
+	},
+	"servers.hosting.server": {
+		"message": "Сервер"
+	},
+	"servers.hosting.serverAddress": {
+		"message": "Адрес сервера"
+	},
+	"servers.hosting.serverName": {
+		"message": "Имя сервера"
+	},
+	"servers.hosting.settings": {
+		"message": "Настройки сервера"
+	},
+	"servers.hosting.settingsFailed": {
+		"message": "Не удалось сохранить настройки сервера"
+	},
+	"servers.hosting.settingsSaved": {
+		"message": "Настройки сервера успешно изменены."
+	},
+	"servers.hosting.settingsUpdated": {
+		"message": "Настройки сервера обновлены"
+	},
+	"servers.hosting.showAll": {
+		"message": "Показать все версии"
+	},
+	"servers.hosting.showPassword": {
+		"message": "Показать пароль"
+	},
+	"servers.hosting.signIn": {
+		"message": "Войдите, чтобы продолжить оплату"
+	},
+	"servers.hosting.slow": {
+		"message": "Не рекомендуется. Скачивает и проверяет каждую сборку — на больших репозиториях это часы. Используйте, только если обычная проверка проходит, а восстановление всё равно падает."
+	},
+	"servers.hosting.small": {
+		"message": "Малый"
+	},
+	"servers.hosting.soon": {
+		"message": "Скоро"
+	},
+	"servers.hosting.spawn": {
+		"message": "Включить защиту спавна"
+	},
+	"servers.hosting.stack": {
+		"message": "Стек ошибки"
+	},
+	"servers.hosting.started": {
+		"message": ", запущен"
+	},
+	"servers.hosting.starting": {
+		"message": "От {price}/мес"
+	},
+	"servers.hosting.startingServer": {
+		"message": "Запускаем сервер..."
+	},
+	"servers.hosting.stopFirst": {
+		"message": "Остановите сервер перед восстановлением бэкапа."
+	},
+	"servers.hosting.stopping": {
+		"message": "Остановка"
+	},
+	"servers.hosting.storage": {
+		"message": "Хранение"
+	},
+	"servers.hosting.stripe": {
+		"message": "Не удалось загрузить платёжный интерфейс Stripe."
+	},
+	"servers.hosting.subdomainChars": {
+		"message": "Поддомен может состоять только из букв, цифр и дефисов."
+	},
+	"servers.hosting.subdomainLength": {
+		"message": "Поддомен должен быть не короче 5 символов."
+	},
+	"servers.hosting.subdomainTaken": {
+		"message": "Поддомен занят"
+	},
+	"servers.hosting.subscribe": {
+		"message": "Подписаться"
+	},
+	"servers.hosting.support": {
+		"message": "Если обновление не помогло, обратитесь в поддержку Modrinth."
+	},
+	"servers.hosting.suspended": {
+		"message": "Сервер приостановлен"
+	},
+	"servers.hosting.taken": {
+		"message": "Этот поддомен уже занят."
+	},
+	"servers.hosting.tax": {
+		"message": "Налог"
+	},
+	"servers.hosting.textCopied": {
+		"message": "Текст скопирован"
+	},
+	"servers.hosting.timestamp": {
+		"message": "Время"
+	},
+	"servers.hosting.tooFast": {
+		"message": "Вы создаёте бэкапы слишком быстро. Подождите немного и попробуйте снова."
+	},
+	"servers.hosting.total": {
+		"message": "Итого"
+	},
+	"servers.hosting.type": {
+		"message": "Тип"
+	},
+	"servers.hosting.typeHere": {
+		"message": "Введите здесь..."
+	},
+	"servers.hosting.unavailable": {
+		"message": "Узел сервера недоступен"
+	},
+	"servers.hosting.unknown": {
+		"message": "Неизвестно"
+	},
+	"servers.hosting.unsaved": {
+		"message": "Есть несохранённые изменения."
+	},
+	"servers.hosting.update": {
+		"message": "Порт обновлён"
+	},
+	"servers.hosting.updateError": {
+		"message": "Не удалось обновить настройки сервера."
+	},
+	"servers.hosting.updatePort": {
+		"message": "Обновить порт"
+	},
+	"servers.hosting.updated": {
+		"message": "Порт обновлён."
+	},
+	"servers.hosting.upgrade": {
+		"message": "Сегодня списывается остаток текущего периода. В конце периода подписка продлевается по цене {price} за {period} плюс налоги, пока вы не отмените. Отменить можно в настройках."
+	},
+	"servers.hosting.upgradeDesc": {
+		"message": "Оборудование сервера обновляется и скоро вернётся в строй!"
+	},
+	"servers.hosting.upgradePlan": {
+		"message": "Улучшить"
+	},
+	"servers.hosting.upgrading": {
+		"message": "Обновление сервера"
+	},
+	"servers.hosting.uploadIcon": {
+		"message": "Загрузить иконку"
+	},
+	"servers.hosting.username": {
+		"message": "Имя пользователя"
+	},
+	"servers.hosting.verifyDomain": {
+		"message": "Не удалось проверить доступность поддомена."
+	},
+	"servers.hosting.versions": {
+		"message": "Версии игры"
+	},
+	"servers.hosting.whitelist": {
+		"message": "Включить белый список"
+	},
+	"servers.hosting.wsAuth": {
+		"message": "Не удалось пройти аутентификацию WebSocket. Попробуйте обновить страницу."
+	},
+	"servers.hosting.year": {
+		"message": "год"
+	},
+	"servers.settings.advanced.local.folder.open": {
+		"message": "Открыть папку"
+	},
+	"servers.settings.advanced.local.folder.title": {
+		"message": "Папка сервера"
+	},
+	"servers.settings.advanced.local.memory.description": {
+		"message": "Максимум памяти для этого локального сервера (до {max} МиБ). После изменения перезапустите сервер."
+	},
+	"servers.settings.advanced.local.memory.save": {
+		"message": "Сохранить"
+	},
+	"servers.settings.advanced.local.memory.saved-title": {
+		"message": "Лимит памяти обновлён"
+	},
+	"servers.settings.advanced.local.memory.title": {
+		"message": "Выделение памяти (RAM)"
+	},
+	"servers.settings.advanced.sftp.roll-credentials": {
+		"message": "Сменить данные входа"
+	},
+	"servers.settings.advanced.sftp.roll-credentials-error-text": {
+		"message": "Попробуйте позже."
+	},
+	"servers.settings.advanced.sftp.roll-credentials-error-title": {
+		"message": "Не удалось сменить данные SFTP"
+	},
+	"servers.settings.advanced.sftp.roll-credentials-modal-description": {
+		"message": "Прежние имя пользователя и пароль перестанут работать."
+	},
+	"servers.settings.advanced.sftp.roll-credentials-modal-title": {
+		"message": "Смена данных входа"
+	},
+	"servers.settings.advanced.sftp.roll-credentials-success-text": {
+		"message": "Имя пользователя и пароль SFTP созданы заново."
+	},
+	"servers.settings.advanced.sftp.roll-credentials-success-title": {
+		"message": "Данные SFTP изменены"
+	},
+	"servers.settings.backups.auto.description": {
+		"message": "Автоматически создавать бэкапы сервера через равные промежутки."
+	},
+	"servers.settings.backups.auto.title": {
+		"message": "Автобэкапы"
+	},
+	"servers.settings.backups.interval.title": {
+		"message": "Интервал бэкапов"
+	},
+	"servers.settings.backups.manual-slots.description": {
+		"message": "Сколько из {limit} слотов бэкапов отдать под ручные и автоматические бэкапы."
+	},
+	"servers.settings.backups.manual-slots.title": {
+		"message": "Слоты ручных бэкапов"
+	},
+	"servers.settings.backups.save.error-title": {
+		"message": "Не удалось сохранить настройки бэкапов"
+	},
+	"servers.settings.network.local.addresses.external": {
+		"message": "Публичный IP (UPnP)"
+	},
+	"servers.settings.network.local.addresses.lan": {
+		"message": "Локальная сеть (LAN)"
+	},
+	"servers.settings.network.local.addresses.this-pc": {
+		"message": "Этот компьютер"
+	},
+	"servers.settings.network.local.addresses.title": {
+		"message": "Адреса подключения"
+	},
+	"servers.settings.network.local.check-button": {
+		"message": "Проверить порт и UPnP"
+	},
+	"servers.settings.network.local.lan.description": {
+		"message": "Слушать все сетевые интерфейсы (0.0.0.0), чтобы игроки из вашей сети могли заходить."
+	},
+	"servers.settings.network.local.lan.title": {
+		"message": "Разрешить подключения по сети"
+	},
+	"servers.settings.network.local.port.description": {
+		"message": "TCP-порт сервера Minecraft (по умолчанию: 25565). После изменения перезапустите сервер."
+	},
+	"servers.settings.network.local.port.title": {
+		"message": "Порт сервера"
+	},
+	"servers.settings.network.local.save": {
+		"message": "Сохранить"
+	},
+	"servers.settings.network.local.saved-title": {
+		"message": "Сетевые настройки сохранены"
+	},
+	"servers.settings.network.local.status.port-available": {
+		"message": "Порт готов к использованию."
+	},
+	"servers.settings.network.local.status.port-busy": {
+		"message": "Порт уже занят другим приложением."
+	},
+	"servers.settings.network.local.status.upnp-available": {
+		"message": "Роутер с UPnP найден."
+	},
+	"servers.settings.network.local.status.upnp-mapped": {
+		"message": "Роутер с UPnP найден, проброс порта выполнен."
+	},
+	"servers.settings.network.local.status.upnp-unavailable": {
+		"message": "Роутер с UPnP не найден (возможно, понадобится ручной проброс порта или туннель)."
+	},
+	"servers.settings.network.local.upnp.description": {
+		"message": "Просить роутер автоматически открывать порт сервера, пока сервер запущен, чтобы друзья могли заходить извне вашей сети."
+	},
+	"servers.settings.network.local.upnp.title": {
+		"message": "Автоматический проброс порта (UPnP)"
+	},
+	"servers.settings.support.action-log-title": {
+		"message": "Журнал действий"
+	},
+	"servers.settings.support.clear-action-log-button": {
+		"message": "Очистить журнал действий"
+	},
+	"servers.settings.support.clear-action-log-confirmation": {
+		"message": "Все записи журнала действий этого сервера будут удалены навсегда. Продолжить?"
+	},
+	"servers.settings.support.clear-action-log-description": {
+		"message": "Удалить все записи журнала действий этого сервера."
+	},
+	"servers.settings.support.clear-action-log-error": {
+		"message": "Не удалось очистить журнал действий"
+	},
+	"servers.settings.support.clear-action-log-success": {
+		"message": "Журнал действий очищен"
+	},
+	"servers.settings.support.clear-action-log-title": {
+		"message": "Очистить журнал действий?"
+	},
+	"servers.settings.support.resuspend.button": {
+		"message": "Возобновить сейчас"
+	},
+	"servers.settings.support.resuspend.description": {
+		"message": "Это досрочно завершит временное приостановление {name}. Сервер снова будет приостановлен сразу."
+	},
+	"servers.settings.support.resuspend.error-title": {
+		"message": "Не удалось возобновить приостановление"
+	},
+	"servers.settings.support.resuspend.success-text": {
+		"message": "{name} снова приостановлен."
+	},
+	"servers.settings.support.resuspend.success-title": {
+		"message": "Сервер приостановлен"
+	},
+	"servers.settings.support.resuspend.title": {
+		"message": "Возобновить приостановление сейчас?"
+	},
+	"servers.settings.support.suspension-lifted.power-allowed": {
+		"message": "Во время временного включения сервера управление питанием доступно."
+	},
+	"servers.settings.support.suspension-lifted.power-blocked": {
+		"message": "Во время временного включения сервера управление питанием заблокировано."
+	},
+	"servers.settings.support.suspension-lifted.suspended-again": {
+		"message": "Снова приостановлен {time}"
+	},
+	"servers.settings.support.suspension-lifted.title": {
+		"message": "Приостановление временно снято"
+	},
+	"servers.manage.checking-for-new-servers": {
+		"message": "Проверяем новые серверы..."
+	},
+	"servers.manage.confirm-leave.body": {
+		"message": "Идёт загрузка файла. Если уйти со страницы, загрузка прервётся."
+	},
+	"servers.manage.confirm-leave.upload-in-progress": {
+		"message": "Идёт загрузка"
+	},
+	"servers.manage.contact-support-button": {
+		"message": "Написать в поддержку Modrinth"
+	},
+	"servers.manage.error.alert-notice": {
+		"message": "Наши системы автоматически сообщают команде о проблемах. Мы уже возвращаем их в строй."
+	},
+	"servers.manage.error.description": {
+		"message": "Возможно, у наших серверов временные проблемы."
+	},
+	"servers.manage.error.details": {
+		"message": "Подробности ошибки:"
+	},
+	"servers.manage.error.queue-notice": {
+		"message": "Если вы недавно купили сервер Modrinth Hosting, он сейчас в очереди и появится здесь, как только будет готов. <warning>Не покупайте новый сервер.</warning>"
+	},
+	"servers.manage.error.support-notice": {
+		"message": "Если нужна персональная помощь по состоянию сервера, напишите в поддержку Modrinth."
+	},
+	"servers.manage.error.title": {
+		"message": "Не удалось загрузить серверы"
+	},
+	"servers.manage.handle-error.title": {
+		"message": "Произошла ошибка"
+	},
+	"servers.manage.local.restart.button": {
+		"message": "Перезапустить сервер"
+	},
+	"servers.manage.local.start.button": {
+		"message": "Запустить сервер"
+	},
+	"servers.manage.local.stop.button": {
+		"message": "Остановить сервер"
+	},
+	"servers.manage.lock-server": {
+		"message": "Заблокировать сервер"
+	},
+	"servers.manage.locked.badge": {
+		"message": "Заблокирован"
+	},
+	"servers.manage.locked.badge-tooltip": {
+		"message": "Заблокирован с {date}"
+	},
+	"servers.manage.locked.body": {
+		"message": "Поддержка временно заблокировала этот сервер, поэтому изменить ничего нельзя. Если считаете это ошибкой, <support-link>напишите в поддержку</support-link>."
+	},
+	"servers.manage.locked.header": {
+		"message": "Сервер заблокирован поддержкой"
+	},
+	"servers.manage.new-server-button": {
+		"message": "Новый сервер"
+	},
+	"servers.manage.no-owned-servers-found": {
+		"message": "Среди ваших серверов нет подходящих под поиск."
+	},
+	"servers.manage.no-shared-servers-found": {
+		"message": "Среди общих серверов нет подходящих под поиск."
+	},
+	"servers.manage.purchase-unavailable.text": {
+		"message": "Платёжные данные ещё загружаются. Оформление откроется, как только они будут готовы."
+	},
+	"servers.manage.purchase-unavailable.title": {
+		"message": "Покупка недоступна"
+	},
+	"servers.manage.reload-button": {
+		"message": "Обновить"
+	},
+	"servers.manage.resubscribe-error.text": {
+		"message": "Произошла ошибка при возобновлении подписки на сервер Modrinth."
+	},
+	"servers.manage.resubscribe-error.title": {
+		"message": "Ошибка возобновления подписки"
+	},
+	"servers.manage.resubscribe-submitted.text": {
+		"message": "Если сервер сейчас отменён, повторная попытка списания может занять до 10 минут."
+	},
+	"servers.manage.resubscribe-submitted.title": {
+		"message": "Запрос на возобновление отправлен"
+	},
+	"servers.manage.resubscribe-success.text": {
+		"message": "Подписка на сервер успешно возобновлена"
+	},
+	"servers.manage.resubscribe-success.title": {
+		"message": "Готово"
+	},
+	"servers.manage.search-placeholder": {
+		"message": "Поиск среди {count} {count, plural, one {сервера} few {серверов} many {серверов} other {серверов}}..."
+	},
+	"servers.manage.servers-title": {
+		"message": "Modrinth Hosting"
+	},
+	"servers.manage.suspended.go-to-admin-billing": {
+		"message": "Перейти к оплате админки"
+	},
+	"servers.manage.suspended.lift-suspension": {
+		"message": "Снять приостановление"
+	},
+	"servers.manage.unlock-server": {
+		"message": "Разблокировать сервер"
+	},
+	"servers.manage.unlock.error-text": {
+		"message": "Произошла ошибка при разблокировке сервера. Попробуйте снова."
+	},
+	"servers.manage.unlock.error-title": {
+		"message": "Не удалось разблокировать сервер"
+	},
+	"servers.manage.unlock.success-text": {
+		"message": "{name} разблокирован."
+	},
+	"servers.manage.unlock.success-title": {
+		"message": "Сервер разблокирован"
+	},
+	"servers.setup.onboarding.invite.copied": {
+		"message": "Ссылка скопирована"
+	},
+	"servers.setup.onboarding.invite.copy-failed": {
+		"message": "Не удалось скопировать ссылку"
+	},
+	"servers.setup.onboarding.invite.done": {
+		"message": "Готово"
+	},
+	"servers.setup.onboarding.invite.preparing": {
+		"message": "Готовим ссылку-приглашение..."
+	},
+	"servers.setup.onboarding.invite.retry": {
+		"message": "Повторить"
+	},
+	"servers.setup.onboarding.local.step.play.description": {
+		"message": "Заходите прямо из библиотеки, открывайте мир в локальную сеть (LAN) или включите UPnP в настройках сети."
+	},
+	"servers.setup.onboarding.local.step.play.title": {
+		"message": "Играйте локально или с друзьями"
+	},
+	"servers.setup.onboarding.local.welcome.description": {
+		"message": "Хостите сервер Minecraft прямо на своём ПК. Пройдите шаги, чтобы выбрать ПО и начать играть."
+	},
+	"servers.setup.onboarding.local.welcome.title": {
+		"message": "Настройте локальный сервер"
+	},
+	"servers.setup.onboarding.setup-server.button": {
+		"message": "Настроить сервер"
+	},
+	"servers.setup.onboarding.step.choose.description": {
+		"message": "Выберите любимую сборку на Modrinth или ядро и добавьте нужные моды."
+	},
+	"servers.setup.onboarding.step.choose.title": {
+		"message": "Выберите, во что играть"
+	},
+	"servers.setup.onboarding.step.configure-world.description": {
+		"message": "Настройте мир, как в одиночной игре: режим игры и сид мира."
+	},
+	"servers.setup.onboarding.step.configure-world.title": {
+		"message": "Настройте мир"
+	},
+	"servers.setup.onboarding.step.invite-friends.title": {
+		"message": "Пригласите друзей"
+	},
+	"servers.setup.onboarding.steps.heading": {
+		"message": "Настройка сервера (~2 минуты)"
+	},
+	"servers.setup.onboarding.welcome.description": {
+		"message": "Ваш сервер готов. Вот что нужно сделать, чтобы начать играть!"
+	},
+	"servers.setup.onboarding.welcome.title": {
+		"message": "Добро пожаловать в Modrinth Hosting"
+	},
+	"servers.setup.rate-limit.text": {
+		"message": "Слишком много запросов. Попробуйте позже."
+	},
+	"servers.setup.rate-limit.title": {
+		"message": "Не удалось переустановить сервер"
+	},
+	"servers.setup.reinstall-failed.text": {
+		"message": "Произошла непредвиденная ошибка при переустановке. Попробуйте позже."
+	},
+	"servers.setup.reinstall-failed.title": {
+		"message": "Переустановка не удалась"
+	},
+	"servers.setup.upload-warning": {
+		"message": "Пожалуйста, не закрывайте страницу, пока идёт загрузка."
+	},
+	"servers.setup.uploading-modpack.header": {
+		"message": "Загрузка сборки"
+	},
+	"servers.play.card.address.copied": {
+		"message": "Адрес сервера скопирован"
+	},
+	"servers.play.card.address.copy": {
+		"message": "Скопировать адрес сервера"
+	},
+	"servers.play.card.app.invite-button": {
+		"message": "Пригласить игроков"
+	},
+	"servers.play.card.app.play-button": {
+		"message": "Играть на сервере"
+	},
+	"servers.play.card.launcher.download-button": {
+		"message": "Скачать сборку"
+	},
+	"servers.play.card.launcher.title": {
+		"message": "Другой лаунчер?"
+	},
+	"servers.play.players.actions": {
+		"message": "Действия"
+	},
+	"servers.play.players.all": {
+		"message": "Все"
+	},
+	"servers.play.players.avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.play.players.loading": {
+		"message": "Загружаем игроков..."
+	},
+	"servers.play.players.method.direct": {
+		"message": "Прямое приглашение"
+	},
+	"servers.play.players.method.link": {
+		"message": "Ссылка-приглашение"
+	},
+	"servers.play.players.never": {
+		"message": "Никогда"
+	},
+	"servers.play.players.pending": {
+		"message": "Ожидает"
+	},
+	"servers.play.players.revoke-access": {
+		"message": "Отозвать доступ"
+	},
+	"servers.play.players.revoke-access-for": {
+		"message": "Отозвать доступ у {username}"
+	},
+	"servers.play.players.title": {
+		"message": "Приглашённые игроки"
+	},
+	"servers.play.players.username": {
+		"message": "Имя пользователя"
+	},
+	"servers.play.refreshing-preview": {
+		"message": "Обновляем изменения…"
+	},
+	"servers.play.retry": {
+		"message": "Повторить"
+	},
+	"servers.audit-log.actor.support": {
+		"message": "Поддержка"
+	},
+	"servers.audit-log.column.event": {
+		"message": "Действия"
+	},
+	"servers.audit-log.column.time": {
+		"message": "Время"
+	},
+	"servers.audit-log.column.user": {
+		"message": "Пользователь"
+	},
+	"servers.audit-log.column.world": {
+		"message": "Экземпляр"
+	},
+	"servers.audit-log.column.world.tooltip-description": {
+		"message": "Экземпляры сервера — изолированные окружения со своим контентом и файлами мира."
+	},
+	"servers.audit-log.column.world.tooltip-title": {
+		"message": "Скоро!"
+	},
+	"servers.audit-log.empty": {
+		"message": "Нет активности по этим фильтрам."
+	},
+	"servers.audit-log.empty.no-activity": {
+		"message": "Сделайте что-нибудь с сервером — и это появится здесь!"
+	},
+	"servers.audit-log.event.addon-added": {
+		"message": "Добавлен контент <content></content>"
+	},
+	"servers.audit-log.event.addon-changed": {
+		"message": "Изменён контент <content></content>"
+	},
+	"servers.audit-log.event.addon-deleted": {
+		"message": "Удалён контент <content></content>"
+	},
+	"servers.audit-log.event.addon-deleted-label": {
+		"message": "Удалённый контент"
+	},
+	"servers.audit-log.event.addon-disabled": {
+		"message": "Отключён контент <content></content>"
+	},
+	"servers.audit-log.event.addon-enabled": {
+		"message": "Включён контент <content></content>"
+	},
+	"servers.audit-log.event.addon-updated": {
+		"message": "Обновлён контент <content></content>"
+	},
+	"servers.audit-log.event.addon-uploaded": {
+		"message": "Загружено <files></files>"
+	},
+	"servers.audit-log.event.backup-changed": {
+		"message": "Изменён бэкап <backup></backup>"
+	},
+	"servers.audit-log.event.backup-changed-fallback": {
+		"message": "Изменён бэкап"
+	},
+	"servers.audit-log.event.backup-created": {
+		"message": "Создан бэкап <backup></backup>"
+	},
+	"servers.audit-log.event.backup-created-fallback": {
+		"message": "Создан бэкап"
+	},
+	"servers.audit-log.event.backup-deleted": {
+		"message": "Удалён бэкап <backup></backup>"
+	},
+	"servers.audit-log.event.backup-deleted-fallback": {
+		"message": "Удалён бэкап"
+	},
+	"servers.audit-log.event.backup-renamed": {
+		"message": "Бэкап <from></from> переименован в <renamed-backup></renamed-backup>"
+	},
+	"servers.audit-log.event.backup-renamed-fallback": {
+		"message": "Бэкап переименован"
+	},
+	"servers.audit-log.event.backup-restored": {
+		"message": "Восстановлен бэкап <backup></backup>"
+	},
+	"servers.audit-log.event.backup-restored-fallback": {
+		"message": "Бэкап восстановлен"
+	},
+	"servers.audit-log.event.config-changed": {
+		"message": "Изменена конфигурация сервера"
+	},
+	"servers.audit-log.event.console-cleared": {
+		"message": "Консоль очищена"
+	},
+	"servers.audit-log.event.console-command-executed": {
+		"message": "Выполнена команда консоли <command></command>"
+	},
+	"servers.audit-log.event.entity-list.hidden-count": {
+		"message": "+{count, number}"
+	},
+	"servers.audit-log.event.file-changed": {
+		"message": "Изменён файл <file></file>"
+	},
+	"servers.audit-log.event.file-deleted": {
+		"message": "Удалён файл <file></file>"
+	},
+	"servers.audit-log.event.file-edited": {
+		"message": "Отредактирован файл <file></file>"
+	},
+	"servers.audit-log.event.file-renamed": {
+		"message": "<from></from> переименован в <to></to>"
+	},
+	"servers.audit-log.event.file-uploaded": {
+		"message": "Загружен файл <file></file>"
+	},
+	"servers.audit-log.event.game-version-changed": {
+		"message": "Версия Minecraft изменена на <version></version>"
+	},
+	"servers.audit-log.event.java-runtime-modified": {
+		"message": "Среда Java изменена на <vendor></vendor>"
+	},
+	"servers.audit-log.event.java-version-modified": {
+		"message": "Версия Java изменена на <java-version></java-version>"
+	},
+	"servers.audit-log.event.loader-and-version-changed": {
+		"message": "Ядро изменено на <loader></loader> <version></version>"
+	},
+	"servers.audit-log.event.loader-changed": {
+		"message": "Ядро изменено на <loader></loader>"
+	},
+	"servers.audit-log.event.loader-version-changed": {
+		"message": "Версия ядра изменена на <version></version>"
+	},
+	"servers.audit-log.event.loader-version-cleared": {
+		"message": "Версия ядра очищена"
+	},
+	"servers.audit-log.event.modpack-changed": {
+		"message": "Изменена сборка"
+	},
+	"servers.audit-log.event.modpack-changed-to-modpack": {
+		"message": "Сборка изменена на <modpack></modpack>"
+	},
+	"servers.audit-log.event.modpack-changed-to-version": {
+		"message": "Сборка изменена на версию <version></version>"
+	},
+	"servers.audit-log.event.modpack-unlinked": {
+		"message": "Сборка отвязана"
+	},
+	"servers.audit-log.event.modpack-unlinked-modpack": {
+		"message": "Отвязана сборка <modpack></modpack>"
+	},
+	"servers.audit-log.event.modpack-unlinked-version": {
+		"message": "Отвязана версия сборки <version></version>"
+	},
+	"servers.audit-log.event.port-allocation-added": {
+		"message": "Добавлен порт <port></port>"
+	},
+	"servers.audit-log.event.port-allocation-removed": {
+		"message": "Удалён порт <port></port>"
+	},
+	"servers.audit-log.event.server-crash-restarted": {
+		"message": "Сервер автоматически перезапущен после падения"
+	},
+	"servers.audit-log.event.server-created": {
+		"message": "Сервер создан"
+	},
+	"servers.audit-log.event.server-killed": {
+		"message": "Сервер принудительно остановлен"
+	},
+	"servers.audit-log.event.server-metadata-changed": {
+		"message": "Изменены данные сервера"
+	},
+	"servers.audit-log.event.server-name-changed": {
+		"message": "Имя сервера изменено на <name></name>"
+	},
+	"servers.audit-log.event.server-plan-changed": {
+		"message": "Тариф изменён на <specs></specs>"
+	},
+	"servers.audit-log.event.server-plan.cpu": {
+		"message": "{count, plural, one {# CPU} few {# CPU} many {# CPU} other {# CPU}}"
+	},
+	"servers.audit-log.event.server-plan.new-plan": {
+		"message": "новый тариф"
+	},
+	"servers.audit-log.event.server-plan.ram-gb": {
+		"message": "{amount, number} ГБ памяти"
+	},
+	"servers.audit-log.event.server-plan.ram-mb": {
+		"message": "{amount, number} МБ памяти"
+	},
+	"servers.audit-log.event.server-plan.storage-gb": {
+		"message": "{amount, number} ГБ хранения"
+	},
+	"servers.audit-log.event.server-plan.storage-mb": {
+		"message": "{amount, number} МБ хранения"
+	},
+	"servers.audit-log.event.server-properties-modified": {
+		"message": "Изменены свойства сервера <properties></properties>"
+	},
+	"servers.audit-log.event.server-properties-modified-label": {
+		"message": "Изменённые свойства сервера"
+	},
+	"servers.audit-log.event.server-reallocated": {
+		"message": "Сервер перемещён на другой узел"
+	},
+	"servers.audit-log.event.server-repaired": {
+		"message": "Сервер восстановлен"
+	},
+	"servers.audit-log.event.server-reset": {
+		"message": "Сервер сброшен"
+	},
+	"servers.audit-log.event.server-restarted": {
+		"message": "Сервер перезапущен"
+	},
+	"servers.audit-log.event.server-resuspended": {
+		"message": "Временное включение досрочно завершено, сервер снова приостановлен"
+	},
+	"servers.audit-log.event.server-resuspended-expired": {
+		"message": "Временное включение истекло, сервер снова приостановлен"
+	},
+	"servers.audit-log.event.server-started": {
+		"message": "Сервер запущен"
+	},
+	"servers.audit-log.event.server-stopped": {
+		"message": "Сервер остановлен"
+	},
+	"servers.audit-log.event.server-subdomain-changed": {
+		"message": "Поддомен сервера изменён на <subdomain></subdomain>"
+	},
+	"servers.audit-log.event.server-suspended": {
+		"message": "{reason, select, moderated {Сервер приостановлен модерацией} paymentfailed {Сервер приостановлен из-за неоплаты} cancelled {Сервер приостановлен из-за отменённой подписки} other {Сервер приостановлен}}"
+	},
+	"servers.audit-log.event.server-suspension-lifted": {
+		"message": "Приостановление временно снято до <until></until>"
+	},
+	"servers.audit-log.event.server-suspension-lifted-restricted": {
+		"message": "Приостановление временно снято до <until></until>, управление питанием заблокировано"
+	},
+	"servers.audit-log.event.server-unsuspended": {
+		"message": "Приостановление сервера снято"
+	},
+	"servers.audit-log.event.sftp-credentials-rolled": {
+		"message": "Данные SFTP изменены"
+	},
+	"servers.audit-log.event.sftp-login": {
+		"message": "Вход через SFTP"
+	},
+	"servers.audit-log.event.startup-command-modified": {
+		"message": "Команда запуска изменена на <command></command>"
+	},
+	"servers.audit-log.event.unknown": {
+		"message": "Неизвестное событие"
+	},
+	"servers.audit-log.event.unknown-basic": {
+		"message": "Записана активность сервера"
+	},
+	"servers.audit-log.event.user-invite-revoked": {
+		"message": "Отозвано приглашение для <target-user></target-user>"
+	},
+	"servers.audit-log.event.user-invited": {
+		"message": "Приглашён <target-user></target-user>"
+	},
+	"servers.audit-log.event.user-invited-with-permissions": {
+		"message": "Приглашён <target-user></target-user> с правами <permission-label>{permissions}</permission-label>"
+	},
+	"servers.audit-log.event.user-permission-modified": {
+		"message": "Изменены права <target-user></target-user>"
+	},
+	"servers.audit-log.event.user-permission-modified-with-permissions": {
+		"message": "Права <target-user></target-user> изменены на <permission-label>{permissions}</permission-label>"
+	},
+	"servers.audit-log.event.user-removed": {
+		"message": "Доступ отозван у <target-user></target-user>"
+	},
+	"servers.audit-log.event.world-data-reset": {
+		"message": "Данные мира сброшены"
+	},
+	"servers.audit-log.scope.server": {
+		"message": "Сервер"
+	},
+	"servers.audit-log.user-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.backups.admonition.backup-cancelled.description": {
+		"message": "Бэкап {backupName} был отменён."
+	},
+	"servers.backups.admonition.backup-cancelled.title": {
+		"message": "Бэкап отменён"
+	},
+	"servers.backups.admonition.backup-completed.description": {
+		"message": "{backupName} успешно завершён."
+	},
+	"servers.backups.admonition.backup-completed.title": {
+		"message": "Бэкап готов"
+	},
+	"servers.backups.admonition.backup-failed.description": {
+		"message": "Что-то пошло не так при создании {backupName}. Попробуйте снова или напишите в поддержку, если не пройдёт."
+	},
+	"servers.backups.admonition.backup-failed.title": {
+		"message": "Бэкап не удался"
+	},
+	"servers.backups.admonition.backup-queued.description": {
+		"message": "{backupName} в очереди и скоро начнётся."
+	},
+	"servers.backups.admonition.backup-queued.title": {
+		"message": "Бэкап в очереди"
+	},
+	"servers.backups.admonition.backup-timed-out.description": {
+		"message": "Создание {backupName} не уложилось в отведённое время. Попробуйте снова или напишите в поддержку, если не пройдёт."
+	},
+	"servers.backups.admonition.backup-timed-out.title": {
+		"message": "Бэкап не успел завершиться"
+	},
+	"servers.backups.admonition.creating-backup.description": {
+		"message": "Сохраняем данные мира и настройки сервера в {backupName}. Это может занять несколько минут."
+	},
+	"servers.backups.admonition.creating-backup.title": {
+		"message": "Создаём бэкап"
+	},
+	"servers.backups.admonition.fallback-name": {
+		"message": "ваш бэкап"
+	},
+	"servers.backups.admonition.migration-cancelled.title": {
+		"message": "Обновление сервера отменено"
+	},
+	"servers.backups.admonition.migration-completed.title": {
+		"message": "Контент сервера обновлён"
+	},
+	"servers.backups.admonition.migration-failed.title": {
+		"message": "Обновление сервера не удалось"
+	},
+	"servers.backups.admonition.migration-queued.title": {
+		"message": "Обновление сервера в очереди"
+	},
+	"servers.backups.admonition.migration-updating.title": {
+		"message": "Обновляем контент сервера"
+	},
+	"servers.backups.admonition.restore-cancelled.description": {
+		"message": "Восстановление из {backupName} было отменено."
+	},
+	"servers.backups.admonition.restore-cancelled.title": {
+		"message": "Восстановление отменено"
+	},
+	"servers.backups.admonition.restore-failed.description": {
+		"message": "Что-то пошло не так при восстановлении из {backupName}. Попробуйте снова или напишите в поддержку, если не пройдёт."
+	},
+	"servers.backups.admonition.restore-failed.title": {
+		"message": "Восстановление не удалось"
+	},
+	"servers.backups.admonition.restore-queued.description": {
+		"message": "Восстановление из {backupName} в очереди и скоро начнётся."
+	},
+	"servers.backups.admonition.restore-queued.title": {
+		"message": "Восстановление в очереди"
+	},
+	"servers.backups.admonition.restore-successful.description": {
+		"message": "Сервер восстановлен к состоянию {backupName} и готов к запуску."
+	},
+	"servers.backups.admonition.restore-successful.title": {
+		"message": "Восстановление завершено"
+	},
+	"servers.backups.admonition.restore-timed-out.description": {
+		"message": "Восстановление из {backupName} не уложилось в отведённое время. Попробуйте снова или напишите в поддержку, если не пройдёт."
+	},
+	"servers.backups.admonition.restore-timed-out.title": {
+		"message": "Восстановление не успело завершиться"
+	},
+	"servers.backups.admonition.restoring-backup.description": {
+		"message": "Восстанавливаем сервер из {backupName}. Это может занять пару минут."
+	},
+	"servers.backups.admonition.restoring-backup.title": {
+		"message": "Восстановление из бэкапа"
+	},
+	"servers.backups.bulk-bar.selected-count": {
+		"message": "Выбрано: {count, plural, one {# бэкап} few {# бэкапа} many {# бэкапов} other {# бэкапа}}"
+	},
+	"servers.backups.create.in-progress": {
+		"message": "Бэкап уже в очереди или выполняется"
+	},
+	"servers.backups.create.slots-full": {
+		"message": "Все {limit, plural, one {# ручной слот} few {# ручных слота} many {# ручных слотов} other {# ручных слота}} заняты"
+	},
+	"servers.backups.delete-modal.admonition-body": {
+		"message": "После удаления {count, plural, one {этот бэкап} few {эти бэкапы} many {эти бэкапы} other {эти бэкапы}} {count, plural, one {нельзя} few {нельзя} many {нельзя} other {нельзя}} будет вернуть. Удаление навсегда."
+	},
+	"servers.backups.delete-modal.admonition-header": {
+		"message": "Предупреждение об удалении"
+	},
+	"servers.backups.delete-modal.backups-label": {
+		"message": "{count, plural, one {Бэкап} few {Бэкапы ({count})} many {Бэкапы ({count})} other {Бэкапы ({count})}}"
+	},
+	"servers.backups.delete-modal.confirm": {
+		"message": "Удалить {count, plural, one {бэкап} few {# бэкапа} many {# бэкапов} other {# бэкапа}}"
+	},
+	"servers.backups.delete-modal.header": {
+		"message": "Удаление {count, plural, one {бэкапа} few {бэкапов} many {бэкапов} other {бэкапов}}"
+	},
+	"servers.backups.delete.error": {
+		"message": "Не удалось удалить {count, plural, one {бэкап} few {# бэкапа} many {# бэкапов} other {# бэкапа}}"
+	},
+	"servers.backups.deleted.auto-badge": {
+		"message": "Авто"
+	},
+	"servers.backups.deleted.bulk-bar.none-recoverable": {
+		"message": "Ни один из выбранных бэкапов нельзя вернуть"
+	},
+	"servers.backups.deleted.bulk-bar.selected-count": {
+		"message": "Выбрано: {count, plural, one {# бэкап} few {# бэкапа} many {# бэкапов} other {# бэкапа}}"
+	},
+	"servers.backups.deleted.bulk-bar.some-unrecoverable": {
+		"message": "Вернуть можно только {recoverable} из {count, plural, one {# выбранного бэкапа} few {# выбранных бэкапов} many {# выбранных бэкапов} other {# выбранных бэкапов}}"
+	},
+	"servers.backups.deleted.column.created": {
+		"message": "Создан"
+	},
+	"servers.backups.deleted.column.name": {
+		"message": "Имя"
+	},
+	"servers.backups.deleted.column.reason": {
+		"message": "Причина"
+	},
+	"servers.backups.deleted.column.recoverable-until": {
+		"message": "Можно вернуть до"
+	},
+	"servers.backups.deleted.filter.clear": {
+		"message": "Сбросить фильтры"
+	},
+	"servers.backups.deleted.filter.reason": {
+		"message": "Причина"
+	},
+	"servers.backups.deleted.filter.recoverable": {
+		"message": "Возможность восстановления"
+	},
+	"servers.backups.deleted.filter.recoverable.yes": {
+		"message": "Восстанавливаемый"
+	},
+	"servers.backups.deleted.filter.type": {
+		"message": "Тип"
+	},
+	"servers.backups.deleted.filter.type.auto": {
+		"message": "Авто"
+	},
+	"servers.backups.deleted.filter.type.manual": {
+		"message": "Ручной"
+	},
+	"servers.backups.deleted.no-results": {
+		"message": "Среди удалённых бэкапов нет подходящих под поиск."
+	},
+	"servers.backups.deleted.reason.deleted": {
+		"message": "Удалён вручную"
+	},
+	"servers.backups.deleted.reason.suspension": {
+		"message": "Приостановление"
+	},
+	"servers.backups.deleted.search-label": {
+		"message": "Поиск по удалённым бэкапам"
+	},
+	"servers.backups.deleted.search-placeholder": {
+		"message": "Поиск среди {count, plural, one {# удалённого бэкапа} few {# удалённых бэкапов} many {# удалённых бэкапов} other {# удалённых бэкапов}}..."
+	},
+	"servers.backups.deleted.title": {
+		"message": "Удалённые бэкапы"
+	},
+	"servers.backups.deleted.undelete": {
+		"message": "Вернуть"
+	},
+	"servers.backups.deleted.undelete.error": {
+		"message": "Не удалось вернуть {count, plural, one {бэкап} few {# бэкапа} many {# бэкапов} other {# бэкапа}}"
+	},
+	"servers.backups.deleted.undelete.success": {
+		"message": "{count, plural, one {Бэкап возвращён} few {Возвращено бэкапов: #} many {Возвращено бэкапов: #} other {Возвращено бэкапов: #}}"
+	},
+	"servers.backups.deleted.unrecoverable": {
+		"message": "Невосстановимый"
+	},
+	"servers.backups.empty.description": {
+		"message": "Создайте первый бэкап"
+	},
+	"servers.backups.empty.heading": {
+		"message": "Бэкапов пока нет"
+	},
+	"servers.backups.history.auto-badge": {
+		"message": "Авто"
+	},
+	"servers.backups.history.column.created": {
+		"message": "Создан"
+	},
+	"servers.backups.history.column.created-by": {
+		"message": "Кем создан"
+	},
+	"servers.backups.history.column.name": {
+		"message": "Имя"
+	},
+	"servers.backups.history.creator-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.backups.history.creator.support": {
+		"message": "Поддержка"
+	},
+	"servers.backups.history.more-options": {
+		"message": "Ещё действия с {name}"
+	},
+	"servers.backups.history.no-results": {
+		"message": "Среди бэкапов нет подходящих под поиск."
+	},
+	"servers.backups.history.rename": {
+		"message": "Переименовать"
+	},
+	"servers.backups.history.restore": {
+		"message": "Восстановить"
+	},
+	"servers.backups.history.search-label": {
+		"message": "Поиск по бэкапам"
+	},
+	"servers.backups.history.search-placeholder": {
+		"message": "Поиск среди {count, plural, one {# бэкапа} few {# бэкапов} many {# бэкапов} other {# бэкапов}}..."
+	},
+	"servers.backups.history.title": {
+		"message": "История бэкапов"
+	},
+	"servers.backups.interval.days": {
+		"message": "{days, plural, one {# день} few {# дня} many {# дней} other {# дней}}"
+	},
+	"servers.backups.interval.every-days": {
+		"message": "Каждые {days, plural, one {сутки} few {# дня} many {# дней} other {# дня}}"
+	},
+	"servers.backups.interval.every-hours": {
+		"message": "Каждые {hours} ч"
+	},
+	"servers.backups.interval.hours": {
+		"message": "{hours} ч"
+	},
+	"servers.backups.interval.weekly": {
+		"message": "Раз в неделю"
+	},
+	"servers.backups.item.auto": {
+		"message": "Авто"
+	},
+	"servers.backups.load-error.description": {
+		"message": "Не удалось загрузить бэкапы сервера."
+	},
+	"servers.backups.load-error.title": {
+		"message": "Не удалось загрузить бэкапы"
+	},
+	"servers.backups.restore.operation-in-progress": {
+		"message": "Операция с бэкапами уже в очереди или выполняется"
+	},
+	"servers.backups.restore.server-running": {
+		"message": "Остановите сервер перед восстановлением бэкапа"
+	},
+	"servers.backups.rotation-modal.admonition-body": {
+		"message": "Меньше слотов автобэкапов значит, что {count, plural, one {самый старый автобэкап} few {# самых старых автобэкапа} many {# самых старых автобэкапов} other {# самых старых автобэкапов}} будет удалён безвозвратно. Это нельзя отменить."
+	},
+	"servers.backups.rotation-modal.admonition-header": {
+		"message": "Предупреждение об удалении"
+	},
+	"servers.backups.rotation-modal.backups-label": {
+		"message": "{count, plural, one {Бэкап} few {Бэкапы ({count})} many {Бэкапы ({count})} other {Бэкапы ({count})}}"
+	},
+	"servers.backups.rotation-modal.confirm": {
+		"message": "Сохранить и удалить"
+	},
+	"servers.backups.rotation-modal.header": {
+		"message": "Убрать автобэкапы?"
+	},
+	"servers.backups.slots.auto.duration-hours-minutes": {
+		"message": "{hours} ч {minutes} мин"
+	},
+	"servers.backups.slots.auto.duration-minutes": {
+		"message": "{minutes} мин"
+	},
+	"servers.backups.slots.auto.next-soon": {
+		"message": "Следующий бэкап вот-вот начнётся"
+	},
+	"servers.backups.slots.auto.off": {
+		"message": "Выключено"
+	},
+	"servers.backups.slots.auto.off-description": {
+		"message": "Включите автобэкапы в настройках"
+	},
+	"servers.backups.slots.auto.title": {
+		"message": "Автобэкапы"
+	},
+	"servers.backups.slots.manual.title": {
+		"message": "Ручные бэкапы"
+	},
+	"servers.backups.toolbar.create-backup": {
+		"message": "Создать бэкап"
+	},
+	"servers.backups.toolbar.more-create-options": {
+		"message": "Другие действия с бэкапами"
+	},
+	"installation-settings.aria.select-game-version": {
+		"message": "Выбрать версию игры"
+	},
+	"installation-settings.aria.select-loader-version": {
+		"message": "Выбрать версию {loader}"
+	},
+	"installation-settings.aria.select-platform": {
+		"message": "Выбрать платформу"
+	},
+	"installation-settings.confirm-version-change": {
+		"message": "Подтвердить"
+	},
+	"installation-settings.confirm-version-change-description": {
+		"message": "Переход на {gameVersion} изменит следующий контент на вашем сервере."
+	},
+	"installation-settings.confirm-version-change-header": {
+		"message": "Проверьте изменения контента"
+	},
+	"installation-settings.edit-installation.title": {
+		"message": "Изменить установку"
+	},
+	"installation-settings.edit.warning-instance": {
+		"message": "После установки контента менять настройки установки не рекомендуется. Если всё же нужно — действуйте осторожно: возможны проблемы."
+	},
+	"installation-settings.edit.warning-server": {
+		"message": "После установки контента менять настройки установки не рекомендуется. Если нужно — лучше сбросьте сервер."
+	},
+	"installation-settings.incompatible-content.auto-fix-button": {
+		"message": "Исправить автоматически"
+	},
+	"installation-settings.incompatible-content.change-loader-button": {
+		"message": "Сменить ядро"
+	},
+	"installation-settings.incompatible-content.disable-conflicts-button": {
+		"message": "Отключить конфликты"
+	},
+	"installation-settings.incompatible-content.game-version-warning-body": {
+		"message": "При смене версии игры можно либо отключить несовместимый установленный контент, либо попытаться разрешить несовместимости."
+	},
+	"installation-settings.incompatible-content.game-version-warning-title": {
+		"message": "Предупреждение о несовместимости"
+	},
+	"installation-settings.incompatible-content.header": {
+		"message": "Установлен несовместимый контент"
+	},
+	"installation-settings.incompatible-content.loader-change-body": {
+		"message": "При смене ядра весь установленный контент будет отключён. Лучше вместо этого сбросить сервер."
+	},
+	"installation-settings.incompatible-content.loader-change-title": {
+		"message": "Смена ядра разрушительна"
+	},
+	"installation-settings.linked-instance.title": {
+		"message": "Связанный {projectType}"
+	},
+	"installation-settings.linked.modpack": {
+		"message": "сборка"
+	},
+	"installation-settings.linked.server-project": {
+		"message": "серверный проект"
+	},
+	"installation-settings.loader-version": {
+		"message": "Версия {loader}"
+	},
+	"installation-settings.platform-lock-tooltip": {
+		"message": "Чтобы сменить ядро, придётся сбросить сервер."
+	},
+	"installation-settings.reinstall-modpack.title": {
+		"message": "Переустановить сборку"
+	},
+	"installation-settings.reinstalling-modpack": {
+		"message": "Переустанавливаем сборку"
+	},
+	"installation-settings.relink-shared-instance.button": {
+		"message": "Перепривязать общую сборку"
+	},
+	"installation-settings.relink-shared-instance.modal.already-linked": {
+		"message": "Ваша сборка «{name}» уже привязана к этой общей сборке."
+	},
+	"installation-settings.relink-shared-instance.modal.blocked-header": {
+		"message": "Эту сборку нельзя перепривязать"
+	},
+	"installation-settings.relink-shared-instance.modal.find-button": {
+		"message": "Найти общую сборку"
+	},
+	"installation-settings.relink-shared-instance.modal.header": {
+		"message": "Перепривязка общей сборки"
+	},
+	"installation-settings.relink-shared-instance.modal.input-placeholder": {
+		"message": "https://modrinth.com/share/..."
+	},
+	"installation-settings.relink-shared-instance.modal.relink-button": {
+		"message": "Перепривязать"
+	},
+	"installation-settings.removed-incompatible": {
+		"message": "Удалено (несовместимо)"
+	},
+	"installation-settings.repair.instance-description": {
+		"message": "Переустанавливает зависимости Minecraft и проверяет целостность. Может помочь, если игра не запускается из-за ошибок лаунчера."
+	},
+	"installation-settings.repair.instance-title": {
+		"message": "Починить сборку"
+	},
+	"installation-settings.repair.server-description": {
+		"message": "Переустанавливает ядро и зависимости Minecraft, не трогая ваш контент. Может помочь, если сервер не запускается."
+	},
+	"installation-settings.repair.server-title": {
+		"message": "Починить сервер"
+	},
+	"installation-settings.saving": {
+		"message": "Сохранение..."
+	},
+	"installation-settings.shared-instance.linked-title": {
+		"message": "Привязанная общая сборка"
+	},
+	"installation-settings.shared-instance.title": {
+		"message": "Отключить публикацию сборки"
+	},
+	"installation-settings.shared-instance.unlink-button": {
+		"message": "Отвязать общую сборку"
+	},
+	"installation-settings.shared-instance.unlink-description": {
+		"message": "Отключить эту локальную сборку от будущих обновлений публикации."
+	},
+	"installation-settings.shared-instance.unlinking-button": {
+		"message": "Отвязываем..."
+	},
+	"installation-settings.shared-instance.unpublish-button": {
+		"message": "Отключить публикацию общей сборки"
+	},
+	"installation-settings.shared-instance.unpublish-description": {
+		"message": "Удалить эту общую сборку с Modrinth и прекратить рассылку обновлений всем, кто её использует. Ваша локальная сборка не пострадает."
+	},
+	"installation-settings.shared-instance.unpublishing-button": {
+		"message": "Отключаем публикацию..."
+	},
+	"installation-settings.type.instance": {
+		"message": "сборку"
+	},
+	"installation-settings.type.instance-possessive": {
+		"message": "сборки"
+	},
+	"installation-settings.type.server": {
+		"message": "сервер"
+	},
+	"installation-settings.type.server-possessive": {
+		"message": "сервера"
+	},
+	"installation-settings.unlink": {
+		"message": "Отвязать"
+	},
+	"installation-settings.unlink-shared-instance.modal.admonition-body": {
+		"message": "Это затронет только вашу локальную сборку: контент останется на этом устройстве, а общая сборка и другие пользователи не пострадают."
+	},
+	"installation-settings.unlink-shared-instance.modal.admonition-header": {
+		"message": "Отвязка общей сборки"
+	},
+	"installation-settings.unlink-shared-instance.modal.header": {
+		"message": "Отвязать общую сборку"
+	},
+	"installation-settings.unlink.description": {
+		"message": "Отвязка навсегда отключает {type} от проекта {projectType} — после этого можно менять ядро и версию Minecraft, но будущие обновления приходить перестанут."
+	},
+	"installation-settings.unpublish-shared-instance.modal.admonition-body": {
+		"message": "Общая сборка будет удалена с серверов Modrinth. Пользователи в Modrinth App перестанут получать обновления, но ваша локальная сборка и её контент останутся на этом устройстве."
+	},
+	"installation-settings.unpublish-shared-instance.modal.admonition-header": {
+		"message": "Отключение публикации общей сборки"
+	},
+	"installation-settings.unpublish-shared-instance.modal.header": {
+		"message": "Отключить публикацию общей сборки"
+	},
+	"installation-settings.verifying": {
+		"message": "Проверяем..."
+	},
+	"instance.settings.sharing.active-invites.actions": {
+		"message": "Действия"
+	},
+	"instance.settings.sharing.active-invites.code": {
+		"message": "Ссылка-приглашение"
+	},
+	"instance.settings.sharing.active-invites.description": {
+		"message": "Любой, у кого есть такая ссылка, сможет присоединиться, пока она действует."
+	},
+	"instance.settings.sharing.active-invites.empty": {
+		"message": "Действующих приглашений нет."
+	},
+	"instance.settings.sharing.active-invites.expires": {
+		"message": "Истекает"
+	},
+	"instance.settings.sharing.active-invites.revoke": {
+		"message": "Отозвать приглашение"
+	},
+	"instance.settings.sharing.active-invites.revoke-with-code": {
+		"message": "Отозвать приглашение {code}"
+	},
+	"instance.settings.sharing.active-invites.title": {
+		"message": "Действующие приглашения"
+	},
+	"instance.settings.sharing.active-invites.uses": {
+		"message": "Использований"
+	},
+	"instance.settings.sharing.revoke-invite.admonition-header": {
+		"message": "Это действие нельзя отменить"
+	},
+	"instance.settings.sharing.revoke-invite.confirm": {
+		"message": "Отозвать приглашение"
+	},
+	"instance.settings.sharing.revoke-invite.header": {
+		"message": "Отзыв приглашения"
+	},
+	"instance.settings.tabs.behavior.description": {
+		"message": "Какие вкладки показывать у этой сборки."
+	},
+	"instance.settings.tabs.behavior.files": {
+		"message": "Показывать вкладку «Файлы»"
+	},
+	"instance.settings.tabs.behavior.screenshots": {
+		"message": "Показывать вкладку «Скриншоты»"
+	},
+	"instance.settings.tabs.behavior.screenshots.required": {
+		"message": "Вкладку «Скриншоты» нельзя скрыть, пока включена общая страница «Скриншоты»."
+	},
+	"instance.settings.tabs.general.delete": {
+		"message": "Удалить сборку"
+	},
+	"instance.settings.tabs.general.delete.button": {
+		"message": "Удалить сборку"
+	},
+	"instance.settings.tabs.general.delete.description": {
+		"message": "Сборка будет навсегда удалена с устройства: миры, конфиги и весь установленный контент. Осторожно: после удаления восстановить её невозможно."
+	},
+	"instance.settings.tabs.general.deleting.button": {
+		"message": "Удаляем..."
+	},
+	"instance.settings.tabs.general.duplicate-button": {
+		"message": "Дублировать"
+	},
+	"instance.settings.tabs.general.duplicate-button.tooltip.installing": {
+		"message": "Во время установки дублировать нельзя."
+	},
+	"instance.settings.tabs.general.duplicate-instance": {
+		"message": "Дублировать"
+	},
+	"instance.settings.tabs.general.duplicate-instance.description": {
+		"message": "Создаст копию этой сборки: миры, конфиги, моды и т. д."
+	},
+	"instance.settings.tabs.general.edit-icon": {
+		"message": "Изменить иконку"
+	},
+	"instance.settings.tabs.general.edit-icon.remove": {
+		"message": "Удалить иконку"
+	},
+	"instance.settings.tabs.general.edit-icon.replace": {
+		"message": "Заменить иконку"
+	},
+	"instance.settings.tabs.general.edit-icon.select": {
+		"message": "Выбрать иконку"
+	},
+	"instance.settings.tabs.general.name": {
+		"message": "Имя"
+	},
+	"instance.settings.tabs.general.update-channel": {
+		"message": "Канал обновлений"
+	},
+	"instance.settings.tabs.general.update-channel.alpha": {
+		"message": "Alpha"
+	},
+	"instance.settings.tabs.general.update-channel.alpha.description": {
+		"message": "Как обновления будут показываться релизы, беты и альфы."
+	},
+	"instance.settings.tabs.general.update-channel.beta": {
+		"message": "Beta"
+	},
+	"instance.settings.tabs.general.update-channel.beta.description": {
+		"message": "Как обновления будут показываться релизы и беты."
+	},
+	"instance.settings.tabs.general.update-channel.release": {
+		"message": "Release"
+	},
+	"instance.settings.tabs.general.update-channel.release.description": {
+		"message": "Как обновления будут показываться только релизы."
+	},
+	"instance.settings.tabs.general.update-channel.select": {
+		"message": "Выбрать канал обновлений"
+	},
+	"instance.settings.tabs.hooks.post-exit": {
+		"message": "После выхода"
+	},
+	"instance.settings.tabs.hooks.post-exit.description": {
+		"message": "Выполняется после закрытия игры."
+	},
+	"instance.settings.tabs.hooks.post-exit.enter": {
+		"message": "Введите команду после выхода..."
+	},
+	"instance.settings.tabs.hooks.pre-launch": {
+		"message": "Перед запуском"
+	},
+	"instance.settings.tabs.hooks.pre-launch.description": {
+		"message": "Выполняется перед запуском сборки."
+	},
+	"instance.settings.tabs.hooks.pre-launch.enter": {
+		"message": "Введите команду перед запуском..."
+	},
+	"instance.settings.tabs.hooks.variables.description": {
+		"message": "Хуки выполняются в рабочей папке сборки со следующими переменными:"
+	},
+	"instance.settings.tabs.hooks.variables.inst-dir.description": {
+		"message": "$INST_DIR: абсолютный путь к папке сборки"
+	},
+	"instance.settings.tabs.hooks.variables.inst-id.description": {
+		"message": "$INST_ID: имя папки сборки"
+	},
+	"instance.settings.tabs.hooks.variables.inst-java-args.description": {
+		"message": "$INST_JAVA_ARGS: аргументы JVM, переданные игре"
+	},
+	"instance.settings.tabs.hooks.variables.inst-java.description": {
+		"message": "$INST_JAVA: абсолютный путь до исполняемого файла java"
+	},
+	"instance.settings.tabs.hooks.variables.inst-mc-dir.description": {
+		"message": "$INST_MC_DIR: синоним $INST_DIR"
+	},
+	"instance.settings.tabs.hooks.variables.inst-name.description": {
+		"message": "$INST_NAME: имя сборки"
+	},
+	"instance.settings.tabs.hooks.wrapper": {
+		"message": "Обёртка"
+	},
+	"instance.settings.tabs.hooks.wrapper.description": {
+		"message": "Команда-обёртка для запуска Minecraft."
+	},
+	"instance.settings.tabs.hooks.wrapper.enter": {
+		"message": "Введите команду обёртки..."
+	},
+	"instance.settings.tabs.installation.loader-version": {
+		"message": "Версия {loader}"
+	},
+	"instance.settings.tabs.installation.locked": {
+		"message": "Настройки установки недоступны, пока сборка заблокирована."
+	},
+	"instance.settings.tabs.java.enter-environment-variables": {
+		"message": "Введите переменные окружения..."
+	},
+	"instance.settings.tabs.java.enter-java-arguments": {
+		"message": "Введите аргументы Java..."
+	},
+	"instance.settings.tabs.java.environment-variables": {
+		"message": "Свои переменные окружения"
+	},
+	"instance.settings.tabs.java.hooks": {
+		"message": "Хуки"
+	},
+	"instance.settings.tabs.java.java-arguments": {
+		"message": "Свои аргументы Java"
+	},
+	"instance.settings.tabs.java.java-installation": {
+		"message": "Своя установка Java"
+	},
+	"instance.settings.tabs.java.java-memory": {
+		"message": "Своя выделение памяти"
+	},
+	"instance.settings.tabs.java.java-path-placeholder": {
+		"message": "/путь/к/java"
+	},
+	"instance.settings.tabs.window.fullscreen": {
+		"message": "Полный экран"
+	},
+	"instance.settings.tabs.window.fullscreen.description": {
+		"message": "Запускать игру сразу в полный экран (через options.txt)."
+	},
+	"instance.settings.tabs.window.height": {
+		"message": "Высота"
+	},
+	"instance.settings.tabs.window.height.description": {
+		"message": "Высота окна игры при запуске."
+	},
+	"instance.settings.tabs.window.height.enter": {
+		"message": "Введите высоту..."
+	},
+	"instance.settings.tabs.window.width": {
+		"message": "Ширина"
+	},
+	"instance.settings.tabs.window.width.description": {
+		"message": "Ширина окна игры при запуске."
+	},
+	"instance.settings.tabs.window.width.enter": {
+		"message": "Введите ширину..."
+	},
+	"instance.shared-instance.error.title": {
+		"message": "Что-то пошло не так"
+	},
+	"instance.shared-instance.file-not-allowed.title": {
+		"message": "Тип файла не разрешён"
+	},
+	"instance.shared-instance.limit-reached.text": {
+		"message": "Больше общих сборок публиковать нельзя."
+	},
+	"instance.shared-instance.limit-reached.title": {
+		"message": "Достигнут лимит общих сборок"
+	},
+	"instance.shared-instance.network-error.text": {
+		"message": "Не удалось подключиться к API общих сборок"
+	},
+	"instance.shared-instance.network-error.title": {
+		"message": "Сетевая ошибка"
+	},
+	"instance.shared-instance.owner-behind.title": {
+		"message": "Не удалось отправить обновление"
+	},
+	"instance.shared-instance.owner-tooltip": {
+		"message": "Контент этой сборки рассылается другим пользователям."
+	},
+	"instance.shared-instance.publish-review.added-label": {
+		"message": "Добавлено"
+	},
+	"instance.shared-instance.publish-review.changes-tab": {
+		"message": "Изменения"
+	},
+	"instance.shared-instance.publish-review.file-type-not-allowed": {
+		"message": "Этот тип файла отправлять нельзя."
+	},
+	"instance.shared-instance.publish-review.files-tab": {
+		"message": "Файлы"
+	},
+	"instance.shared-instance.publish-review.header": {
+		"message": "Отправить обновление"
+	},
+	"instance.shared-instance.publish-review.loading-files": {
+		"message": "Загружаем файлы…"
+	},
+	"instance.shared-instance.publish-review.more-options": {
+		"message": "Другие варианты отправки"
+	},
+	"instance.shared-instance.publish-review.publish-button": {
+		"message": "Отправить обновление"
+	},
+	"instance.shared-instance.publish-review.push-and-restart-button": {
+		"message": "Отправить и перезапустить"
+	},
+	"instance.shared-instance.publish-review.push-only-button": {
+		"message": "Только отправить обновление"
+	},
+	"instance.shared-instance.publish-review.removed-label": {
+		"message": "Удалено"
+	},
+	"instance.shared-instance.publish-review.restart-warning": {
+		"message": "Чтобы эти изменения вступили в силу, нужен перезапуск сервера."
+	},
+	"instance.shared-instance.publish-review.storage-over-limit": {
+		"message": "{size} сверх лимита. Снимите выбор части файлов, чтобы отправить обновление."
+	},
+	"instance.shared-instance.publish-review.storage-title": {
+		"message": "Лимит хранения"
+	},
+	"instance.shared-instance.publish-review.storage-usage": {
+		"message": "{used} из {limit}"
+	},
+	"instance.shared-instance.tooltip": {
+		"message": "Контентом этой сборки управляет кто-то другой."
+	},
+	"instance.shared-instance.unavailable.access-revoked-text": {
+		"message": "Ваш доступ к общей сборке был отозван. Сборка на месте, но больше не привязана и обновлений не получит."
+	},
+	"instance.shared-instance.unavailable.locked-text": {
+		"message": "Эта общая сборка заблокирована командой модерации контента. Обновления приходить перестанут, играть в неё нельзя."
+	},
+	"instance.shared-instance.unavailable.locked-title": {
+		"message": "Сборка заблокирована"
+	},
+	"instance.shared-instance.unavailable.manager-fallback": {
+		"message": "менеджер сборок"
+	},
+	"instance.shared-instance.unavailable.not-found-text": {
+		"message": "Мы не нашли эту общую сборку. Установленный контент остался на этом устройстве."
+	},
+	"instance.shared-instance.unavailable.not-found-title": {
+		"message": "Общая сборка недоступна"
+	},
+	"instance.shared-instance.unavailable.text": {
+		"message": "Ваша локальная сборка на месте, но больше не привязана и обновлений не получит."
+	},
+	"instance.shared-instance.unavailable.title": {
+		"message": "Общая сборка больше недоступна"
+	},
+	"servers.access-page.activity-log-filter.action-types": {
+		"message": "Действия"
+	},
+	"servers.access-page.activity-log-filter.action-types-search": {
+		"message": "Поиск действий..."
+	},
+	"servers.access-page.activity-log-filter.action.addon-added": {
+		"message": "Добавлен контент"
+	},
+	"servers.access-page.activity-log-filter.action.addon-deleted": {
+		"message": "Удалён контент"
+	},
+	"servers.access-page.activity-log-filter.action.addon-disabled": {
+		"message": "Отключён контент"
+	},
+	"servers.access-page.activity-log-filter.action.addon-enabled": {
+		"message": "Включён контент"
+	},
+	"servers.access-page.activity-log-filter.action.addon-updated": {
+		"message": "Обновлён контент"
+	},
+	"servers.access-page.activity-log-filter.action.addon-uploaded": {
+		"message": "Загружен контент"
+	},
+	"servers.access-page.activity-log-filter.action.backup-created": {
+		"message": "Создан бэкап"
+	},
+	"servers.access-page.activity-log-filter.action.backup-deleted": {
+		"message": "Удалён бэкап"
+	},
+	"servers.access-page.activity-log-filter.action.backup-renamed": {
+		"message": "Бэкап переименован"
+	},
+	"servers.access-page.activity-log-filter.action.backup-restored": {
+		"message": "Бэкап восстановлен"
+	},
+	"servers.access-page.activity-log-filter.action.changed-server-name": {
+		"message": "Изменено имя сервера"
+	},
+	"servers.access-page.activity-log-filter.action.changed-server-subdomain": {
+		"message": "Изменён поддомен сервера"
+	},
+	"servers.access-page.activity-log-filter.action.console-cleared": {
+		"message": "Очищена консоль"
+	},
+	"servers.access-page.activity-log-filter.action.console-command-executed": {
+		"message": "Выполнена команда консоли"
+	},
+	"servers.access-page.activity-log-filter.action.file-deleted": {
+		"message": "Удалён файл"
+	},
+	"servers.access-page.activity-log-filter.action.file-edited": {
+		"message": "Отредактирован файл"
+	},
+	"servers.access-page.activity-log-filter.action.file-renamed": {
+		"message": "Переименован файл"
+	},
+	"servers.access-page.activity-log-filter.action.file-uploaded": {
+		"message": "Загружен файл"
+	},
+	"servers.access-page.activity-log-filter.action.game-version-edited": {
+		"message": "Изменена версия Minecraft"
+	},
+	"servers.access-page.activity-log-filter.action.java-runtime-modified": {
+		"message": "Изменена среда Java"
+	},
+	"servers.access-page.activity-log-filter.action.java-version-modified": {
+		"message": "Изменена версия Java"
+	},
+	"servers.access-page.activity-log-filter.action.loader-version-edited": {
+		"message": "Изменена версия ядра"
+	},
+	"servers.access-page.activity-log-filter.action.modpack-changed": {
+		"message": "Изменена сборка"
+	},
+	"servers.access-page.activity-log-filter.action.modpack-unlinked": {
+		"message": "Отвязана сборка"
+	},
+	"servers.access-page.activity-log-filter.action.port-allocation-added": {
+		"message": "Добавлен порт"
+	},
+	"servers.access-page.activity-log-filter.action.port-allocation-removed": {
+		"message": "Удалён порт"
+	},
+	"servers.access-page.activity-log-filter.action.server-crash-restarted": {
+		"message": "Сервер автоматически перезапущен после падения"
+	},
+	"servers.access-page.activity-log-filter.action.server-created": {
+		"message": "Создан сервер"
+	},
+	"servers.access-page.activity-log-filter.action.server-killed": {
+		"message": "Сервер принудительно остановлен"
+	},
+	"servers.access-page.activity-log-filter.action.server-plan-changed": {
+		"message": "Изменён тариф"
+	},
+	"servers.access-page.activity-log-filter.action.server-properties-modified": {
+		"message": "Изменены свойства сервера"
+	},
+	"servers.access-page.activity-log-filter.action.server-reallocated": {
+		"message": "Сервер перемещён на другой узел"
+	},
+	"servers.access-page.activity-log-filter.action.server-repaired": {
+		"message": "Сервер восстановлен"
+	},
+	"servers.access-page.activity-log-filter.action.server-reset": {
+		"message": "Сервер сброшен"
+	},
+	"servers.access-page.activity-log-filter.action.server-restarted": {
+		"message": "Сервер перезапущен"
+	},
+	"servers.access-page.activity-log-filter.action.server-resuspended": {
+		"message": "Сервер снова приостановлен"
+	},
+	"servers.access-page.activity-log-filter.action.server-started": {
+		"message": "Сервер запущен"
+	},
+	"servers.access-page.activity-log-filter.action.server-stopped": {
+		"message": "Сервер остановлен"
+	},
+	"servers.access-page.activity-log-filter.action.server-suspended": {
+		"message": "Сервер приостановлен"
+	},
+	"servers.access-page.activity-log-filter.action.server-suspension-lifted": {
+		"message": "Приостановление временно снято"
+	},
+	"servers.access-page.activity-log-filter.action.server-unsuspended": {
+		"message": "Приостановление снято"
+	},
+	"servers.access-page.activity-log-filter.action.sftp-credentials-rolled": {
+		"message": "Данные SFTP изменены"
+	},
+	"servers.access-page.activity-log-filter.action.sftp-login": {
+		"message": "Вход через SFTP"
+	},
+	"servers.access-page.activity-log-filter.action.startup-command-modified": {
+		"message": "Изменена команда запуска"
+	},
+	"servers.access-page.activity-log-filter.action.user-invite-revoked": {
+		"message": "Отозвано приглашение"
+	},
+	"servers.access-page.activity-log-filter.action.user-invited": {
+		"message": "Приглашён пользователь"
+	},
+	"servers.access-page.activity-log-filter.action.user-permission-modified": {
+		"message": "Изменены права пользователя"
+	},
+	"servers.access-page.activity-log-filter.action.user-removed": {
+		"message": "Доступ отозван"
+	},
+	"servers.access-page.activity-log-filter.action.world-data-reset": {
+		"message": "Данные мира сброшены"
+	},
+	"servers.access-page.activity-log-filter.clear": {
+		"message": "Сбросить фильтры"
+	},
+	"servers.access-page.activity-log-filter.empty-options": {
+		"message": "Вариантов нет."
+	},
+	"servers.access-page.activity-log-filter.empty-search": {
+		"message": "Ничего не найдено."
+	},
+	"servers.access-page.activity-log-filter.instances": {
+		"message": "Экземпляры"
+	},
+	"servers.access-page.activity-log-filter.server-scoped-instance": {
+		"message": "Сервер"
+	},
+	"servers.access-page.activity-log-filter.support-actor": {
+		"message": "Поддержка"
+	},
+	"servers.access-page.activity-log-filter.users": {
+		"message": "Пользователь"
+	},
+	"servers.access-page.activity-log-title": {
+		"message": "Журнал активности"
+	},
+	"servers.access-page.invite-friends": {
+		"message": "Добавить пользователя"
+	},
+	"servers.access-page.notification.friend-request-failed.title": {
+		"message": "Не удалось отправить заявку в друзья"
+	},
+	"servers.access-page.notification.invite-cancelled.text": {
+		"message": "Приглашение для {target} отозвано."
+	},
+	"servers.access-page.notification.invite-cancelled.title": {
+		"message": "Приглашение отозвано"
+	},
+	"servers.access-page.notification.invite-failed.title": {
+		"message": "Не удалось отправить приглашение"
+	},
+	"servers.access-page.notification.invite-resent.text": {
+		"message": "Повторное приглашение отправлено {target}."
+	},
+	"servers.access-page.notification.invite-resent.title": {
+		"message": "Приглашение отправлено повторно"
+	},
+	"servers.access-page.notification.invite-sent.text": {
+		"message": "{target} приглашён с ролью {role}."
+	},
+	"servers.access-page.notification.invite-sent.title": {
+		"message": "Приглашение отправлено"
+	},
+	"servers.access-page.notification.load-failed.text": {
+		"message": "Обновите страницу и попробуйте снова."
+	},
+	"servers.access-page.notification.load-failed.title": {
+		"message": "Не удалось загрузить доступ"
+	},
+	"servers.access-page.notification.member-removed.text": {
+		"message": "Доступ {target} отозван."
+	},
+	"servers.access-page.notification.member-removed.title": {
+		"message": "Доступ отозван"
+	},
+	"servers.access-page.notification.remove-failed.title": {
+		"message": "Не удалось отозвать доступ"
+	},
+	"servers.access-page.notification.role-update-failed.title": {
+		"message": "Не удалось обновить роль"
+	},
+	"servers.access-page.role.editor": {
+		"message": "Редактор"
+	},
+	"servers.access-page.role.editor-description": {
+		"message": "Управлять контентом, файлами, бэкапами и прочими настройками."
+	},
+	"servers.access-page.role.owner": {
+		"message": "Владелец"
+	},
+	"servers.access-page.role.owner-description": {
+		"message": "Полный доступ: оплата, участники и разрушающие действия."
+	},
+	"servers.access-page.role.viewer": {
+		"message": "Ограниченный"
+	},
+	"servers.access-page.role.viewer-description": {
+		"message": "Запускать, останавливать и смотреть сервер, ничего не меняя."
+	},
+	"servers.access-page.search-users-placeholder": {
+		"message": "Поиск среди {count} {count, plural, one {пользователя} few {пользователей} many {пользователей} other {пользователей}}..."
+	},
+	"servers.access-table.action.cancel-invite": {
+		"message": "Отозвать приглашение"
+	},
+	"servers.access-table.action.remove-user": {
+		"message": "Отозвать доступ"
+	},
+	"servers.access-table.action.resend-invite": {
+		"message": "Отправить приглашение снова"
+	},
+	"servers.access-table.action.resend-invite-cooldown": {
+		"message": "Повтор через {seconds} с"
+	},
+	"servers.access-table.column.actions": {
+		"message": "Действия"
+	},
+	"servers.access-table.column.joined": {
+		"message": "Присоединился"
+	},
+	"servers.access-table.column.role": {
+		"message": "Роль"
+	},
+	"servers.access-table.column.user": {
+		"message": "Пользователь"
+	},
+	"servers.access-table.empty": {
+		"message": "Нет пользователей по этим фильтрам."
+	},
+	"servers.access-table.member-actions-label": {
+		"message": "Действия с {username}"
+	},
+	"servers.access-table.pending": {
+		"message": "Ожидает"
+	},
+	"servers.access-table.unknown-joined-date": {
+		"message": "—"
+	},
+	"servers.access-table.user-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.grant-access-modal.add-as-friend": {
+		"message": "Также отправить заявку в друзья"
+	},
+	"servers.grant-access-modal.already-member-tooltip": {
+		"message": "Этот пользователь уже приглашён"
+	},
+	"servers.grant-access-modal.cancel": {
+		"message": "Отмена"
+	},
+	"servers.grant-access-modal.header": {
+		"message": "Добавить пользователя"
+	},
+	"servers.grant-access-modal.invite": {
+		"message": "Пригласить"
+	},
+	"servers.grant-access-modal.permissions-help": {
+		"message": "Полный список прав для каждой роли — <link>здесь</link>."
+	},
+	"servers.grant-access-modal.role.editor": {
+		"message": "Редактор"
+	},
+	"servers.grant-access-modal.role.editor-description": {
+		"message": "Управлять контентом, файлами, бэкапами и прочими настройками."
+	},
+	"servers.grant-access-modal.role.label": {
+		"message": "Выберите роль"
+	},
+	"servers.grant-access-modal.role.viewer": {
+		"message": "Ограниченный"
+	},
+	"servers.grant-access-modal.role.viewer-description": {
+		"message": "Запускать, останавливать и смотреть сервер, ничего не меняя."
+	},
+	"servers.grant-access-modal.suggestion-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.grant-access-modal.target.help": {
+		"message": "Никнейм из Minecraft не подойдёт."
+	},
+	"servers.grant-access-modal.target.label": {
+		"message": "Имя пользователя Modrinth"
+	},
+	"servers.grant-access-modal.target.no-suggestions": {
+		"message": "Подходящих пользователей нет."
+	},
+	"servers.grant-access-modal.target.placeholder": {
+		"message": "Введите имя пользователя Modrinth"
+	},
+	"servers.remove-access-modal.added-label": {
+		"message": "Добавлен {time}"
+	},
+	"servers.remove-access-modal.cancel-button": {
+		"message": "Отозвать приглашение"
+	},
+	"servers.remove-access-modal.cancel-effect-access": {
+		"message": "Пользователь не будет добавлен на сервер"
+	},
+	"servers.remove-access-modal.cancel-effect-invite": {
+		"message": "Позже можно отправить приглашение снова"
+	},
+	"servers.remove-access-modal.cancel-header": {
+		"message": "Отзыв приглашения"
+	},
+	"servers.remove-access-modal.cancel-warning-body": {
+		"message": "Если отозвать приглашение, {username} понадобится новое, чтобы присоединиться к серверу."
+	},
+	"servers.remove-access-modal.header": {
+		"message": "Отзыв доступа"
+	},
+	"servers.remove-access-modal.invited-label": {
+		"message": "Приглашён {time}"
+	},
+	"servers.remove-access-modal.pending-invite-label": {
+		"message": "Приглашение в ожидании"
+	},
+	"servers.remove-access-modal.remove-button": {
+		"message": "Отозвать доступ"
+	},
+	"servers.remove-access-modal.remove-effect-access": {
+		"message": "Доступ к панели сервера исчезнет сразу, редактировать контент больше не получится"
+	},
+	"servers.remove-access-modal.remove-effect-join": {
+		"message": "Заходить и играть на сервере пользователь всё равно сможет, если не сделать отдельных изменений"
+	},
+	"servers.remove-access-modal.unknown-added-label": {
+		"message": "Дата добавления неизвестна"
+	},
+	"servers.remove-access-modal.user-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.remove-access-modal.warning-body": {
+		"message": "Если отозвать доступ пользователю, вернуть его можно будет только новым приглашением."
+	},
+	"servers.remove-access-modal.what-happens-label": {
+		"message": "Что произойдёт?"
+	},
+	"sharing.invite-players-modal.add": {
+		"message": "Добавить"
+	},
+	"sharing.invite-players-modal.added": {
+		"message": "Добавлен"
+	},
+	"sharing.invite-players-modal.already-invited": {
+		"message": "Этот пользователь уже приглашён."
+	},
+	"sharing.invite-players-modal.apply-button": {
+		"message": "Применить"
+	},
+	"sharing.invite-players-modal.avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"sharing.invite-players-modal.custom-expiry": {
+		"message": "Свой срок..."
+	},
+	"sharing.invite-players-modal.custom-expiry-value": {
+		"message": "Свой срок: {date}"
+	},
+	"sharing.invite-players-modal.edit-invite-link": {
+		"message": "Изменить ссылку-приглашение."
+	},
+	"sharing.invite-players-modal.edit-invite-link-title": {
+		"message": "Изменить ссылку-приглашение"
+	},
+	"sharing.invite-players-modal.expiry-in-one-day": {
+		"message": "Через 1 день"
+	},
+	"sharing.invite-players-modal.expiry-in-one-hour": {
+		"message": "Через 1 час"
+	},
+	"sharing.invite-players-modal.expiry-in-seven-days": {
+		"message": "Через 7 дней"
+	},
+	"sharing.invite-players-modal.expiry-in-six-hours": {
+		"message": "Через 6 часов"
+	},
+	"sharing.invite-players-modal.expiry-in-three-days": {
+		"message": "Через 3 дня"
+	},
+	"sharing.invite-players-modal.expiry-in-twelve-hours": {
+		"message": "Через 12 часов"
+	},
+	"sharing.invite-players-modal.expiry-label": {
+		"message": "Срок действия"
+	},
+	"sharing.invite-players-modal.invite": {
+		"message": "Пригласить"
+	},
+	"sharing.invite-players-modal.invite-expiry-description": {
+		"message": "Ссылка-приглашение истечёт через {duration}."
+	},
+	"sharing.invite-players-modal.invite-link-heading": {
+		"message": "Или используйте ссылку-приглашение"
+	},
+	"sharing.invite-players-modal.link-copied-text": {
+		"message": "Ссылка-приглашение скопирована в буфер обмена."
+	},
+	"sharing.invite-players-modal.link-copied-title": {
+		"message": "Ссылка скопирована"
+	},
+	"sharing.invite-players-modal.link-copy-failed-title": {
+		"message": "Не удалось скопировать ссылку"
+	},
+	"sharing.invite-players-modal.max-uses-label": {
+		"message": "Максимум использований"
+	},
+	"sharing.invite-players-modal.no-friends": {
+		"message": "Друзей не найдено."
+	},
+	"sharing.invite-players-modal.no-search-results": {
+		"message": "Подходящих пользователей нет."
+	},
+	"sharing.invite-players-modal.requested": {
+		"message": "Заявка отправлена"
+	},
+	"sharing.invite-players-modal.requested-tooltip": {
+		"message": "{username} сначала должен принять вашу заявку в друзья"
+	},
+	"sharing.invite-players-modal.save-button": {
+		"message": "Сохранить"
+	},
+	"sharing.invite-players-modal.search-placeholder": {
+		"message": "Введите имя пользователя Modrinth"
+	},
+	"sharing.invite-players-modal.update-invite-link-failed-title": {
+		"message": "Не удалось обновить ссылку-приглашение"
+	},
+	"content.card.external-file": {
+		"message": "Внешний файл"
+	},
+	"content.card.override-file": {
+		"message": "Файл-замена"
+	},
+	"content.card.select-project": {
+		"message": "Выбрать {project}"
+	},
+	"content.card.sync-update-pending": {
+		"message": "Часть синхронизированных копий ждёт изменений. Сборка может быть запущена, иметь замороженную или несовместимую версию, либо уже содержать свою копию."
+	},
+	"content.card.synced": {
+		"message": "Синхронизируется между сборками"
+	},
+	"content.card.uploaded-file": {
+		"message": "Загруженный файл"
+	},
+	"content.confirm-bulk-update.admonition-body": {
+		"message": "Точно обновить {count, plural, one {# проект} few {# проекта} many {# проектов} other {# проекта}} до последних совместимых версий? Рекомендуется обновлять контент по одному."
+	},
+	"content.confirm-bulk-update.admonition-header": {
+		"message": "Предупреждение об обновлении"
+	},
+	"content.confirm-bulk-update.header": {
+		"message": "Обновление проектов"
+	},
+	"content.confirm-bulk-update.shift-click-hint": {
+		"message": "Удерживайте Shift при нажатии «Обновить всё», чтобы больше не видеть это подтверждение."
+	},
+	"content.confirm-bulk-update.update-button": {
+		"message": "Обновить {count, plural, one {# проект} few {# проекта} many {# проектов} other {# проектов}}"
+	},
+	"content.confirm-deletion.admonition-body": {
+		"message": "Удаление мода может навсегда повлиять на мир и вызвать пропавший контент или неожиданные проблемы при следующей загрузке."
+	},
+	"content.confirm-deletion.admonition-header": {
+		"message": "Предупреждение об удалении"
+	},
+	"content.confirm-deletion.header": {
+		"message": "Удалить: {itemType}"
+	},
+	"content.confirm-environment.admonition-title": {
+		"message": "Этот контент может быть несовместим"
+	},
+	"content.confirm-environment.disable-player-title": {
+		"message": "Отключить для игроков?"
+	},
+	"content.confirm-environment.disable-server-title": {
+		"message": "Отключить для сервера?"
+	},
+	"content.confirm-environment.distant-horizons-server-body": {
+		"message": "Distant Horizons заметно нагружает процессор сервера и вызывает лаги. Рекомендуется держать его включённым только на стороне игрока."
+	},
+	"content.confirm-environment.performance-admonition-title": {
+		"message": "Предупреждение о производительности"
+	},
+	"content.confirm-environment.player-title": {
+		"message": "Включить для игроков?"
+	},
+	"content.confirm-environment.required-admonition-title": {
+		"message": "Здесь этот контент обязателен"
+	},
+	"content.confirm-environment.server-title": {
+		"message": "Включить для сервера?"
+	},
+	"content.confirm-modpack-update.admonition-body": {
+		"message": "{action, select, downgrade {Понижение версии} other {Обновление}} может вызвать проблемы совместимости. Добавленные поверх сборки моды останутся, но могут оказаться несовместимы с новой версией."
+	},
+	"content.confirm-modpack-update.admonition-header": {
+		"message": "Предупреждение: {action, select, downgrade {понижение} other {обновление}}"
+	},
+	"content.confirm-modpack-update.confirm-button": {
+		"message": "{action, select, downgrade {Понизить} other {Обновить}} сборку"
+	},
+	"content.confirm-modpack-update.header": {
+		"message": "{action, select, downgrade {Понижение} other {Обновление}} сборки"
+	},
+	"content.confirm-unlink.admonition-body": {
+		"message": "Моды и контент сольются с тем, что добавлено поверх сборки, и обновления приходить перестанут."
+	},
+	"content.confirm-unlink.admonition-header": {
+		"message": "Отвязка сборки"
+	},
+	"content.confirm-unlink.header": {
+		"message": "Отвязать сборку"
+	},
+	"content.confirm-unlink.unlink-button": {
+		"message": "Отвязать"
+	},
+	"content.dependency-warning.admonition-header": {
+		"message": "Этот контент нужен другому контенту"
+	},
+	"content.dependency-warning.affected-dependents-label": {
+		"message": "Затронуто: {count, plural, one {# проект} few {# проекта} many {# проектов} other {# проекта}}"
+	},
+	"content.dependency-warning.context.instance": {
+		"message": "сборки"
+	},
+	"content.dependency-warning.context.server": {
+		"message": "сервера"
+	},
+	"content.dependency-warning.delete-anyway-button": {
+		"message": "Всё равно удалить"
+	},
+	"content.dependency-warning.delete-many-anyway-button": {
+		"message": "Всё равно удалить: {count, number} {itemType}"
+	},
+	"content.dependency-warning.deleting-label": {
+		"message": "Удаление"
+	},
+	"content.dependency-warning.disable-dependents-label": {
+		"message": "Отключить зависимые после удаления"
+	},
+	"content.dependency-warning.effect-dependent-content": {
+		"message": "Зависимый контент может не загрузиться или отключиться сам"
+	},
+	"content.dependency-warning.header": {
+		"message": "Предупреждение о зависимостях"
+	},
+	"content.dependency-warning.what-happens-label": {
+		"message": "Что произойдёт?"
+	},
+	"content.diff-modal.config-file-count": {
+		"message": "{count, plural, one {# конфиг} few {# конфига} many {# конфигов} other {# конфига}}"
+	},
+	"content.diff-modal.config-files-updated": {
+		"message": "Конфиги"
+	},
+	"content.diff-modal.diff-type.added": {
+		"message": "Добавлен (зависимость)"
+	},
+	"content.diff-modal.diff-type.removed": {
+		"message": "Отключён"
+	},
+	"content.diff-modal.diff-type.removed-disabled": {
+		"message": "Удалён (отключён)"
+	},
+	"content.diff-modal.diff-type.updated": {
+		"message": "Обновлён"
+	},
+	"content.diff-modal.dont-install": {
+		"message": "Не устанавливать"
+	},
+	"content.diff-modal.external-diff-type.added": {
+		"message": "Добавлен"
+	},
+	"content.diff-modal.external-diff-type.removed": {
+		"message": "Удалён"
+	},
+	"content.diff-modal.external-diff-type.updated": {
+		"message": "Обновлён"
+	},
+	"content.diff-modal.file-count": {
+		"message": "{count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}"
+	},
+	"content.diff-modal.game-version-updated": {
+		"message": "Версия игры"
+	},
+	"content.diff-modal.install-anyway": {
+		"message": "Всё равно установить"
+	},
+	"content.diff-modal.instance-folder": {
+		"message": "Папка сборки"
+	},
+	"content.diff-modal.loader-updated": {
+		"message": "Ядро"
+	},
+	"content.diff-modal.modpack-linked": {
+		"message": "Привязана сборка"
+	},
+	"content.diff-modal.modpack-unlinked": {
+		"message": "Сборка отвязана"
+	},
+	"content.diff-modal.modpack-updated": {
+		"message": "Сборка обновлена"
+	},
+	"content.diff-modal.no-content-changes": {
+		"message": "Изменений контента нет"
+	},
+	"content.diff-modal.reviewed-files": {
+		"message": "Файлы, не опубликованные на Modrinth, не проверяются."
+	},
+	"content.diff-modal.unknown-content-body": {
+		"message": "Часть контента сервера разобрать не удалось, и изменения могут его затронуть."
+	},
+	"content.diff-modal.unknown-files-description": {
+		"message": "В этом обновлении есть файлы, не опубликованные на Modrinth. Настоятельно рекомендуем ставить только файлы из источников, которым доверяете."
+	},
+	"content.diff-modal.unknown-files-warning": {
+		"message": "Предупреждение о неизвестных файлах"
+	},
+	"content.diff-modal.unknown-project": {
+		"message": "Неизвестно"
+	},
+	"content.enabled-for.label": {
+		"message": "Включено для"
+	},
+	"content.enabled-for.player": {
+		"message": "Игрок"
+	},
+	"content.enabled-for.player-only-filter": {
+		"message": "Только у игрока"
+	},
+	"content.enabled-for.please-wait": {
+		"message": "Пожалуйста, подождите"
+	},
+	"content.enabled-for.required-here": {
+		"message": "Чтобы контент работал как надо, он должен быть включён и здесь."
+	},
+	"content.enabled-for.server": {
+		"message": "Сервер"
+	},
+	"content.enabled-for.server-and-player": {
+		"message": "Сервер и игрок"
+	},
+	"content.enabled-for.server-only-filter": {
+		"message": "Только на сервере"
+	},
+	"content.enabled-for.server-tooltip": {
+		"message": "Установить этот контент на сервер."
+	},
+	"content.filter.enabled": {
+		"message": "Включённые"
+	},
+	"content.filter.updates": {
+		"message": "Обновления"
+	},
+	"content.filter.warnings": {
+		"message": "Предупреждения"
+	},
+	"content.inline-backup.backing-up": {
+		"message": "Создаём бэкап..."
+	},
+	"content.inline-backup.backup-complete": {
+		"message": "Бэкап успешно создан"
+	},
+	"content.inline-backup.backup-failed": {
+		"message": "Создать бэкап не удалось. Можно продолжить и без него."
+	},
+	"content.inline-backup.backup-in-progress": {
+		"message": "Бэкап уже выполняется — лучше дождаться его окончания перед этим действием."
+	},
+	"content.inline-backup.backup-takes-a-while": {
+		"message": "Создание бэкапа может занять несколько минут — зависит от размера сервера."
+	},
+	"content.inline-backup.create-backup": {
+		"message": "Создать бэкап"
+	},
+	"content.inline-backup.instance-label": {
+		"message": "сборки"
+	},
+	"content.inline-backup.shift-click-hint": {
+		"message": "Удерживайте Shift при нажатии, чтобы пропустить подтверждение."
+	},
+	"content.inline-backup.world-label": {
+		"message": "мира"
+	},
+	"content.metadata-filter.warning.compatibility-unknown": {
+		"message": "Совместимость неизвестна"
+	},
+	"content.page-layout.additional-content": {
+		"message": "Дополнительный контент"
+	},
+	"content.page-layout.browse-content": {
+		"message": "Найти проекты"
+	},
+	"content.page-layout.bulk-freeze": {
+		"message": "Заморозить версию"
+	},
+	"content.page-layout.bulk-unfreeze": {
+		"message": "Разморозить версию"
+	},
+	"content.page-layout.busy-description": {
+		"message": "Дождитесь завершения операции, прежде чем менять контент."
+	},
+	"content.page-layout.empty.hint": {
+		"message": "Найдите или загрузите {contentType}, чтобы начать"
+	},
+	"content.page-layout.empty.modpack-hint": {
+		"message": "Добавьте контент поверх этой сборки"
+	},
+	"content.page-layout.empty.no-content-installed": {
+		"message": "Контент не установлен"
+	},
+	"content.page-layout.empty.no-extra-content-installed": {
+		"message": "Дополнительного контента нет"
+	},
+	"content.page-layout.failed-to-load": {
+		"message": "Не удалось загрузить контент"
+	},
+	"content.page-layout.loading": {
+		"message": "Загружаем контент..."
+	},
+	"content.page-layout.no-content-found": {
+		"message": "Контент не найден."
+	},
+	"content.page-layout.please-wait": {
+		"message": "Пожалуйста, подождите"
+	},
+	"content.page-layout.share.file-names": {
+		"message": "Имена файлов"
+	},
+	"content.page-layout.share.markdown-links": {
+		"message": "Markdown-ссылки"
+	},
+	"content.page-layout.share.project-links": {
+		"message": "Ссылки на проекты"
+	},
+	"content.page-layout.share.project-names": {
+		"message": "Названия проектов"
+	},
+	"content.page-layout.update-all": {
+		"message": "Обновить всё"
+	},
+	"content.page-layout.upload-files": {
+		"message": "Загрузить файлы"
+	},
+	"content.selection-bar.all-already-disabled": {
+		"message": "Весь выбранный контент уже отключён"
+	},
+	"content.selection-bar.all-already-enabled": {
+		"message": "Весь выбранный контент уже включён"
+	},
+	"content.selection-bar.bulk.deleting-waiting": {
+		"message": "Удаляем {contentType}..."
+	},
+	"content.selection-bar.bulk.disabling-waiting": {
+		"message": "Отключаем {contentType}..."
+	},
+	"content.selection-bar.bulk.enabling-waiting": {
+		"message": "Включаем {contentType}..."
+	},
+	"content.selection-bar.bulk.updating-waiting": {
+		"message": "Обновляем {contentType}..."
+	},
+	"content.selection-bar.selected-count-simple": {
+		"message": "Выбрано: {count, number}"
+	},
+	"content.shared-instance.change-version-body": {
+		"message": "Смена версии меняет только вашу локальную копию. Будущие обновления общей сборки могут вернуть или изменить её снова."
+	},
+	"content.shared-instance.delete-bulk-body": {
+		"message": "Часть выбранных проектов входит в общую сборку. Удаление меняет только вашу локальную копию, а будущие обновления общей сборки могут вернуть или изменить их снова."
+	},
+	"content.shared-instance.delete-button": {
+		"message": "Всё равно удалить"
+	},
+	"content.shared-instance.delete-many-button": {
+		"message": "Всё равно удалить проекты: {count, number}"
+	},
+	"content.shared-instance.delete-single-body": {
+		"message": "Удаление меняет только вашу локальную копию. Будущие обновления общей сборки могут вернуть или изменить его снова."
+	},
+	"content.shared-instance.disable-bulk-body": {
+		"message": "Часть выбранных проектов входит в общую сборку. Отключение меняет только вашу локальную копию, а будущие обновления могут снова их включить, вернуть или изменить."
+	},
+	"content.shared-instance.disable-button": {
+		"message": "Всё равно отключить"
+	},
+	"content.shared-instance.disable-many-button": {
+		"message": "Всё равно отключить проекты: {count, number}"
+	},
+	"content.shared-instance.disable-single-body": {
+		"message": "Отключение меняет только вашу локальную копию. Будущие обновления общей сборки могут снова его включить, вернуть или изменить."
+	},
+	"content.shared-instance.unlink-body": {
+		"message": "Отвязка меняет только вашу локальную копию. Будущие обновления общей сборки могут вернуть или изменить её снова."
+	},
+	"content.shared-instance.warning-header": {
+		"message": "Это часть общей сборки"
+	},
+	"hosting.content.failed-to-bulk-delete": {
+		"message": "Не удалось удалить контент"
+	},
+	"hosting.content.failed-to-bulk-update": {
+		"message": "Не удалось обновить контент"
+	},
+	"hosting.content.failed-to-install": {
+		"message": "Не удалось установить контент"
+	},
+	"hosting.content.failed-to-load-modpack-content": {
+		"message": "Не удалось загрузить контент сборки"
+	},
+	"hosting.content.failed-to-remove": {
+		"message": "Не удалось удалить контент"
+	},
+	"hosting.content.failed-to-toggle": {
+		"message": "Не удалось включить или отключить {name}"
+	},
+	"hosting.content.failed-to-unlink": {
+		"message": "Не удалось отвязать сборку"
+	},
+	"hosting.content.failed-to-update": {
+		"message": "Не удалось обновить"
+	},
+	"hosting.content.failed-to-upload": {
+		"message": "Не удалось загрузить файл"
+	},
+	"hosting.loader.delete-local-server": {
+		"message": "Удалить сервер"
+	},
+	"hosting.loader.delete-local-server.button": {
+		"message": "Удалить сервер"
+	},
+	"hosting.loader.delete-local-server.confirm": {
+		"message": "Точно удалить этот локальный сервер с компьютера навсегда? Действие нельзя отменить."
+	},
+	"hosting.loader.delete-local-server.description": {
+		"message": "Сервер будет удалён с компьютера навсегда: миры, моды, конфиги и локальные бэкапы."
+	},
+	"hosting.loader.failed-to-change-version": {
+		"message": "Не удалось изменить версию сборки"
+	},
+	"hosting.loader.failed-to-reinstall": {
+		"message": "Не удалось переустановить сборку"
+	},
+	"hosting.loader.failed-to-repair": {
+		"message": "Не удалось починить сервер"
+	},
+	"hosting.loader.failed-to-reset-to-onboarding": {
+		"message": "Не удалось вернуть сервер к настройке"
+	},
+	"hosting.loader.failed-to-save-settings": {
+		"message": "Не удалось сохранить настройки установки"
+	},
+	"hosting.loader.failed-to-unlink": {
+		"message": "Не удалось отвязать сборку"
+	},
+	"hosting.loader.loader-version": {
+		"message": "Версия: {loader, select, null {ядро} other {{loader}}}"
+	},
+	"hosting.loader.repair-started-text": {
+		"message": "Установка сервера починена."
+	},
+	"hosting.loader.repair-started-title": {
+		"message": "Восстановление завершено"
+	},
+	"hosting.loader.reset-server": {
+		"message": "Сбросить сервер"
+	},
+	"hosting.loader.reset-to-onboarding-button": {
+		"message": "Вернуть к настройке"
+	},
+	"hosting.loader.reset-to-onboarding-modal-description": {
+		"message": "Сервер вернётся в первое окно настройки, и настройку нужно будет пройти заново. Продолжить?"
+	},
+	"hosting.loader.reset-to-onboarding-modal-title": {
+		"message": "Возврат к настройке"
+	},
+	"hosting.loader.reset-to-onboarding-success-description": {
+		"message": "Сервер возвращён в окно настройки."
+	},
+	"hosting.loader.reset-to-onboarding-success-title": {
+		"message": "Сервер возвращён к настройке"
+	},
+	"hosting.play.account-changed": {
+		"message": "Аккаунт Modrinth изменился. Нажмите «Играть на сервере» ещё раз, чтобы продолжить."
+	},
+	"hosting.play.no-address": {
+		"message": "У этого сервера пока нет адреса для подключения."
+	},
+	"hosting.play.not-ready": {
+		"message": "Эту сборку нельзя запустить. Проверьте статус установки в библиотеке."
+	},
+	"hosting.play.update-to-play": {
+		"message": "Обновите, чтобы играть"
+	},
+	"hosting.play.world-changed": {
+		"message": "Этот мир больше не активен или не опубликован. Откройте панель сервера и нажмите «Играть на сервере» снова."
+	},
+	"hosting.settings.auto-restart-on-crash.description": {
+		"message": "Автоматически перезапускать сервер, если он упал после запуска."
+	},
+	"hosting.settings.auto-restart-on-crash.title": {
+		"message": "Перезапуск при падении"
+	},
+	"hosting.settings.properties.motd-profanity": {
+		"message": "По правилам использования Minecraft MOTD сервера не может содержать грубость. Найдено: «{value}»."
+	},
+	"hosting.settings.properties.motd-profanity-save-error": {
+		"message": "По правилам использования Minecraft MOTD сервера не может содержать грубость. Найдено: «{value}»"
+	},
+	"hosting.settings.update-channel": {
+		"message": "Канал обновлений"
+	},
+	"hosting.settings.update-channel.alpha": {
+		"message": "Alpha"
+	},
+	"hosting.settings.update-channel.alpha.description": {
+		"message": "Как обновления будут показываться релизы, беты и альфы."
+	},
+	"hosting.settings.update-channel.beta": {
+		"message": "Beta"
+	},
+	"hosting.settings.update-channel.beta.description": {
+		"message": "Как обновления будут показываться релизы и беты."
+	},
+	"hosting.settings.update-channel.release": {
+		"message": "Release"
+	},
+	"hosting.settings.update-channel.release.description": {
+		"message": "Как обновления будут показываться только релизы."
+	},
+	"hosting.settings.update-channel.select": {
+		"message": "Выбрать канал обновлений"
+	},
+	"hosting.specs.burst": {
+		"message": "Пики до {cpus} CPU"
+	},
+	"hosting.specs.burst.tooltip": {
+		"message": "Burst-режим CPU позволяет серверу временно задействовать дополнительные потоки и сглаживать просадки TPS. Нажмите для подробностей."
+	},
+	"hosting.specs.gb-ram": {
+		"message": "{ram} ГБ памяти"
+	},
+	"hosting.specs.gb-storage": {
+		"message": "{storage} ГБ хранения"
+	},
+	"files.conflict-modal.checking-conflicts": {
+		"message": "Проверяем конфликтующие файлы…"
+	},
+	"files.conflict-modal.header": {
+		"message": "Сводка распаковки"
+	},
+	"files.conflict-modal.overwrite-button": {
+		"message": "Перезаписать"
+	},
+	"files.conflict-modal.overwrite-file-label": {
+		"message": "Будет перезаписан <file-path>{path}</file-path>"
+	},
+	"files.conflict-modal.overwrite-many-warning": {
+		"message": "При распаковке будет перезаписано больше 100 файлов; вот некоторые из них."
+	},
+	"files.conflict-modal.warning-header": {
+		"message": "Файлы будут перезаписаны"
+	},
+	"files.create-modal.placeholder-directory": {
+		"message": "например: моя-папка"
+	},
+	"files.create-modal.placeholder-file": {
+		"message": "например: config.yml"
+	},
+	"files.create-zip-modal.already-exists": {
+		"message": "Файл с таким именем уже существует."
+	},
+	"files.create-zip-modal.check-failed": {
+		"message": "Не удалось проверить, существует ли такой файл."
+	},
+	"files.create-zip-modal.create-button": {
+		"message": "Создать ZIP"
+	},
+	"files.create-zip-modal.header": {
+		"message": "Создание ZIP"
+	},
+	"files.create-zip-modal.invalid": {
+		"message": "Имя архива должно быть одним именем файла."
+	},
+	"files.create-zip-modal.name-label": {
+		"message": "Имя архива"
+	},
+	"files.create-zip-modal.required": {
+		"message": "Введите имя архива."
+	},
+	"files.delete-modal.deleting-name": {
+		"message": "Удаляем «{name}»"
+	},
+	"files.delete-modal.header": {
+		"message": "Удаление файла"
+	},
+	"files.delete-modal.warning.file": {
+		"message": "Файл будет удалён навсегда. Действие нельзя отменить."
+	},
+	"files.delete-modal.warning.folder": {
+		"message": "Папка и всё её содержимое будут удалены навсегда. Действие нельзя отменить."
+	},
+	"files.editor.failed-to-open-text": {
+		"message": "Не удалось загрузить содержимое файла."
+	},
+	"files.editor.failed-to-open-title": {
+		"message": "Файл не открылся"
+	},
+	"files.editor.failed-to-share-text": {
+		"message": "Не удалось загрузить файл на mclo.gs."
+	},
+	"files.editor.failed-to-share-title": {
+		"message": "Не удалось поделиться файлом"
+	},
+	"files.editor.file-saved-text": {
+		"message": "Файл сохранён."
+	},
+	"files.editor.file-saved-title": {
+		"message": "Файл сохранён"
+	},
+	"files.editor.find-in-file": {
+		"message": "Найти"
+	},
+	"files.editor.find-next-match": {
+		"message": "Следующее совпадение"
+	},
+	"files.editor.find-no-results": {
+		"message": "Совпадений нет"
+	},
+	"files.editor.find-previous-match": {
+		"message": "Предыдущее совпадение"
+	},
+	"files.editor.find-toggle-replace": {
+		"message": "Показать замену"
+	},
+	"files.editor.log-url-copied-text": {
+		"message": "Ссылка на файл журнала скопирована в буфер обмена."
+	},
+	"files.editor.log-url-copied-title": {
+		"message": "Ссылка на журнал скопирована"
+	},
+	"files.editor.replace": {
+		"message": "Заменить"
+	},
+	"files.editor.replace-all": {
+		"message": "Заменить всё"
+	},
+	"files.editor.replace-in-file": {
+		"message": "Заменить"
+	},
+	"files.editor.save-failed-text": {
+		"message": "Не удалось сохранить файл."
+	},
+	"files.editor.save-failed-title": {
+		"message": "Ошибка сохранения"
+	},
+	"files.error.go-to-home": {
+		"message": "В корневую папку"
+	},
+	"files.error.try-again": {
+		"message": "Попробовать снова"
+	},
+	"files.image_viewer.image_too_large": {
+		"message": "Слишком большое изображение для просмотра (максимум {maxDimension}x{maxDimension} пикселей)"
+	},
+	"files.image_viewer.invalid_image": {
+		"message": "Недействительный или пустой файл изображения."
+	},
+	"files.image_viewer.load_failed": {
+		"message": "Не удалось загрузить изображение"
+	},
+	"files.image_viewer.reset_zoom": {
+		"message": "Сбросить масштаб"
+	},
+	"files.image_viewer.viewed_image_alt": {
+		"message": "Просмотр изображения"
+	},
+	"files.image_viewer.zoom_in": {
+		"message": "Приблизить"
+	},
+	"files.image_viewer.zoom_out": {
+		"message": "Отдалить"
+	},
+	"files.item-type.file": {
+		"message": "файл"
+	},
+	"files.item-type.files": {
+		"message": "файлов"
+	},
+	"files.item-type.folder": {
+		"message": "папка"
+	},
+	"files.item-type.folders": {
+		"message": "папок"
+	},
+	"files.layout.busy-warning": {
+		"message": "Операции с файлами недоступны, пока идёт другая операция."
+	},
+	"files.layout.create-zip": {
+		"message": "Создать ZIP"
+	},
+	"files.layout.dry-run-failed-text": {
+		"message": "Ошибка пробной проверки"
+	},
+	"files.layout.dry-run-failed-title": {
+		"message": "Пробная проверка не удалась"
+	},
+	"files.layout.empty-folder-description": {
+		"message": "Файлов и папок нет."
+	},
+	"files.layout.empty-folder-title": {
+		"message": "Папка пуста"
+	},
+	"files.layout.error-message": {
+		"message": "Возможно, папка не существует."
+	},
+	"files.layout.error-title": {
+		"message": "Не удалось загрузить файлы"
+	},
+	"files.layout.extraction-started-title": {
+		"message": "Распаковка началась"
+	},
+	"files.layout.replace-failed-title": {
+		"message": "Замена не удалась"
+	},
+	"files.layout.replace-missing-text": {
+		"message": "Среди выбранных нет файла с номером #{number}. Перенумеруйте файлы на панели выше."
+	},
+	"files.layout.replace-missing-title": {
+		"message": "Нечем заменять"
+	},
+	"files.layout.replaced-text": {
+		"message": "«{name}» заменён на «{source}»."
+	},
+	"files.layout.replaced-title": {
+		"message": "Замена выполнена"
+	},
+	"files.layout.unsaved-changes": {
+		"message": "Есть несохранённые изменения."
+	},
+	"files.move-modal.bulk-header": {
+		"message": "Перемещение: {count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}}"
+	},
+	"files.move-modal.current-location": {
+		"message": "Текущая папка"
+	},
+	"files.move-modal.destination-path": {
+		"message": "Путь назначения"
+	},
+	"files.move-modal.destination-placeholder": {
+		"message": "например: /моя-папка"
+	},
+	"files.move-modal.header": {
+		"message": "Перемещение {type}"
+	},
+	"files.navbar.back-to-home": {
+		"message": "В корневую папку"
+	},
+	"files.navbar.breadcrumb-navigation": {
+		"message": "Навигация по пути"
+	},
+	"files.navbar.file-navigation": {
+		"message": "Навигация по файлам"
+	},
+	"files.navbar.find-in-file": {
+		"message": "Найти в файле"
+	},
+	"files.navbar.home": {
+		"message": "Корень"
+	},
+	"files.navbar.new-file": {
+		"message": "Новый файл"
+	},
+	"files.navbar.new-folder": {
+		"message": "Новая папка"
+	},
+	"files.navbar.search-files": {
+		"message": "Поиск по файлам"
+	},
+	"files.navbar.share-to-mclogs": {
+		"message": "Поделиться на mclo.gs"
+	},
+	"files.navbar.upload-from-zip-url": {
+		"message": "Загрузить из ссылки .zip"
+	},
+	"files.operations.compressed": {
+		"message": "Сжато на {progress}%"
+	},
+	"files.operations.compressing": {
+		"message": "Создаём {source}"
+	},
+	"files.operations.compressing-completed": {
+		"message": "Создание {source} завершено"
+	},
+	"files.operations.compressing-failed": {
+		"message": "Создание {source} не удалось"
+	},
+	"files.operations.current-file": {
+		"message": "Текущий файл: {file}"
+	},
+	"files.operations.extracted": {
+		"message": "Распаковано {size}"
+	},
+	"files.operations.extracting": {
+		"message": "Распаковываем {source}"
+	},
+	"files.operations.extracting-completed": {
+		"message": "Распаковка {source} завершена"
+	},
+	"files.operations.extracting-failed": {
+		"message": "Распаковка {source} не удалась"
+	},
+	"files.operations.modpack-from-url": {
+		"message": "сборку по ссылке"
+	},
+	"files.operations.starting-extraction": {
+		"message": "Начинаем распаковку..."
+	},
+	"files.rename-modal.header": {
+		"message": "Переименование {name}"
+	},
+	"files.rename-modal.new-name-label": {
+		"message": "Новое имя"
+	},
+	"files.row.create-zip": {
+		"message": "Создать ZIP"
+	},
+	"files.row.parent-folder": {
+		"message": "Папка выше"
+	},
+	"files.row.replace-marked": {
+		"message": "Помечен для замены — нажмите ещё раз, чтобы заменить"
+	},
+	"files.row.replace-no-source": {
+		"message": "Для замены не выбран файл с таким номером"
+	},
+	"files.table-header.created": {
+		"message": "Создан"
+	},
+	"files.table-header.modified": {
+		"message": "Изменён"
+	},
+	"files.table-header.name": {
+		"message": "Имя"
+	},
+	"files.table-header.size": {
+		"message": "Размер"
+	},
+	"files.transfer-instance-modal.description": {
+		"message": "Выберите, куда переместить {count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}}"
+	},
+	"files.transfer-instance-modal.header": {
+		"message": "Перемещение в другую сборку"
+	},
+	"files.transfer-instance-modal.no-instances": {
+		"message": "Других сборок нет."
+	},
+	"files.transfer.move-down": {
+		"message": "Переместить вниз"
+	},
+	"files.transfer.move-title": {
+		"message": "Перемещение: {count, plural, one {# объект} few {# объекта} many {# объектов} other {# объекта}}"
+	},
+	"files.transfer.move-to-folder": {
+		"message": "Переместить в другую папку"
+	},
+	"files.transfer.move-to-instance": {
+		"message": "Переместить в другую сборку"
+	},
+	"files.transfer.move-up": {
+		"message": "Переместить вверх"
+	},
+	"files.transfer.replace-file": {
+		"message": "Заменить файл"
+	},
+	"files.transfer.replace-hint": {
+		"message": "Щёлкните правой кнопкой по галочке целевого файла, чтобы пометить его; повторный клик — замена. #1 заменяет #1."
+	},
+	"files.transfer.replace-title": {
+		"message": "Замена файлов"
+	},
+	"files.unsaved-changes-modal.body": {
+		"message": "Есть несохранённые изменения, которые пропадут при выходе. Сохранить перед выходом?"
+	},
+	"files.unsaved-changes-modal.discard": {
+		"message": "Не сохранять"
+	},
+	"files.unsaved-changes-modal.header": {
+		"message": "Несохранённые изменения"
+	},
+	"files.upload-dropdown.cancelled": {
+		"message": "Отменено"
+	},
+	"files.upload-dropdown.failed-file-exists": {
+		"message": "Ошибка — файл уже существует"
+	},
+	"files.upload-dropdown.failed-generic": {
+		"message": "Ошибка — {error}"
+	},
+	"files.upload-dropdown.failed-incorrect-type": {
+		"message": "Ошибка — не тот тип файла"
+	},
+	"files.upload-dropdown.failed-to-upload": {
+		"message": "Не удалось загрузить {fileName}"
+	},
+	"files.upload-dropdown.file": {
+		"message": "Файл"
+	},
+	"files.upload-dropdown.file-uploads": {
+		"message": "Загрузки: {fileType}"
+	},
+	"files.upload-dropdown.incorrect-file-type": {
+		"message": "У загруженного файла не тот тип"
+	},
+	"files.upload-dropdown.unexpected-error": {
+		"message": "Произошла непредвиденная ошибка."
+	},
+	"files.upload-dropdown.uploads-left": {
+		"message": " — осталось {count}"
+	},
+	"files.validation.name-invalid-directory": {
+		"message": "В имени допускаются только буквы, цифры, дефисы, подчёркивания и пробелы."
+	},
+	"files.validation.name-invalid-file": {
+		"message": "В имени допускаются только буквы, цифры, дефисы, подчёркивания, точки и пробелы."
+	},
+	"files.validation.name-label": {
+		"message": "Имя"
+	},
+	"files.validation.name-required": {
+		"message": "Имя обязательно."
+	},
+	"files.zip-url-modal.error-url-invalid": {
+		"message": "Ссылка должна быть корректной."
+	},
+	"files.zip-url-modal.error-url-required": {
+		"message": "Ссылка обязательна."
+	},
+	"files.zip-url-modal.install-button": {
+		"message": "Установить"
+	},
+	"files.zip-url-modal.install-failed-title": {
+		"message": "Установка не удалась"
+	},
+	"files.zip-url-modal.unknown-error": {
+		"message": "Произошла неизвестная ошибка"
+	},
+	"files.zip-url-modal.zip-description": {
+		"message": "Вставьте прямую ссылку на скачивание .zip файла."
+	},
+	"files.zip-url-modal.zip-header": {
+		"message": "Загрузка содержимого .zip по ссылке"
+	},
+	"servers.access-role.editor": {
+		"message": "Редактор"
+	},
+	"servers.access-role.owner": {
+		"message": "Владелец"
+	},
+	"servers.access-role.viewer": {
+		"message": "Ограниченный"
+	},
+	"servers.admonitions.background-task-running": {
+		"message": "Фоновая задача выполняется"
+	},
+	"servers.admonitions.curseforge-files.review": {
+		"message": "Проверить файлы"
+	},
+	"servers.download.failed.description": {
+		"message": "Произошла ошибка при скачивании файлов мира."
+	},
+	"servers.download.failed.title": {
+		"message": "Скачивание не удалось"
+	},
+	"servers.download.unavailable.description": {
+		"message": "Файлы этого мира сейчас нельзя скачать."
+	},
+	"servers.download.unavailable.title": {
+		"message": "Скачивание недоступно"
+	},
+	"servers.files.config-push.header": {
+		"message": "Отправить конфиг игрокам?"
+	},
+	"servers.files.config-push.later": {
+		"message": "Позже"
+	},
+	"servers.files.server-locked": {
+		"message": "Сервер заблокирован, файлы доступны только для чтения."
+	},
+	"servers.files.zip-created": {
+		"message": "ZIP создан"
+	},
+	"servers.files.zip-created-description": {
+		"message": "Создано {destination}"
+	},
+	"servers.installing-banner.error.header": {
+		"message": "Установка не удалась"
+	},
+	"servers.installing-banner.error.unknown": {
+		"message": "Во время установки произошла непредвиденная ошибка."
+	},
+	"servers.installing-banner.preparing.header": {
+		"message": "Готовим ваш сервер"
+	},
+	"servers.lift-suspension.duration": {
+		"message": "Срок"
+	},
+	"servers.lift-suspension.duration.custom": {
+		"message": "Свой срок"
+	},
+	"servers.lift-suspension.ends-at": {
+		"message": "Сервер снова будет приостановлен примерно {date}."
+	},
+	"servers.lift-suspension.error.title": {
+		"message": "Не удалось снять приостановление"
+	},
+	"servers.lift-suspension.header": {
+		"message": "Снятие приостановления: {name}"
+	},
+	"servers.lift-suspension.lift-button": {
+		"message": "Снять приостановление"
+	},
+	"servers.lift-suspension.minutes": {
+		"message": "Минуты"
+	},
+	"servers.lift-suspension.minutes.invalid": {
+		"message": "Введите целое число минут от 1 до {max} (3 дня)."
+	},
+	"servers.lift-suspension.minutes.placeholder": {
+		"message": "Введите число минут"
+	},
+	"servers.lift-suspension.restrict-power.description": {
+		"message": "Сервер нельзя запустить, но панель и файлы доступны без игры на сервере."
+	},
+	"servers.lift-suspension.restrict-power.label": {
+		"message": "Заблокировать управление питанием на время снятия"
+	},
+	"servers.lift-suspension.success.text": {
+		"message": "{name} работает без приостановления до {date}."
+	},
+	"servers.lift-suspension.success.text-restricted": {
+		"message": "{name} работает без приостановления до {date}, управление питанием заблокировано."
+	},
+	"servers.lift-suspension.success.title": {
+		"message": "Приостановление снято"
+	},
+	"servers.lift-suspension.temporary.body": {
+		"message": "После окончания срока сервер снова приостановится автоматически. Пока приостановление снято, поддомен остаётся свободным."
+	},
+	"servers.lift-suspension.temporary.header": {
+		"message": "Это снятие временное"
+	},
+	"servers.list-empty.already-have-server-label": {
+		"message": "Уже есть сервер?"
+	},
+	"servers.list-empty.modrinth-hosting-label": {
+		"message": "Modrinth Hosting"
+	},
+	"servers.list-empty.new-server-button": {
+		"message": "Новый сервер"
+	},
+	"servers.list-empty.one-click-mod-installs-description": {
+		"message": "Выберите моды — всё остальное мы сделаем сами."
+	},
+	"servers.list-empty.one-click-mod-installs-title": {
+		"message": "Моды в один клик"
+	},
+	"servers.list-empty.play-with-friends-title": {
+		"message": "Играйте с друзьями"
+	},
+	"servers.list-empty.sign-in-button": {
+		"message": "Войти в Modrinth"
+	},
+	"servers.listing.copied-label": {
+		"message": "Скопировано"
+	},
+	"servers.listing.copy-code-tooltip": {
+		"message": "Скопировать код в буфер обмена"
+	},
+	"servers.listing.copy-id-label": {
+		"message": "Копировать ID"
+	},
+	"servers.listing.manage-billing-label": {
+		"message": "Управление оплатой"
+	},
+	"servers.listing.new-label": {
+		"message": "Новый"
+	},
+	"servers.listing.notice.files-kept-for-download": {
+		"message": "Файлы будут храниться ещё <days-remaining>{daysRemaining, plural, one {# день} few {# дня} many {# дней} other {# дня}}</days-remaining>. Чтобы скачать их до удаления, напишите в поддержку."
+	},
+	"servers.listing.notice.moderated": {
+		"message": "Ваш сервер приостановлен модерацией."
+	},
+	"servers.listing.notice.pending-change": {
+		"message": "{verb, select, downgrade {Понижение} other {Обновление}} сервера до тарифа {planSize} произойдёт <date>{formattedDate}</date>."
+	},
+	"servers.listing.notice.provisioning": {
+		"message": "Подождите, мы настраиваем сервер. Это может занять до 10 минут."
+	},
+	"servers.listing.notice.subscription-cancelled": {
+		"message": "Ваша подписка отменена."
+	},
+	"servers.listing.notice.subscription-cancelled-on-date": {
+		"message": "Ваша подписка отменена <date>{formattedDate}</date>."
+	},
+	"servers.listing.notice.subscription-cancelled-payment-failed": {
+		"message": "Подписка отменена из-за неудачной оплаты."
+	},
+	"servers.listing.notice.subscription-cancelled-payment-failed-on-date": {
+		"message": "Подписка отменена <date>{formattedDate}</date> из-за неудачной оплаты. "
+	},
+	"servers.listing.notice.subscription-set-to-cancel": {
+		"message": "Ваша подписка будет отменена."
+	},
+	"servers.listing.notice.subscription-set-to-cancel-on-date": {
+		"message": "Ваша подписка будет отменена <date>{formattedDate}</date>. "
+	},
+	"servers.listing.notice.suspended": {
+		"message": "Ваш сервер приостановлен. Подробности — в поддержке Modrinth."
+	},
+	"servers.listing.notice.upgrading": {
+		"message": "Оборудование сервера обновляется и скоро вернётся в строй."
+	},
+	"servers.listing.owner-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.listing.owner-tooltip": {
+		"message": "Владелец: {username}"
+	},
+	"servers.listing.resubscribe-label": {
+		"message": "Возобновить подписку"
+	},
+	"servers.listing.server-icon-alt": {
+		"message": "Иконка сервера"
+	},
+	"servers.listing.support-label": {
+		"message": "Поддержка"
+	},
+	"servers.listing.using-project-label": {
+		"message": "На базе {projectTitle}"
+	},
+	"servers.lock.modal.error-text": {
+		"message": "Произошла ошибка при блокировке сервера. Попробуйте снова."
+	},
+	"servers.lock.modal.error-title": {
+		"message": "Не удалось заблокировать сервер"
+	},
+	"servers.lock.modal.header": {
+		"message": "Блокировка {name}"
+	},
+	"servers.lock.modal.lock-button": {
+		"message": "Заблокировать сервер"
+	},
+	"servers.lock.modal.reason-label": {
+		"message": "Причина"
+	},
+	"servers.lock.modal.reason-placeholder": {
+		"message": "Видно другим администраторам"
+	},
+	"servers.lock.modal.success-text": {
+		"message": "{name} заблокирован."
+	},
+	"servers.lock.modal.success-title": {
+		"message": "Сервер заблокирован"
+	},
+	"servers.lock.modal.warning-body": {
+		"message": "{name} будет доступен владельцу и участникам только для чтения, пока администратор не разблокирует его."
+	},
+	"servers.lock.modal.warning-header": {
+		"message": "Сервер станет доступным только для чтения"
+	},
+	"servers.medal-listing.countdown.remaining": {
+		"message": "Осталось: <days-count>{days}</days-count> {days, plural, one {день} few {дня} many {дней} other {# дней}} <hours-count>{hours}</hours-count> {hours, plural, one {час} few {часа} many {часов} other {# часов}} <minutes-count>{minutes}</minutes-count> {minutes, plural, one {минута} few {минуты} many {минут} other {# минут}} <seconds-count>{seconds}</seconds-count> {seconds, plural, one {секунда} few {секунды} many {секунд} other {# секунд}}..."
+	},
+	"servers.medal-listing.new-server-label": {
+		"message": "Новый сервер"
+	},
+	"servers.medal-listing.notice.medal-trial-ended": {
+		"message": "Пробный сервер Medal завершился, и сервер приостановлен. Улучшите тариф, чтобы продолжить им пользоваться."
+	},
+	"servers.medal-listing.notice.suspended": {
+		"message": "Ваш сервер приостановлен. Обновите платёжные данные или напишите в поддержку Modrinth."
+	},
+	"servers.medal-listing.notice.suspended-with-reason": {
+		"message": "Ваш сервер приостановлен: {reason}. Обновите платёжные данные или напишите в поддержку Modrinth."
+	},
+	"servers.medal-listing.notice.upgrading": {
+		"message": "Оборудование сервера обновляется и скоро вернётся в строй."
+	},
+	"servers.medal-listing.owner-avatar-alt": {
+		"message": "Аватар {username}"
+	},
+	"servers.medal-listing.owner-tooltip": {
+		"message": "Владелец: {username}"
+	},
+	"servers.medal-listing.server-icon-alt": {
+		"message": "Иконка сервера"
+	},
+	"servers.medal-listing.upgrade-button": {
+		"message": "Улучшить"
+	},
+	"servers.medal-listing.using-project-label": {
+		"message": "На базе {projectTitle}"
+	},
+	"servers.modpack-upload.file-label": {
+		"message": "Файл .mrpack"
+	},
+	"servers.notice.dismiss": {
+		"message": "Скрыть"
+	},
+	"servers.notice.heading.attention": {
+		"message": "Внимание"
+	},
+	"servers.notice.heading.info": {
+		"message": "Сведения"
+	},
+	"servers.play-migration.mrpack.file-label": {
+		"message": "Файл .mrpack"
+	},
+	"servers.play-migration.reinstall.title": {
+		"message": "Переустановите контент"
+	},
+	"servers.play-migration.restart.title": {
+		"message": "Перезапустите сервер"
+	},
+	"servers.play-migration.title": {
+		"message": "Подготовьте сервер"
+	},
+	"servers.play-migration.what-will-happen": {
+		"message": "Что произойдёт"
+	},
+	"servers.purchase.step.payment.description": {
+		"message": "Сейчас списания не будет."
+	},
+	"servers.purchase.step.payment.prompt": {
+		"message": "Выберите способ оплаты"
+	},
+	"servers.purchase.step.plan.billed": {
+		"message": "оплата {interval, select, monthly {ежемесячно} quarterly {раз в квартал} yearly {раз в год} other {{interval}}}"
+	},
+	"servers.purchase.step.plan.custom.desc": {
+		"message": "Соберите тариф с нужными именно вам характеристиками."
+	},
+	"servers.purchase.step.plan.custom.heading": {
+		"message": "Знаете, что вам нужно?"
+	},
+	"servers.purchase.step.plan.get-started": {
+		"message": "Начать"
+	},
+	"servers.purchase.step.plan.hardware-subtitle": {
+		"message": "На базе AMD Ryzen 7950X, 9950X или аналогичных, с памятью DDR5."
+	},
+	"servers.purchase.step.plan.large": {
+		"message": "Большой"
+	},
+	"servers.purchase.step.plan.large.desc": {
+		"message": "Для 15–25 игроков, сборок или тяжёлых модов."
+	},
+	"servers.purchase.step.plan.medium": {
+		"message": "Средний"
+	},
+	"servers.purchase.step.plan.medium.desc": {
+		"message": "Для 6–15 игроков и множества модов."
+	},
+	"servers.purchase.step.plan.most-popular": {
+		"message": "Популярнейший"
+	},
+	"servers.purchase.step.plan.select": {
+		"message": "Выбрать тариф"
+	},
+	"servers.purchase.step.plan.small": {
+		"message": "Малый"
+	},
+	"servers.purchase.step.plan.small.desc": {
+		"message": "Для 1–5 друзей и нескольких лёгких модов."
+	},
+	"servers.purchase.step.plan.your-current-plan": {
+		"message": "Ваш текущий тариф"
+	},
+	"servers.region.custom.prompt": {
+		"message": "Сколько памяти нужно серверу?"
+	},
+	"servers.region.custom.prompt-ram-only": {
+		"message": "Память"
+	},
+	"servers.region.out-of-stock": {
+		"message": "(Нет в наличии)"
+	},
+	"servers.region.ping.failed": {
+		"message": "Не удалось проверить задержку"
+	},
+	"servers.region.ping.latency": {
+		"message": "{ping} мс"
+	},
+	"servers.region.ping.testing": {
+		"message": "Проверяем соединение..."
+	},
+	"servers.region.prompt": {
+		"message": "Где должен находиться сервер?"
+	},
+	"servers.region.region-unsupported": {
+		"message": "Нет вашего региона? <link>Скажите, где запустить Modrinth Hosting следующим!</link>"
+	},
+	"servers.sharing-update.badge": {
+		"message": "Новое обновление"
+	},
+	"servers.sharing-update.continue": {
+		"message": "Продолжить"
+	},
+	"servers.sharing-update.mute": {
+		"message": "Выключить звук"
+	},
+	"servers.sharing-update.pause": {
+		"message": "Пауза"
+	},
+	"servers.sharing-update.resume": {
+		"message": "Продолжить"
+	},
+	"servers.sharing-update.skip": {
+		"message": "Пропустить"
+	},
+	"servers.sharing-update.watch": {
+		"message": "Смотреть"
+	},
+	"servers.suspend.modal.reason-label": {
+		"message": "Причина"
+	},
+	"servers.suspend.modal.reason-moderated": {
+		"message": "Модерация"
+	},
+	"servers.suspend.modal.reason-other": {
+		"message": "Другое"
+	},
+	"servers.suspend.modal.success-text": {
+		"message": "{name} приостановлен."
+	},
+	"servers.suspend.modal.success-title": {
+		"message": "Сервер приостановлен"
+	},
+	"creation-flow.button.create-instance": {
+		"message": "Создать сборку"
+	},
+	"creation-flow.button.create-world": {
+		"message": "Создать мир"
+	},
+	"creation-flow.button.finish": {
+		"message": "Готово"
+	},
+	"creation-flow.button.import": {
+		"message": "Импортировать"
+	},
+	"creation-flow.button.import-instances": {
+		"message": "Импортировать {count, plural, one {# сборку} few {# сборки} many {# сборок} other {# сборки}}"
+	},
+	"creation-flow.button.setup-server": {
+		"message": "Настроить сервер"
+	},
+	"creation-flow.curseforge.change-button": {
+		"message": "Изменить"
+	},
+	"creation-flow.curseforge.checking-server-pack": {
+		"message": "Ищем серверную версию сборки..."
+	},
+	"creation-flow.curseforge.description": {
+		"message": "Взять сборку, которой нет на Modrinth."
+	},
+	"creation-flow.curseforge.file-label": {
+		"message": "Файл сборки CurseForge"
+	},
+	"creation-flow.curseforge.link-description": {
+		"message": "Подойдёт ссылка на сборку или на её конкретную версию."
+	},
+	"creation-flow.curseforge.link-label": {
+		"message": "Ссылка на сборку CurseForge"
+	},
+	"creation-flow.curseforge.lookup-failed": {
+		"message": "CurseForge недоступен. Попробуйте снова."
+	},
+	"creation-flow.curseforge.minecraft-version": {
+		"message": "Minecraft {version}"
+	},
+	"creation-flow.curseforge.not-found": {
+		"message": "Этой сборки не нашлось на CurseForge."
+	},
+	"creation-flow.curseforge.or-upload": {
+		"message": "Или загрузите файл сами"
+	},
+	"creation-flow.curseforge.processing-file": {
+		"message": "Обрабатываем..."
+	},
+	"creation-flow.curseforge.remove-file": {
+		"message": "Убрать {filename}"
+	},
+	"creation-flow.curseforge.selected-file-label": {
+		"message": "Файл сборки"
+	},
+	"creation-flow.curseforge.title": {
+		"message": "Загрузите сборку CurseForge"
+	},
+	"creation-flow.curseforge.upload-prompt": {
+		"message": "Перетащите файл сюда или нажмите, чтобы выбрать"
+	},
+	"creation-flow.modal.custom-setup.build-number.label": {
+		"message": "Номер сборки"
+	},
+	"creation-flow.modal.custom-setup.build-number.placeholder": {
+		"message": "Выберите номер сборки"
+	},
+	"creation-flow.modal.custom-setup.build-number.search-placeholder": {
+		"message": "Поиск по номерам сборок..."
+	},
+	"creation-flow.modal.custom-setup.content-loader.label": {
+		"message": "Ядро для контента"
+	},
+	"creation-flow.modal.custom-setup.game-version.placeholder": {
+		"message": "Выберите версию игры"
+	},
+	"creation-flow.modal.custom-setup.icon.select": {
+		"message": "Загрузить"
+	},
+	"creation-flow.modal.custom-setup.loader-version-type.latest": {
+		"message": "Последняя"
+	},
+	"creation-flow.modal.custom-setup.loader-version-type.other": {
+		"message": "Другая"
+	},
+	"creation-flow.modal.custom-setup.loader-version-type.stable": {
+		"message": "Стабильная"
+	},
+	"creation-flow.modal.custom-setup.loader-version.label": {
+		"message": "Версия ядра"
+	},
+	"creation-flow.modal.custom-setup.loader-version.placeholder": {
+		"message": "Выберите версию ядра"
+	},
+	"creation-flow.modal.custom-setup.loader-version.search-placeholder": {
+		"message": "Поиск по версиям ядра..."
+	},
+	"creation-flow.modal.custom-setup.loader.label": {
+		"message": "Ядро"
+	},
+	"creation-flow.modal.custom-setup.name.label": {
+		"message": "Имя"
+	},
+	"creation-flow.modal.custom-setup.name.placeholder": {
+		"message": "Введите имя сборки"
+	},
+	"creation-flow.modal.final-config.additional-settings.title": {
+		"message": "Дополнительные настройки"
+	},
+	"creation-flow.modal.final-config.backup.before-reset-server.name": {
+		"message": "Перед сбросом сервера"
+	},
+	"creation-flow.modal.final-config.difficulty.easy": {
+		"message": "Легко"
+	},
+	"creation-flow.modal.final-config.difficulty.hard": {
+		"message": "Сложно"
+	},
+	"creation-flow.modal.final-config.difficulty.label": {
+		"message": "Сложность"
+	},
+	"creation-flow.modal.final-config.difficulty.normal": {
+		"message": "Нормально"
+	},
+	"creation-flow.modal.final-config.difficulty.peaceful": {
+		"message": "Мирный"
+	},
+	"creation-flow.modal.final-config.game-version.placeholder": {
+		"message": "Выберите версию игры"
+	},
+	"creation-flow.modal.final-config.gamemode.creative": {
+		"message": "Творческий"
+	},
+	"creation-flow.modal.final-config.gamemode.hardcore": {
+		"message": "Хардкор"
+	},
+	"creation-flow.modal.final-config.gamemode.label": {
+		"message": "Режим игры"
+	},
+	"creation-flow.modal.final-config.gamemode.survival": {
+		"message": "Выживание"
+	},
+	"creation-flow.modal.final-config.generate-structures.description": {
+		"message": "Генерировать ли деревни, крепости и прочие структуры в новых чанках."
+	},
+	"creation-flow.modal.final-config.generate-structures.label": {
+		"message": "Генерация структур"
+	},
+	"creation-flow.modal.final-config.generator-settings-json.placeholder": {
+		"message": "Введите JSON настроек генератора"
+	},
+	"creation-flow.modal.final-config.generator-settings.custom": {
+		"message": "Свои"
+	},
+	"creation-flow.modal.final-config.generator-settings.default": {
+		"message": "Обычные"
+	},
+	"creation-flow.modal.final-config.generator-settings.description": {
+		"message": "Для тонкой настройки мира: например, свои слои Суперплоскости."
+	},
+	"creation-flow.modal.final-config.generator-settings.flat": {
+		"message": "Плоские"
+	},
+	"creation-flow.modal.final-config.generator-settings.label": {
+		"message": "Настройки генератора"
+	},
+	"creation-flow.modal.final-config.generator-settings.placeholder": {
+		"message": "Выберите настройки генератора"
+	},
+	"creation-flow.modal.final-config.world-name.label": {
+		"message": "Имя мира"
+	},
+	"creation-flow.modal.final-config.world-name.placeholder": {
+		"message": "Введите имя мира"
+	},
+	"creation-flow.modal.final-config.world-seed.description": {
+		"message": "Оставьте пустым — сид будет случайным."
+	},
+	"creation-flow.modal.final-config.world-seed.label-with-optional": {
+		"message": "Сид мира <optional>(необязательно)</optional>"
+	},
+	"creation-flow.modal.final-config.world-seed.placeholder": {
+		"message": "Введите сид мира"
+	},
+	"creation-flow.modal.final-config.world-type.amplified": {
+		"message": "Увеличенный"
+	},
+	"creation-flow.modal.final-config.world-type.default": {
+		"message": "Обычный"
+	},
+	"creation-flow.modal.final-config.world-type.label": {
+		"message": "Тип мира"
+	},
+	"creation-flow.modal.final-config.world-type.large-biomes": {
+		"message": "Большие биомы"
+	},
+	"creation-flow.modal.final-config.world-type.placeholder": {
+		"message": "Выберите тип мира"
+	},
+	"creation-flow.modal.final-config.world-type.single-biome": {
+		"message": "Один биом"
+	},
+	"creation-flow.modal.final-config.world-type.superflat": {
+		"message": "Суперплоскость"
+	},
+	"creation-flow.modal.import-instance.action.add": {
+		"message": "Добавить"
+	},
+	"creation-flow.modal.import-instance.custom-launcher.name": {
+		"message": "Другой ({pathName})"
+	},
+	"creation-flow.modal.import-instance.detecting-launcher-instances": {
+		"message": "Ищем сборки лаунчеров..."
+	},
+	"creation-flow.modal.import-instance.launcher-instances.title": {
+		"message": "Сборки лаунчеров"
+	},
+	"creation-flow.modal.import-instance.launcher-path.add": {
+		"message": "Добавить путь к лаунчеру"
+	},
+	"creation-flow.modal.import-instance.launcher-path.placeholder": {
+		"message": "Путь к лаунчеру..."
+	},
+	"creation-flow.modal.import-instance.notification.no-instances-found.text": {
+		"message": "По этому пути не нашлось сборок для импорта."
+	},
+	"creation-flow.modal.import-instance.notification.no-instances-found.title": {
+		"message": "Сборки не найдены"
+	},
+	"creation-flow.modal.import-instance.search.placeholder": {
+		"message": "Поиск по имени сборки"
+	},
+	"creation-flow.modal.setup-type.option.custom-setup.description": {
+		"message": "С нуля: выберите ядро и версию игры."
+	},
+	"creation-flow.modal.setup-type.option.custom-setup.title": {
+		"message": "Своя настройка"
+	},
+	"creation-flow.modal.setup-type.option.import-instance.description": {
+		"message": "Импортировать сборку из Prism, CurseForge и подобных."
+	},
+	"creation-flow.modal.setup-type.option.import-instance.title": {
+		"message": "Импорт сборки"
+	},
+	"creation-flow.modal.setup-type.option.modpack-base.description": {
+		"message": "Выберите проект — возьмём его последнюю версию."
+	},
+	"creation-flow.modal.setup-type.option.modpack-base.title": {
+		"message": "Из мода или сборки"
+	},
+	"creation-flow.modal.setup-type.option.vanilla-minecraft.description": {
+		"message": "Классический Minecraft без модов и плагинов."
+	},
+	"creation-flow.modal.setup-type.option.vanilla-minecraft.title": {
+		"message": "Vanilla Minecraft"
+	},
+	"creation-flow.modal.setup-type.title.installation": {
+		"message": "Выберите тип установки"
+	},
+	"creation-flow.modal.setup-type.title.instance": {
+		"message": "Какую сборку создать?"
+	},
+	"creation-flow.modal.setup-type.title.world": {
+		"message": "Выберите тип мира"
+	},
+	"creation-flow.modal.uploading.mrpack-file-label": {
+		"message": "Файл .mrpack"
+	},
+	"creation-flow.title.create-instance": {
+		"message": "Создание сборки"
+	},
+	"creation-flow.title.create-world": {
+		"message": "Создание мира"
+	},
+	"creation-flow.title.import-instance": {
+		"message": "Импорт сборки"
+	},
+	"creation-flow.title.reset-server": {
+		"message": "Сброс сервера"
+	},
+	"creation-flow.title.set-up-server": {
+		"message": "Настройка сервера"
+	},
+	"noctrinth.creation-flow.curseforge-code.import": {
+		"message": "Импортировать"
+	},
+	"noctrinth.creation-flow.curseforge-code.placeholder": {
+		"message": "Код или ссылка «поделиться» из приложения CurseForge"
+	},
+	"noctrinth.creation-flow.curseforge-code.title": {
+		"message": "Код профиля CurseForge"
+	},
+	"noctrinth.ftb.load-error": {
+		"message": "Эту сборку не удалось загрузить."
+	},
+	"noctrinth.ftb.no-versions": {
+		"message": "У этой сборки нет публичных версий."
+	},
+	"noctrinth.quick-search.discover": {
+		"message": "Ещё не установлено"
+	},
+	"noctrinth.quick-search.hint": {
+		"message": "↑↓ — выбор · Enter — открыть · Ctrl+Enter — играть или обновить · Esc — закрыть"
+	},
+	"noctrinth.quick-search.in-instance": {
+		"message": "В сборке {instance}"
+	},
+	"noctrinth.quick-search.installed": {
+		"message": "Установлено"
+	},
+	"noctrinth.quick-search.instances": {
+		"message": "Сборки"
+	},
+	"noctrinth.quick-search.nothing": {
+		"message": "Ничего не подходит"
+	},
+	"noctrinth.quick-search.placeholder": {
+		"message": "Искать сборки, их содержимое и настройки"
+	},
+	"noctrinth.quick-search.play": {
+		"message": "Играть"
+	},
+	"noctrinth.quick-search.reading": {
+		"message": "Ещё читаем, что установлено…"
+	},
+	"noctrinth.quick-search.recent": {
+		"message": "Запускалось недавно"
+	},
+	"noctrinth.quick-search.search-curseforge": {
+		"message": "Искать «{query}» на CurseForge"
+	},
+	"noctrinth.quick-search.search-modrinth": {
+		"message": "Искать «{query}» на Modrinth"
+	},
+	"noctrinth.quick-search.settings": {
+		"message": "Настройки"
+	},
+	"noctrinth.quick-search.stop": {
+		"message": "Остановить"
+	},
+	"noctrinth.quick-search.update": {
+		"message": "Обновить"
+	},
+	"noctrinth.quick-search.update-available": {
+		"message": "Есть обновление"
+	},
+	"noctrinth.settings.appearance.show-hosting": {
+		"message": "Показывать Modrinth Hosting в боковой панели"
+	},
+	"noctrinth.settings.appearance.show-hosting.description": {
+		"message": "Кнопка в левой панели, открывающая Modrinth Hosting."
+	},
+	"noctrinth.settings.curseforge.install-links.description": {
+		"message": "Кнопка Install на curseforge.com открывает проект здесь, а не в приложении CurseForge. Если оно установлено, при следующем запуске оно заберёт свои ссылки обратно."
+	},
+	"noctrinth.settings.curseforge.install-links.title": {
+		"message": "Открывать кнопки Install с сайта CurseForge"
 	}
 }

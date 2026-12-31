@@ -110,6 +110,7 @@ const deleteLabel = computed(() =>
 				:label="actionLabel(formatMessage(commonMessages.updateButton))"
 				:disabled="disabled"
 				interaction="filled"
+				class="portalrinth-accent-download"
 				@click="emit('update')"
 				@mouseenter="emit('prefetch')"
 				@focus="emit('prefetch')"
