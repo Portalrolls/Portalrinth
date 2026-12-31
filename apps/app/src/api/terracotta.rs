@@ -1,9 +1,9 @@
 //! The Terracotta helper behind the LAN page: process ownership, the state
 //! machine, and room hosting/joining, over the local HTTP API. See
-//! `theseus::api::terracotta` for the protocol and the release handling.
+//! `theseus::terracotta` for the protocol and the release handling.
 
 use crate::api::Result;
-use theseus::api::terracotta::{self, TerracottaState, TerracottaStatus};
+use theseus::terracotta::{self, TerracottaState, TerracottaStatus};
 use std::path::PathBuf;
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
