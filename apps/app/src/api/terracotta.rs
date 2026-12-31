@@ -88,3 +88,14 @@ pub async fn terracotta_stop() -> Result<()> {
 pub async fn terracotta_binary_location() -> Result<PathBuf> {
     Ok(terracotta::binary_location().await)
 }
+
+/// Stops the helper before the launcher exits, so no Terracotta process is
+/// left behind in the task manager. Only a helper that is actually running
+/// is asked to quit: `quit` would otherwise start (and even download) one
+/// just to stop it, which has no business happening on the way out.
+pub async fn shutdown_for_exit() {
+    if terracotta::is_running().await {
+        let _ = terracotta::quit().await;
+    }
+    let _ = terracotta::stop_owned().await;
+}

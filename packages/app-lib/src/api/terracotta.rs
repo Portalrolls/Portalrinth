@@ -21,9 +21,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::path::PathBuf;
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::time::Duration;
 use tokio::fs;
+use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::{Child, Command};
 use tokio::sync::Mutex;
 
@@ -46,6 +49,11 @@ static KNOWN_PORT: Mutex<Option<u16>> = Mutex::const_new(None);
 
 /// Set while a download is under way, so two callers do not fetch at once.
 static DOWNLOADING: AtomicBool = AtomicBool::new(false);
+
+/// Serializes helper startups. Every `/state` poll goes through
+/// `ensure_running`, and two callers asking at the same moment used to be
+/// able to spawn rival helper processes.
+static STARTING: Mutex<()> = Mutex::const_new(());
 
 /// One helper process this launcher started itself.
 struct OwnedProcess {
@@ -256,10 +264,12 @@ async fn download_binary_inner() -> Result<PathBuf, String> {
     let mut archive = tar::Archive::new(gz);
     archive
         .unpack(&dir)
-        .map_err(|error| format!("could not unpack {asset}: {error}"))?;
+        .map_err(|error| format!("could not unpack {asset} from {url}: {error}"))?;
 
     let mut found: Option<PathBuf> = None;
-    let mut entries = fs::read_dir(&dir).await.map_err(|error| error.to_string())?;
+    let mut entries = fs::read_dir(&dir)
+        .await
+        .map_err(|error| format!("could not list {dir:?}: {error}"))?;
     while let Ok(Some(entry)) = entries.next_entry().await {
         let path = entry.path();
         if !path.is_file() {
@@ -276,7 +286,7 @@ async fn download_binary_inner() -> Result<PathBuf, String> {
         }
     }
     let Some(found) = found else {
-        return Err("the archive did not contain the helper binary".to_string());
+        return Err(format!("{asset} from {url} did not contain the helper binary"));
     };
     let target = binary_path();
     if found != target {
@@ -302,6 +312,14 @@ pub async fn ensure_running() -> Result<u16, String> {
         return Ok(port);
     }
 
+    // One starter at a time, with a re-check under the lock: whoever waited
+    // while another caller started the helper finds it here instead of
+    // spawning a rival process.
+    let _start = STARTING.lock().await;
+    if let Some(port) = find_running().await {
+        return Ok(port);
+    }
+
     let binary = binary_path();
     if !fs::metadata(&binary).await.is_ok() {
         download_binary().await?;
@@ -311,21 +329,69 @@ pub async fn ensure_running() -> Result<u16, String> {
     fs::create_dir_all(&dir)
         .await
         .map_err(|error| format!("could not create {dir:?}: {error}"))?;
+
+    // A helper this launcher started earlier may have died without being
+    // reaped. Forget it here, so the fresh process below is the one tracked
+    // for shutdown instead of a zombie nobody can stop.
+    let owned_dead = {
+        let mut owned = OWNED_PROCESS.lock().await;
+        let dead = match owned.as_mut() {
+            Some(process) => matches!(process.child.try_wait(), Ok(Some(_))),
+            None => false,
+        };
+        if dead {
+            if let Some(process) = owned.take() {
+                let _ = fs::remove_file(&process.handshake).await;
+            }
+        }
+        dead
+    };
+    if owned_dead {
+        *KNOWN_PORT.lock().await = None;
+    }
+
     let handshake = dir.join("portalrinth.handshake.json");
     let _ = fs::remove_file(&handshake).await;
 
     let mut command = Command::new(&binary);
     command.arg("--hmcl").arg(&handshake);
     command.current_dir(&dir);
+    // A helper abandoned on an error path must not outlive this function.
+    command.kill_on_drop(true);
+    command.stdout(Stdio::piped());
+    command.stderr(Stdio::piped());
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
         // Keep the helper's console out of the player's face (CREATE_NO_WINDOW).
         command.creation_flags(0x0800_0000);
     }
-    let child = command
+    let mut child = command
         .spawn()
         .map_err(|error| format!("could not start {binary:?}: {error}"))?;
+
+    // Whatever the helper prints while coming up is the only clue it gives
+    // when it does not come up (a missing DLL, an antivirus bite, a blocked
+    // port), so the last lines are kept for the error message below.
+    let stderr_lines = Arc::new(Mutex::new(Vec::<String>::new()));
+    if let Some(stderr) = child.stderr.take() {
+        let kept = stderr_lines.clone();
+        tokio::spawn(async move {
+            let mut reader = BufReader::new(stderr).lines();
+            loop {
+                match reader.next_line().await {
+                    Ok(Some(line)) => {
+                        let mut lines = kept.lock().await;
+                        lines.push(line);
+                        if lines.len() > 20 {
+                            lines.remove(0);
+                        }
+                    }
+                    _ => break,
+                }
+            }
+        });
+    }
 
     // The handshake file appears once the HTTP service is up (written via a
     // tmp file and renamed, so a reader always sees complete content). A
@@ -350,10 +416,28 @@ pub async fn ensure_running() -> Result<u16, String> {
         }
     }
     let Some(port) = port else {
-        return Err("Terracotta did not report its port in time".to_string());
+        // Say why, with everything the helper left as a clue: whether the
+        // process still lives, and what it printed on the way.
+        let exited = child.try_wait().ok().flatten();
+        let _ = child.kill().await;
+        let mut detail = match exited {
+            Some(status) => format!(", the process exited with {status}"),
+            None => ", the process is alive but never wrote its port".to_string(),
+        };
+        let lines = stderr_lines.lock().await;
+        if !lines.is_empty() {
+            detail.push_str("; the helper printed: ");
+            detail.push_str(&lines.join(" | "));
+        }
+        return Err(format!(
+            "Terracotta did not report its port in time (binary: {binary:?}{detail})"
+        ));
     };
     if probe(port).await.is_none() {
-        return Err("Terracotta came up but does not answer".to_string());
+        let _ = child.kill().await;
+        return Err(format!(
+            "Terracotta wrote port {port} but its /meta does not answer on it"
+        ));
     }
 
     *KNOWN_PORT.lock().await = Some(port);

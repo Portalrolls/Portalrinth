@@ -26,9 +26,11 @@ export function terracottaStateQueryOptions() {
 	}
 }
 
+export const terracottaStatusKey = ['lan', 'terracotta-status'] as const
+
 export function terracottaStatusQueryOptions() {
 	return {
-		queryKey: ['lan', 'terracotta-status'] as const,
+		queryKey: terracottaStatusKey,
 		queryFn: () => terracottaStatus(),
 		refetchInterval: 5000,
 		refetchOnWindowFocus: false,
@@ -54,6 +56,7 @@ export function useTerracottaRoom() {
 		await Promise.all([
 			queryClient.invalidateQueries({ queryKey: lanRelayKey }),
 			queryClient.invalidateQueries({ queryKey: terracottaStateKey }),
+			queryClient.invalidateQueries({ queryKey: terracottaStatusKey }),
 		])
 	}
 

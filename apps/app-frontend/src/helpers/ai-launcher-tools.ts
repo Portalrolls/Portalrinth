@@ -695,14 +695,14 @@ registerAiToolHandler(async (tool, args) => {
 				return `Закрыл мир «${relay.instance_name}» для друзей.`
 			}
 			if (relay.state === 'live')
-				return `Уже открыт. Адрес для друзей: \`${relay.public_host}:${relay.public_port}\` (дай его игроку именно так, в обратных кавычках — в чате он копируется кликом). (экран LAN убран)`
+				return `Уже открыт. Адрес для друзей: \`${relay.public_host}:${relay.public_port}\` (дай его игроку именно так, в обратных кавычках — в чате он копируется кликом).`
 			if (relay.state === 'closed') {
 				return 'Мир ещё не открыт в самой игре: зайди в мир, Esc → «Открыть для сети» → «Открыть мир», потом скажи — опубликую.'
 			}
 			try {
 				const live = await start_lan_relay(relay.process_uuid)
 				return live.public_host
-					? `Готово, мир открыт для друзей. Адрес: \`${live.public_host}:${live.public_port}\` — пусть добавят его как сервер (дай адрес игроку в обратных кавычках — он копируется кликом). (экран LAN убран)`
+					? `Готово, мир открыт для друзей. Адрес: \`${live.public_host}:${live.public_port}\` — пусть добавят его как сервер (дай адрес игроку в обратных кавычках — он копируется кликом).`
 					: `Публикую мир «${relay.instance_name}»… Адрес появится через пару секунд — потом снова <<lan_status|>>.`
 			} catch (error) {
 				return `Не удалось открыть мир: ${errorText(error).slice(0, 300)}.`

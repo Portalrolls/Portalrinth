@@ -27,6 +27,11 @@ const EXIT_HOSTED_SHUTDOWN_TIMEOUT: std::time::Duration =
     std::time::Duration::from_secs(10);
 const EXIT_HOSTED_SERVER_GRACE: std::time::Duration = std::time::Duration::from_secs(6);
 
+/// The whole window of time the exit path may spend stopping the Terracotta
+/// helper behind the LAN page.
+const EXIT_TERRACOTTA_SHUTDOWN_TIMEOUT: std::time::Duration =
+    std::time::Duration::from_secs(5);
+
 /// Routes panics into the session log before the process goes away.
 ///
 /// Release builds are `panic = "abort"`, so a panic on any thread — including a
@@ -740,6 +745,19 @@ fn main() {
                     tauri::async_runtime::block_on(
                         api::noctrinth_local_server::shutdown(),
                     );
+                }
+
+                if matches!(&event, tauri::RunEvent::ExitRequested { .. }) {
+                    // Bounded like the other exit work: blocking here blocks
+                    // the window event loop, so a helper that ignores the ask
+                    // to die must not hold the closing window hostage.
+                    let _ = tauri::async_runtime::block_on(async {
+                        tokio::time::timeout(
+                            EXIT_TERRACOTTA_SHUTDOWN_TIMEOUT,
+                            api::terracotta::shutdown_for_exit(),
+                        )
+                        .await
+                    });
                 }
 
                 if matches!(&event, tauri::RunEvent::ExitRequested { .. }) {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+	DownloadIcon,
 	GlobeIcon,
 	LogInIcon,
 	MonitorSmartphoneIcon,
@@ -11,15 +12,21 @@ import {
 	commonMessages,
 	defineMessages,
 	EmptyState,
+	injectNotificationManager,
 	ReadyTransition,
 	useVIntl,
 } from '@modrinth/ui'
 import { useQuery } from '@tanstack/vue-query'
-import { computed, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 
 import { getInstanceIconUrl } from '@/helpers/instance'
 import type { LanRelayInfo } from '@/helpers/lan'
-import { terracottaExceptionOf,terracottaHost, terracottaJoin } from '@/helpers/terracotta'
+import {
+	terracottaDownload,
+	terracottaExceptionOf,
+	terracottaHost,
+	terracottaJoin,
+} from '@/helpers/terracotta'
 import { instanceListQueryOptions } from '@/pages/instance/query-options'
 
 import LanJoinFlow from './join-flow.vue'
@@ -91,16 +98,42 @@ const messages = defineMessages({
 		id: 'app.lan.room.exception.protocol-error',
 		defaultMessage: 'Something went wrong on the way here.',
 	},
+	statusDownloading: {
+		id: 'app.lan.status.downloading',
+		defaultMessage: 'Downloading Terracotta…',
+	},
+	statusNotInstalled: {
+		id: 'app.lan.status.not-installed',
+		defaultMessage: 'Terracotta, the helper behind LAN play, is not downloaded yet.',
+	},
+	statusInstall: { id: 'app.lan.status.install', defaultMessage: 'Download Terracotta' },
 	players: { id: 'app.lan.room.players', defaultMessage: 'In the room' },
 	copyCode: { id: 'app.lan.room.copy-code', defaultMessage: 'Copy the code' },
 	hostTag: { id: 'app.lan.room.host-tag', defaultMessage: 'Host' },
 	hostAgain: { id: 'app.lan.room.host-again', defaultMessage: 'Open to friends again' },
 })
 
-const { relays, relaysQuery, state, closing, closeRoom, copyText } = useTerracottaRoom()
+const { relays, relaysQuery, state, status, closing, closeRoom, copyText, refresh } =
+	useTerracottaRoom()
 
 const publishFlow = useTemplateRef<InstanceType<typeof LanPublishFlow>>('publishFlow')
 const joinFlow = useTemplateRef<InstanceType<typeof LanJoinFlow>>('joinFlow')
+
+/** The helper downloads itself on first use; the banner hands out a retry. */
+const { handleError } = injectNotificationManager()
+const installing = ref(false)
+
+async function install() {
+	installing.value = true
+	try {
+		await terracottaDownload()
+	} catch (error) {
+		handleError(error)
+	} finally {
+		installing.value = false
+		await refresh()
+	}
+}
 
 function publish(relay: LanRelayInfo) {
 	publishFlow.value?.open(relay, iconsByInstance.value.get(relay.instance_id) ?? null)
@@ -183,6 +216,37 @@ const iconsByInstance = computed(
 				{{ formatMessage(messages.heading) }}
 			</h1>
 			<p class="m-0 text-secondary">{{ formatMessage(messages.description) }}</p>
+		</div>
+
+		<!-- The helper downloads itself on first use; say so instead of a silent page. -->
+		<div
+			v-if="status && (!status.installed || status.downloading)"
+			class="lan-card"
+			data-state="ready"
+		>
+			<div class="flex items-center gap-3">
+				<div class="lan-room-icon">
+					<RadioTowerIcon />
+				</div>
+				<span class="min-w-0 flex-1 text-sm text-secondary">
+					{{
+						status.downloading
+							? formatMessage(messages.statusDownloading)
+							: formatMessage(messages.statusNotInstalled)
+					}}
+				</span>
+				<Button
+					v-if="!status.installed && !status.downloading"
+					type="colored"
+					color="brand"
+					class="shrink-0"
+					:loading="installing"
+					@click="install"
+				>
+					<DownloadIcon />
+					{{ formatMessage(messages.statusInstall) }}
+				</Button>
+			</div>
 		</div>
 
 		<!-- The room the helper has open, if any: its code, its people, its exit. -->

@@ -23,8 +23,9 @@ import { Avatar, Button, defineMessages, NewModal, useVIntl } from '@modrinth/ui
 import type { Component } from 'vue'
 import { computed, onBeforeUnmount, ref, useTemplateRef } from 'vue'
 
+import { errorText as toErrorText } from '@/helpers/ai-error-text'
 import type { LanRelayInfo } from '@/helpers/lan'
-import { type TerracottaState,terracottaState } from '@/helpers/terracotta'
+import { terracottaExceptionOf, type TerracottaState, terracottaState } from '@/helpers/terracotta'
 
 const props = defineProps<{
 	/** Hosts a room for the world the helper finds. */
@@ -101,6 +102,20 @@ const messages = defineMessages({
 	done: { id: 'app.lan.flow.done', defaultMessage: 'Done' },
 	copy: { id: 'app.lan.flow.copy', defaultMessage: 'Copy' },
 })
+
+const exceptionMessages = {
+	'cannot-reach-host': messages['exception.cannotReachHost'],
+	'host-connection-lost': messages['exception.hostConnectionLost'],
+	'guest-crashed': messages['exception.guestCrashed'],
+	'host-crashed': messages['exception.hostCrashed'],
+	'host-world-gone': messages['exception.hostWorldGone'],
+	'protocol-error': messages['exception.protocolError'],
+} as const
+
+function exceptionTextOf(entry: TerracottaState): string {
+	const key = terracottaExceptionOf(entry.type)
+	return formatMessage(key ? exceptionMessages[key] : messages.exceptionFallback)
+}
 
 /** How long each step stays on screen at the least, so it can be read. */
 const STEP_DWELL_MS = 700
@@ -262,15 +277,14 @@ async function run() {
 				finished.value = true
 			} else if (state.state === 'exception') {
 				failedIndex.value = Math.min(actualIndex.value, STEP_ORDER.length - 1)
-				errorText.value = state.difficulty ?? null
+				errorText.value = exceptionTextOf(state)
 			}
 		} catch (error) {
 			if (thisAttempt !== attempt) return
 			if (actualIndex.value === 0) {
 				failedIndex.value = 0
 			}
-			errorText.value =
-				error instanceof Error ? error.message : typeof error === 'string' ? error : String(error)
+			errorText.value = toErrorText(error)
 		}
 	}
 	pollTimer = setInterval(() => void tick(), POLL_MS)
@@ -285,8 +299,7 @@ async function run() {
 		if (thisAttempt !== attempt) return
 		failedIndex.value =
 			actualIndex.value === 0 ? 0 : Math.min(actualIndex.value, STEP_ORDER.length - 1)
-		errorText.value =
-			error instanceof Error ? error.message : typeof error === 'string' ? error : String(error)
+		errorText.value = toErrorText(error)
 	}
 }
 

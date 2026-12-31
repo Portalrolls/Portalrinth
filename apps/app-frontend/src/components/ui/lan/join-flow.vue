@@ -18,7 +18,8 @@ import {
 import { Button, defineMessages, Input, NewModal, useVIntl } from '@modrinth/ui'
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 
-import { type TerracottaState,terracottaState } from '@/helpers/terracotta'
+import { errorText as toErrorText } from '@/helpers/ai-error-text'
+import { terracottaExceptionOf, type TerracottaState, terracottaState } from '@/helpers/terracotta'
 
 const props = defineProps<{
 	/** Joins a room by code, under the given display name. */
@@ -91,6 +92,20 @@ const messages = defineMessages({
 	done: { id: 'app.lan.flow.done', defaultMessage: 'Done' },
 	copy: { id: 'app.lan.flow.copy', defaultMessage: 'Copy' },
 })
+
+const exceptionMessages = {
+	'cannot-reach-host': messages['exception.cannotReachHost'],
+	'host-connection-lost': messages['exception.hostConnectionLost'],
+	'guest-crashed': messages['exception.guestCrashed'],
+	'host-crashed': messages['exception.hostCrashed'],
+	'host-world-gone': messages['exception.hostWorldGone'],
+	'protocol-error': messages['exception.protocolError'],
+} as const
+
+function exceptionTextOf(entry: TerracottaState): string {
+	const key = terracottaExceptionOf(entry.type)
+	return formatMessage(key ? exceptionMessages[key] : messages.exceptionFallback)
+}
 
 const STEP_DWELL_MS = 700
 const POLL_MS = 500
@@ -224,13 +239,12 @@ async function tick(thisAttempt: number) {
 			finished.value = true
 		} else if (state.state === 'exception') {
 			failedIndex.value = Math.max(1, Math.min(actualIndex.value, STEP_ORDER.length - 1))
-			errorText.value = state.difficulty ?? null
+			errorText.value = exceptionTextOf(state)
 		}
 	} catch (error) {
 		if (thisAttempt !== attempt) return
 		failedIndex.value = Math.max(actualIndex.value, 1)
-		errorText.value =
-			error instanceof Error ? error.message : typeof error === 'string' ? error : String(error)
+		errorText.value = toErrorText(error)
 	}
 }
 
@@ -267,8 +281,7 @@ async function run() {
 	} catch (error) {
 		if (thisAttempt !== attempt) return
 		failedIndex.value = actualIndex.value === 0 ? 0 : Math.max(1, actualIndex.value)
-		errorText.value =
-			error instanceof Error ? error.message : typeof error === 'string' ? error : String(error)
+		errorText.value = toErrorText(error)
 	}
 	pollTimer = setInterval(() => void tick(thisAttempt), POLL_MS)
 }
