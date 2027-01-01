@@ -1004,6 +1004,24 @@
   "content.page-layout.failed-to-load-updates": {
     "defaultMessage": "Failed to load available updates"
   },
+  "content.page-layout.empty.projects-hint": {
+    "defaultMessage": "Upload or browse for content to get started."
+  },
+  "content.page-layout.empty.no-type-installed": {
+    "defaultMessage": "No {contentType, select, mod {mods} plugin {plugins} resourcepack {resource packs} datapack {data packs} shader {shaders} other {content}} installed"
+  },
+  "content.page-layout.empty.type-hint": {
+    "defaultMessage": "Upload or browse for {contentType, select, mod {mods} plugin {plugins} resourcepack {resource packs} datapack {data packs} shader {shaders} other {content}} to get started."
+  },
+  "content.page-layout.empty.browse-type": {
+    "defaultMessage": "Browse {contentType, select, mod {mods} plugin {plugins} resourcepack {resource packs} datapack {data packs} shader {shaders} other {content}}"
+  },
+  "content.page-layout.empty.browse-content": {
+    "defaultMessage": "Browse content"
+  },
+  "content.page-layout.groups.empty": {
+    "defaultMessage": "Drag content here to add it to this group"
+  },
   "content.page-layout.filter.add": {
     "defaultMessage": "Filter"
   },

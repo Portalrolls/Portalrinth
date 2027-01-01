@@ -4,8 +4,8 @@ import UnknownFileWarningModal from '#ui/components/modal/UnknownFileWarningModa
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import ManagedContentModal from '#ui/layouts/shared/content-tab/components/ManagedContentModal.vue'
 import ConfirmEnvironmentModal from '#ui/layouts/shared/content-tab/components/modals/ConfirmEnvironmentModal.vue'
-import ContentPageLayout from '#ui/layouts/shared/content-tab/layout.vue'
 import { provideContentManager } from '#ui/layouts/shared/content-tab/providers/content-manager'
+import ContentPageLayout from '#ui/layouts/shared/content-tab/server-layout.vue'
 
 import { useServerContentManager } from './use-server-content-manager'
 
